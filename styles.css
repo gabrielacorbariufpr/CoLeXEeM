@@ -241,3 +241,24 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
     margin:0!important;
   }
 }
+
+
+/* Navegação horizontal no desktop; painel lateral somente no mobile. */
+@media(min-width:768px){
+ #site-header>div{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important}
+ #site-header>div>a{order:0!important;margin:0 auto 0 0!important}
+ #menu-btn{display:none!important}
+ #main-nav{position:static!important;inset:auto!important;width:auto!important;max-width:none!important;height:auto!important;padding:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;overflow:visible!important;opacity:1!important;background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;transition:none!important}
+ #main-nav.nav-collapsed{transform:none!important}
+ #main-nav #metodo-menu{width:auto!important}
+ #main-nav>a,#main-nav #metodo-menu-btn{width:auto!important}
+ #main-nav #metodo-menu-btn{justify-content:center!important}
+ #main-nav #metodo-submenu{position:absolute!important;width:12rem!important;margin-top:.5rem!important;box-shadow:0 10px 25px rgba(20,43,31,.12)!important}
+}
+@media(max-width:767px){
+ #site-header>div{justify-content:space-between!important}
+ #site-header>div>a{order:0!important;margin:0 auto 0 0!important}
+ #menu-btn{display:inline-flex!important;order:1!important;margin:0 0 0 auto!important}
+ #main-nav{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(340px,86vw)!important;height:100vh!important;height:100dvh!important;padding:96px 24px 32px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;background:#fff!important;border-left:1px solid var(--cx-line)!important;box-shadow:-18px 0 48px rgba(20,43,31,.14)!important;transform:translateX(105%)!important;transition:transform .28s ease!important;z-index:110!important}
+ #main-nav.nav-active{transform:translateX(0)!important}
+}
