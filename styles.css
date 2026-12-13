@@ -971,3 +971,52 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
  #sobre.colexeem-about .about-icon{width:44px!important;height:44px!important}
  #sobre.colexeem-about .about-difference{padding:24px!important}
 }
+
+
+/* Sobre: caixas independentes, empilhadas verticalmente, inspiradas na página Sobre da MEC RED. */
+#sobre.colexeem-about .about-boxes{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:24px!important;
+}
+#sobre.colexeem-about .about-info-box{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ width:100%!important;box-sizing:border-box!important;padding:clamp(24px,3vw,40px)!important;
+ border:1px solid #dcebe2!important;border-radius:18px!important;background:#fff!important;
+ box-shadow:0 3px 14px rgba(25,75,48,.035)!important;
+}
+#sobre.colexeem-about .about-info-box .about-eyebrow{margin-bottom:12px!important}
+#sobre.colexeem-about .about-info-box h3{
+ margin:0 0 14px!important;color:#102f22!important;
+ font-size:clamp(1.55rem,2.4vw,2.1rem)!important;line-height:1.2!important;font-weight:750!important;
+}
+#sobre.colexeem-about .about-intro-box .about-title{
+ max-width:100%!important;margin:0 0 20px!important;
+ font-size:clamp(1.9rem,3.2vw,2.8rem)!important;line-height:1.13!important;
+}
+#sobre.colexeem-about .about-info-box p{
+ max-width:100%!important;color:#52675b!important;font-size:17px!important;line-height:1.75!important;
+}
+#sobre.colexeem-about .about-info-box .about-lead{
+ margin:0 0 14px!important;color:#214b38!important;font-size:19px!important;line-height:1.75!important;
+}
+#sobre.colexeem-about .about-info-box .about-copy{margin:0!important}
+#sobre.colexeem-about .about-box-intro{margin:0 0 22px!important}
+#sobre.colexeem-about .about-components{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;width:100%!important;
+}
+#sobre.colexeem-about .about-component{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ width:100%!important;min-height:0!important;box-sizing:border-box!important;
+ padding:24px!important;border:1px solid #e2eee7!important;border-radius:14px!important;
+ background:#f9fcfa!important;box-shadow:none!important;
+}
+#sobre.colexeem-about .about-component .about-icon{margin:0 0 16px!important}
+#sobre.colexeem-about .about-component .about-number{margin:0 0 8px!important}
+#sobre.colexeem-about .about-component h4{margin:0 0 10px!important;font-size:21px!important}
+#sobre.colexeem-about .about-component p{margin:0!important}
+#sobre.colexeem-about .about-component a{margin-top:16px!important}
+#sobre.colexeem-about .about-difference-box .about-cta{margin-top:18px!important}
+@media(max-width:767px){
+ #sobre.colexeem-about .about-boxes{gap:16px!important}
+ #sobre.colexeem-about .about-info-box{padding:22px!important}
+ #sobre.colexeem-about .about-component{padding:20px!important}
+}
