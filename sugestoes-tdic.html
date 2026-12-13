@@ -232,17 +232,41 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 
 
-<style id="shared-sidebar-menu-layout">
 
-/* Menu lateral padronizado em todas as páginas do CoLeXEeM. */
+
+
+<style id="main-page-header-sidebar-config">
+:root{--cx-sidebar-width:258px;--cx-sidebar-line:#dcebe2;--cx-sidebar-green:#087443;--cx-sidebar-ink:#18372b}
+#site-header.cx-topbar,#site-header{
+ position:sticky!important;top:32px!important;left:auto!important;right:auto!important;
+ width:100%!important;height:70px!important;z-index:90!important;
+ background:#fff!important;border:0!important;box-shadow:none!important;
+}
+#site-header .cx-topbar-inner{
+ width:100%!important;max-width:none!important;height:100%!important;margin:0!important;
+ padding:0 30px!important;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:16px!important;
+}
+#site-header .cx-brand{display:inline-flex!important;align-items:center!important;gap:12px!important;text-decoration:none!important;margin:0!important;color:var(--cx-sidebar-green)!important}
+#site-header .cx-brand img{display:block!important;width:46px!important;height:46px!important;object-fit:contain!important}
+#site-header .cx-brand strong{font-size:21px!important;font-weight:700!important;color:var(--cx-sidebar-ink)!important;white-space:nowrap!important}
+#site-header .cx-mobile-toggle{display:none!important;width:42px!important;height:42px!important;align-items:center!important;justify-content:center!important;border:1px solid var(--cx-sidebar-line)!important;border-radius:10px!important;background:#fff!important;color:var(--cx-sidebar-green)!important}
+#site-header .cx-mobile-toggle svg{width:23px!important;height:23px!important}
+.cx-layout{display:flex!important;align-items:stretch!important;min-height:calc(100vh - 102px)!important;width:100%!important}
+.cx-sidebar{
+ position:sticky!important;top:102px!important;align-self:flex-start!important;
+ flex:0 0 var(--cx-sidebar-width)!important;width:var(--cx-sidebar-width)!important;
+ height:calc(100vh - 102px)!important;overflow-y:auto!important;padding:18px 10px!important;
+ background:#fff!important;border:0!important;box-shadow:none!important;
+}
 .cx-side-nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
 .cx-nav-group{display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:4px 0 10px!important;margin:0 0 2px!important}
 .cx-nav-heading,.cx-nav-link{
-  box-sizing:border-box!important;min-height:82px!important;width:100%!important;
-  display:flex!important;flex-direction:column!important;justify-content:center!important;
-  align-items:center!important;gap:7px!important;padding:10px 8px!important;
-  border-radius:14px!important;text-align:center!important;line-height:1.25!important;
-  color:#214b38!important;font-size:16px!important;font-weight:650!important;text-decoration:none!important;
+ box-sizing:border-box!important;min-height:82px!important;width:100%!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ align-items:center!important;gap:7px!important;padding:10px 8px!important;
+ border-radius:14px!important;text-align:center!important;line-height:1.25!important;
+ color:#214b38!important;font-size:16px!important;font-weight:650!important;text-decoration:none!important;
 }
 .cx-nav-heading{cursor:default!important}
 .cx-nav-icon{width:38px!important;height:38px!important;flex:0 0 38px!important;display:grid!important;place-items:center!important;color:#a9c4bd!important}
@@ -250,28 +274,28 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .cx-nav-link:hover,.cx-nav-link[aria-current="page"]{background:#e4f3e9!important;color:#087443!important}
 .cx-sub-link{display:block!important;width:100%!important;box-sizing:border-box!important;margin:3px 0!important;padding:9px 8px!important;border-radius:10px!important;color:#63786c!important;text-align:center!important;text-decoration:none!important;font-size:15px!important;line-height:1.35!important}
 .cx-sub-link:hover{background:#e8f1ef!important;color:#087443!important}
-@media(min-width:768px){.cx-sidebar{padding:18px 10px!important}}
+.cx-main-column{flex:1 1 auto!important;min-width:0!important;width:calc(100% - var(--cx-sidebar-width))!important;display:block!important}
 @media(max-width:767px){
- .cx-sidebar{padding:18px 10px!important}
+ #site-header.cx-topbar,#site-header{top:32px!important;height:62px!important}
+ #site-header .cx-topbar-inner{padding:0 16px!important}
+ #site-header .cx-brand img{width:40px!important;height:40px!important}
+ #site-header .cx-brand strong{font-size:18px!important}
+ #site-header .cx-mobile-toggle{display:inline-flex!important}
+ .cx-layout{display:block!important;min-height:calc(100vh - 94px)!important}
+ .cx-sidebar{
+  position:fixed!important;top:94px!important;left:0!important;bottom:0!important;
+  width:min(290px,84vw)!important;max-width:84vw!important;height:calc(100vh - 94px)!important;
+  height:calc(100dvh - 94px)!important;z-index:100!important;overflow-y:auto!important;
+  transform:translateX(-105%)!important;transition:transform .25s ease!important;
+  padding:18px 10px!important;background:#fff!important;box-shadow:none!important;border:0!important;
+ }
+ .cx-sidebar.cx-mobile-open{transform:translateX(0)!important}
+ .cx-main-column{width:100%!important}
  .cx-nav-heading,.cx-nav-link{min-height:78px!important}
 }
-
+@media(prefers-reduced-motion:reduce){.cx-sidebar{transition:none!important}}
 </style>
-<style id="continuous-layout-edges">
 
-/* Layout sem divisórias: cabeçalho e menu lateral contínuos em todas as telas. */
-#site-header.cx-topbar,
-#site-header{
-  border-bottom:0!important;
-  box-shadow:none!important;
-}
-.cx-sidebar{
-  border-right:0!important;
-  box-shadow:none!important;
-}
-.cx-layout{border:0!important}
-
-</style>
 </head>
  <body data-template-id="__page-root" class="w-full min-h-screen tdic-page" style="background: rgb(248, 250, 249);">
   <!-- Barra de acessibilidade -->
