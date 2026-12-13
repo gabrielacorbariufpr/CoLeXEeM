@@ -55,3 +55,46 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
 /* Reforço do título principal: prevalece sobre estilos inline não importantes. */
 #inicio h1[data-template-id="hero-title"]{font-size:clamp(2rem,3.2vw,3rem)!important;line-height:1.1!important;max-width:650px!important;}
 @media(max-width:767px){#inicio h1[data-template-id="hero-title"]{font-size:clamp(1.8rem,6vw,2.2rem)!important;max-width:100%!important;}}
+
+
+/* Menu mobile: painel opaco para separar a navegação do conteúdo da página. */
+@media (max-width: 767px) {
+  #main-nav {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    width: min(82vw, 340px) !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    padding: 96px 24px 32px !important;
+    background: #ffffff !important;
+    opacity: 1 !important;
+    box-shadow: -18px 0 42px rgba(20, 43, 31, .16) !important;
+    border-left: 1px solid var(--cx-line) !important;
+    z-index: 100 !important;
+  }
+
+  #main-nav a,
+  #main-nav button {
+    background-color: transparent;
+  }
+
+  #main-nav a[href="#composicao"] {
+    background: var(--cx-green) !important;
+    color: #ffffff !important;
+    width: 100%;
+    justify-content: center;
+  }
+
+  #main-nav #metodo-menu,
+  #main-nav > a:not([href="#composicao"]) {
+    width: 100%;
+  }
+
+  #main-nav #metodo-menu-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
