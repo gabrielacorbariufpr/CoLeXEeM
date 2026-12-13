@@ -349,6 +349,49 @@ body.dashboard-page #conteudo-principal > #dashboard > div{
  .cx-sidebar{padding-top:12px!important}
 }
 </style>
+<style id="unified-menu-spacing">
+/* Espaçamento idêntico do menu lateral nas três páginas. */
+@media(min-width:768px){
+ body .cx-layout .cx-sidebar{
+  position:sticky!important;top:60px!important;align-self:flex-start!important;
+  margin-top:0!important;padding:18px 10px!important;
+  height:calc(100vh - 60px)!important;box-sizing:border-box!important;
+  overflow-y:auto!important;overflow-x:visible!important;
+ }
+ body .cx-layout .cx-sidebar .cx-side-nav{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;
+  margin:0!important;padding:0!important;
+ }
+ body .cx-layout .cx-sidebar .cx-nav-group{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:0!important;margin:0 0 2px!important;padding:4px 0 10px!important;
+ }
+ body .cx-layout .cx-sidebar .cx-nav-heading{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+  box-sizing:border-box!important;width:100%!important;min-height:82px!important;
+  margin:0!important;padding:10px 8px!important;gap:7px!important;
+ }
+ body .cx-layout .cx-sidebar .cx-sub-link{
+  display:block!important;box-sizing:border-box!important;width:100%!important;
+  margin:3px 0!important;padding:9px 8px!important;line-height:1.35!important;text-align:center!important;
+ }
+ body .cx-layout .cx-sidebar .cx-nav-link{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+  box-sizing:border-box!important;width:100%!important;min-height:82px!important;
+  margin:0!important;padding:10px 8px!important;gap:7px!important;
+ }
+}
+@media(max-width:767px){
+ body .cx-layout .cx-sidebar{
+  padding:18px 10px!important;box-sizing:border-box!important;
+ }
+ body .cx-layout .cx-sidebar .cx-side-nav{gap:10px!important;margin:0!important;padding:0!important}
+ body .cx-layout .cx-sidebar .cx-nav-group{margin:0 0 2px!important;padding:4px 0 10px!important}
+ body .cx-layout .cx-sidebar .cx-nav-heading{min-height:82px!important;margin:0!important;padding:10px 8px!important;gap:7px!important}
+ body .cx-layout .cx-sidebar .cx-sub-link{margin:3px 0!important;padding:9px 8px!important}
+ body .cx-layout .cx-sidebar .cx-nav-link{min-height:78px!important;margin:0!important;padding:10px 8px!important;gap:7px!important}
+}
+</style>
 </head>
  <body data-template-id="__page-root" class="w-full min-h-screen dashboard-page" style="background: rgb(248, 250, 249);">
   <!-- Barra de acessibilidade -->
