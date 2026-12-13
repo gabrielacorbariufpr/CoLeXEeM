@@ -228,8 +228,49 @@ html, body { max-width: 100%; overflow-x: hidden; }
 }
 @media(prefers-reduced-motion:reduce){.cx-sidebar{transition:none}}
 </style>
+
+<style id="colexeem-tdic-page-layout">
+/* Nesta rota, exibe somente a seção de sugestões de TDIC. */
+body.tdic-page #conteudo-principal{
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+ margin:0!important;
+ padding:0!important;
+ columns:auto!important;
+ column-count:1!important;
+ column-width:auto!important;
+ grid-template-columns:minmax(0,1fr)!important;
+}
+body.tdic-page #conteudo-principal>section:not(#camada-tdic){
+ display:none!important;
+ visibility:hidden!important;
+}
+body.tdic-page #conteudo-principal>#camada-tdic{
+ display:block!important;
+ visibility:visible!important;
+ position:relative!important;
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+ margin:0!important;
+ padding:4.5rem clamp(20px,5vw,76px) 5rem!important;
+ box-sizing:border-box!important;
+ grid-column:1/-1!important;
+}
+body.tdic-page #conteudo-principal>#camada-tdic>.max-w-6xl{
+ width:100%!important;
+ max-width:1320px!important;
+ margin-left:auto!important;
+ margin-right:auto!important;
+}
+@media(max-width:767px){
+ body.tdic-page #conteudo-principal>#camada-tdic{padding:2rem 16px 3rem!important}
+}
+</style>
 </head>
- <body data-template-id="__page-root" class="dashboard-page w-full min-h-screen" style="background: rgb(248, 250, 249);">
+ <body data-template-id="__page-root" class="dashboard-page w-full min-h-screen tdic-page" style="background: rgb(248, 250, 249);">
   <!-- Barra de acessibilidade -->
   <div id="accessibility-bar" class="accessibility-bar fixed top-0 left-0 w-full z-[60]">
     <div class="max-w-6xl mx-auto px-6 h-8 flex items-center justify-between gap-3" aria-label="Recursos de acessibilidade">
