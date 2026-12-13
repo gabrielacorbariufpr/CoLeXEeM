@@ -143,8 +143,9 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 /* Aproxima o início da marca do topo, sem deslocar o conteúdo principal. */
 @media(min-width:768px){
- .cx-sidebar{margin-top:0!important;top:90px!important;height:calc(100vh - 90px)!important;padding-top:18px!important;overflow-x:visible!important}
- .cx-nav-heading .cx-method-logo{overflow:visible!important;min-width:64px!important;min-height:64px!important}
+ .cx-sidebar{margin-top:0!important;top:60px!important;height:calc(100vh - 60px)!important;padding-top:18px!important;overflow-x:visible!important}
+ .cx-nav-heading .cx-method-logo{overflow:visible!important;min-width:64px!important;min-height:64px!important;margin-bottom:2px!important;border-radius:50%!important;cursor:pointer!important;text-decoration:none!important}
+ .cx-nav-heading .cx-method-logo:focus-visible{outline:3px solid #087443!important;outline-offset:4px!important}
  .cx-nav-heading .cx-method-logo img{display:block!important;visibility:visible!important;opacity:1!important;object-fit:contain!important}
 }
 @media(max-width:767px){
@@ -210,7 +211,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
   <aside class="cx-sidebar" id="cx-sidebar" aria-label="Menu principal">
     <nav class="cx-side-nav">
       <div class="cx-nav-group">
-        <div class="cx-nav-heading"><span class="cx-nav-icon cx-method-logo"><img src="./colexeem-logo.png" alt="" aria-hidden="true"></span><span class="cx-method-name">CoLeXEeM</span><span>O Método</span></div>
+        <div class="cx-nav-heading"><a class="cx-nav-icon cx-method-logo" href="./index.html" aria-label="Ir para a página inicial do CoLeXEeM" title="Página inicial"><img src="./colexeem-logo.png" alt="CoLeXEeM"></a><span class="cx-method-name">CoLeXEeM</span><span>O Método</span></div>
         <a class="cx-sub-link" href="#normativas-card">Normativas</a>
         <a class="cx-sub-link" href="#questionario-card">Formulário de Avaliação da LX</a>
         <a class="cx-sub-link" href="#diretrizes-card">Diretrizes</a>
