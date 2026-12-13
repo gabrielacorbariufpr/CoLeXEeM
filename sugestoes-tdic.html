@@ -171,6 +171,28 @@ html, body { max-width: 100%; overflow-x: hidden; }
  #main-nav.nav-active{transform:translateX(0)!important}
 }
 </style>
+<style>
+/* Cabeçalho compartilhado: navegação superior no desktop e painel no mobile. */
+#site-header{left:0!important;right:0!important;width:100%!important;z-index:120!important;background:rgba(255,255,255,.97)!important;border-bottom:1px solid #dce4dc!important}
+#site-header>div{width:min(100% - 48px,1320px)!important;max-width:1320px!important;margin-inline:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;padding-top:10px!important;padding-bottom:10px!important}
+#site-header>div>a{order:0!important;flex:0 0 auto!important;margin:0 auto 0 0!important;display:inline-flex!important;align-items:center!important;gap:10px!important}
+#site-header>div>a>div{width:40px!important;height:40px!important}
+#site-header>div>a strong{font-size:17px!important;white-space:nowrap}
+#site-header #menu-btn{display:none!important}
+#site-header #main-nav{position:static!important;inset:auto!important;width:auto!important;max-width:none!important;height:auto!important;margin-left:auto!important;padding:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(8px,1.1vw,18px)!important;overflow:visible!important;opacity:1!important;visibility:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;transition:none!important}
+#site-header #main-nav>a,#site-header #main-nav #metodo-menu,#site-header #main-nav #metodo-menu-btn{width:auto!important;white-space:nowrap!important}
+#site-header #main-nav #metodo-menu-btn{justify-content:center!important}
+#site-header #main-nav #metodo-submenu{position:absolute!important;top:100%!important;left:0!important;width:12rem!important;margin-top:6px!important;box-shadow:0 10px 25px rgba(20,43,31,.12)!important}
+@media(max-width:767px){
+ #site-header{top:32px!important}
+ #site-header>div{width:100%!important;min-height:58px!important;padding-left:18px!important;padding-right:18px!important;gap:12px!important}
+ #site-header #menu-btn{display:inline-flex!important;order:1!important;flex:0 0 40px!important;width:40px!important;height:40px!important;margin-left:auto!important;align-items:center!important;justify-content:center!important;z-index:130!important}
+ #site-header #main-nav{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(340px,86vw)!important;max-width:86vw!important;height:100vh!important;height:100dvh!important;margin:0!important;padding:96px 24px 32px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:14px!important;overflow-y:auto!important;background:#fff!important;border-left:1px solid #dce4dc!important;box-shadow:-18px 0 48px rgba(20,43,31,.14)!important;z-index:110!important;transform:translateX(105%)!important;transition:transform .28s ease!important}
+ #site-header #main-nav.nav-active{transform:translateX(0)!important}
+ #site-header #main-nav>a,#site-header #main-nav #metodo-menu,#site-header #main-nav #metodo-menu-btn{width:100%!important}
+ #site-header #main-nav #metodo-menu-btn{justify-content:space-between!important}
+}
+</style>
 </head>
  <body data-template-id="__page-root" class="dashboard-page w-full min-h-screen" style="background: rgb(248, 250, 249);">
   <!-- Barra de acessibilidade -->
@@ -216,11 +238,11 @@ html, body { max-width: 100%; overflow-x: hidden; }
   </div>
 <!-- Header -->
   <header id="site-header" class="fixed top-8 left-0 w-full z-50 transition-all duration-300">
-   <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between"><a href="./index.html#inicio" class="flex items-center gap-3">
+   <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4"><a href="./index.html#inicio" class="flex items-center gap-3">
      <div class="w-12 h-12 flex items-center justify-center shrink-0">
       <img src="colexeem-logo.png" alt="" aria-hidden="true" class="w-full h-full object-contain" style="display:block;">
-     </div><strong class="text-emerald-900 font-bold text-lg">CoLeXEeM</strong> </a> <button id="menu-btn" type="button" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Abrir menu"> <span class="w-6 h-0.5 bg-emerald-900 rounded"></span><span class="w-6 h-0.5 bg-emerald-900 rounded"></span><span class="w-6 h-0.5 bg-emerald-900 rounded"></span> </button>  
-    <nav id="main-nav" class="fixed md:relative top-0 right-0 h-full md:h-auto w-72 md:w-auto bg-white md:bg-transparent shadow-xl md:shadow-none transform translate-x-full md:translate-x-0 transition-transform duration-300 flex flex-col md:flex-row items-start md:items-center gap-3 md:gap-5 p-8 md:p-0 z-50" aria-label="Navegação principal">
+     </div><strong class="text-emerald-900 font-bold text-lg">CoLeXEeM</strong> </a> <button id="menu-btn" type="button" class="hidden items-center justify-center w-10 h-10 border border-emerald-900/20 rounded-md bg-white hover:bg-emerald-50" aria-label="Abrir menu" aria-controls="main-nav" aria-expanded="false"><span class="sr-only">Abrir menu</span><i data-lucide="menu" aria-hidden="true" style="width:22px;height:22px;color:#173f2c;"></i></button>   
+    <nav id="main-nav" class="flex items-center gap-3 md:gap-4" aria-label="Navegação principal">
       <a href="./index.html#composicao" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 font-semibold transition-colors">Aplicar</a>
 
       <div id="metodo-menu" class="relative w-full md:w-auto">
