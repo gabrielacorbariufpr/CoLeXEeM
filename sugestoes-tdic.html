@@ -193,6 +193,41 @@ html, body { max-width: 100%; overflow-x: hidden; }
  #site-header #main-nav #metodo-menu-btn{justify-content:space-between!important}
 }
 </style>
+
+<style id="colexeem-sidebar-navigation">
+:root{--cx-sidebar-width:258px;--cx-sidebar-line:#dcebe2;--cx-sidebar-green:#087443;--cx-sidebar-ink:#18372b}
+#site-header.cx-topbar{position:sticky;top:32px;left:auto;width:100%;height:70px;z-index:90;background:#fff;border-bottom:1px solid var(--cx-sidebar-line);box-shadow:0 1px 5px rgba(20,60,40,.035)}
+#site-header .cx-topbar-inner{width:100%;height:100%;margin:0;padding:0 30px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+#site-header .cx-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--cx-sidebar-green)}
+#site-header .cx-brand img{display:block;width:46px;height:46px;object-fit:contain}
+#site-header .cx-brand strong{font-size:21px;font-weight:700;color:var(--cx-sidebar-ink);white-space:nowrap}
+#site-header .cx-mobile-toggle{display:none;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid var(--cx-sidebar-line);border-radius:10px;background:#fff;color:var(--cx-sidebar-green)}
+#site-header .cx-mobile-toggle svg{width:23px;height:23px}
+.cx-layout{display:flex;align-items:stretch;min-height:calc(100vh - 102px);width:100%}
+.cx-sidebar{position:sticky;top:102px;align-self:flex-start;flex:0 0 var(--cx-sidebar-width);width:var(--cx-sidebar-width);height:calc(100vh - 102px);overflow-y:auto;padding:24px 12px;background:#fff;border-right:1px solid var(--cx-sidebar-line)}
+.cx-side-nav{display:flex;flex-direction:column;gap:8px}
+.cx-nav-group{padding:4px 0 10px;margin-bottom:2px}
+.cx-nav-heading,.cx-nav-link{min-height:48px;display:flex;align-items:center;gap:13px;padding:11px 14px;border-radius:11px;color:#214b38;font-size:15px;font-weight:650;text-decoration:none}
+.cx-nav-heading{cursor:default}
+.cx-nav-link:hover,.cx-sub-link:hover,.cx-nav-link[aria-current="page"]{background:#e4f3e9;color:var(--cx-sidebar-green)}
+.cx-nav-icon{width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;color:#648b76}
+.cx-nav-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cx-sub-link{display:block;margin:2px 0 2px 37px;padding:9px 12px;border-radius:8px;color:#63786c;text-decoration:none;font-size:14px;line-height:1.35}
+.cx-main-column{flex:1 1 auto;min-width:0;width:calc(100% - var(--cx-sidebar-width))}
+.cx-main-column>main{width:100%;max-width:none}
+@media(max-width:767px){
+ #site-header.cx-topbar{top:32px;height:62px}
+ #site-header .cx-topbar-inner{padding:0 16px}
+ #site-header .cx-brand img{width:40px;height:40px}
+ #site-header .cx-brand strong{font-size:18px}
+ #site-header .cx-mobile-toggle{display:inline-flex}
+ .cx-layout{display:block;min-height:calc(100vh - 94px)}
+ .cx-sidebar{position:fixed;top:94px;left:0;bottom:0;width:min(290px,84vw);max-width:84vw;height:calc(100vh - 94px);height:calc(100dvh - 94px);z-index:100;transform:translateX(-105%);transition:transform .25s ease;box-shadow:12px 0 34px rgba(20,60,40,.12)}
+ .cx-sidebar.cx-mobile-open{transform:translateX(0)}
+ .cx-main-column{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.cx-sidebar{transition:none}}
+</style>
 </head>
  <body data-template-id="__page-root" class="dashboard-page w-full min-h-screen" style="background: rgb(248, 250, 249);">
   <!-- Barra de acessibilidade -->
@@ -237,33 +272,36 @@ html, body { max-width: 100%; overflow-x: hidden; }
     </div>
   </div>
 <!-- Header -->
-  <header id="site-header" class="fixed top-8 left-0 w-full z-50 transition-all duration-300">
-   <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4"><a href="./index.html#inicio" class="flex items-center gap-3">
-     <div class="w-12 h-12 flex items-center justify-center shrink-0">
-      <img src="colexeem-logo.png" alt="" aria-hidden="true" class="w-full h-full object-contain" style="display:block;">
-     </div><strong class="text-emerald-900 font-bold text-lg">CoLeXEeM</strong> </a> <button id="menu-btn" type="button" class="hidden items-center justify-center w-10 h-10 border border-emerald-900/20 rounded-md bg-white hover:bg-emerald-50" aria-label="Abrir menu" aria-controls="main-nav" aria-expanded="false"><span class="sr-only">Abrir menu</span><i data-lucide="menu" aria-hidden="true" style="width:22px;height:22px;color:#173f2c;"></i></button>   
-    <nav id="main-nav" class="flex items-center gap-3 md:gap-4" aria-label="Navegação principal">
-      <a href="./index.html#composicao" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 font-semibold transition-colors">Aplicar</a>
-
-      <div id="metodo-menu" class="relative w-full md:w-auto">
-        <button id="metodo-menu-btn" type="button"
-          class="w-full md:w-auto inline-flex items-center justify-between md:justify-center gap-2 px-2 py-2 rounded-lg text-emerald-900 hover:text-emerald-600 hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 font-medium transition-colors"
-          aria-haspopup="true" aria-expanded="false" aria-controls="metodo-submenu">
-          <span>O Método</span>
-          <i data-lucide="chevron-down" id="metodo-menu-icon" aria-hidden="true" style="width:16px;height:16px;transition:transform .2s ease;"></i>
-        </button>
-        <div id="metodo-submenu" class="hidden md:absolute md:top-full md:left-0 md:mt-2 w-full md:w-48 bg-white border border-gray-200 rounded-xl shadow-lg p-2 z-[80]" role="menu" aria-label="Submenu O Método">
-          <a href="./index.html#objetivo" role="menuitem" class="block px-3 py-2 rounded-lg text-emerald-900 hover:bg-emerald-50 hover:text-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 font-medium">Objetivo</a>
-          <a href="./index.html#composicao" role="menuitem" class="block px-3 py-2 rounded-lg text-emerald-900 hover:bg-emerald-50 hover:text-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 font-medium">Composição</a>
-          <a href="./index.html#como-usar" role="menuitem" class="block px-3 py-2 rounded-lg text-emerald-900 hover:bg-emerald-50 hover:text-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 font-medium">Como usar</a>
-        </div>
-      </div>
-
-      <a href="./sugestoes-tdic.html" aria-current="page" class="px-2 py-2 rounded-lg text-emerald-900 hover:text-emerald-600 hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 font-medium transition-colors bg-emerald-50 font-semibold">Sugestões de TDIC</a>
-      <a href="./dashboard.html" class="px-2 py-2 rounded-lg text-emerald-900 hover:text-emerald-600 hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 font-medium transition-colors">Dashboard</a>
-    </nav>
+  
+<header id="site-header" class="cx-topbar">
+ <div class="cx-topbar-inner">
+  <a href="./index.html#inicio" class="cx-brand" aria-label="CoLeXEeM — página inicial">
+   <img src="colexeem-logo.png" alt="" aria-hidden="true"><strong>CoLeXEeM</strong>
+  </a>
+  <button id="menu-btn" type="button" class="cx-mobile-toggle" aria-label="Abrir menu" aria-controls="cx-sidebar" aria-expanded="false"><i data-lucide="menu" aria-hidden="true"></i></button>
+ </div>
+</header>
+<div class="cx-layout">
+ <aside class="cx-sidebar" id="cx-sidebar" aria-label="Menu principal">
+  <nav class="cx-side-nav" id="main-nav" aria-label="Navegação principal">
+   <div class="cx-nav-group">
+    <div class="cx-nav-heading"><span class="cx-nav-icon"><svg viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12 12 3Z"/><path d="m12 7 5 5-5 5-5-5 5-5Z"/></svg></span><span>O Método</span></div>
+    <a class="cx-sub-link" href="./index.html#normativas-card">Normativas</a>
+    <a class="cx-sub-link" href="./index.html#questionario-card">Formulário de Avaliação da LX</a>
+    <a class="cx-sub-link" href="./index.html#diretrizes-card">Diretrizes</a>
    </div>
-  </header>
+   <a class="cx-nav-link" href="./sugestoes-tdic.html" aria-current="page">
+    <span class="cx-nav-icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg></span><span>Sugestões de TDIC</span>
+   </a>
+   <a class="cx-nav-link" href="./dashboard.html" >
+    <span class="cx-nav-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16v-5M12 16V8M16 16v-3"/></svg></span><span>Dashboard</span>
+   </a>
+   <a class="cx-nav-link" href="./index.html#sobre">
+    <span class="cx-nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span>Sobre</span>
+   </a>
+  </nav>
+ </aside>
+ <div class="cx-main-column">
   <main id="conteudo-principal" tabindex="-1"><!-- Hero -->
    <section id="inicio" class="relative overflow-hidden pt-24 pb-16 md:pt-32 md:pb-24"><img data-template-id="hero-image" class="canva-image absolute inset-0 w-full h-full object-cover opacity-10" loading="lazy" src="https://images.pexels.com/photos/5212687/pexels-photo-5212687.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="A group of diverse students collaborating on laptops in a classroom setting, guided by a teacher.">
     <div class="absolute inset-0 bg-gradient-to-b from-emerald-50/80 to-white/90"></div>
@@ -1272,6 +1310,8 @@ html, body { max-width: 100%; overflow-x: hidden; }
    
 
   </main>
+ </div>
+</div>
   <footer id="rodape" tabindex="-1" data-template-id="footer-section" class="canva-footer py-10 text-center" style="background: rgb(10, 31, 21);"><strong data-template-id="footer-brand" class="canva-text block text-lg mb-1" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">CoLeXEeM</strong> <span data-template-id="footer-tagline" class="canva-text block text-sm mb-3" style="color: rgb(167, 243, 208); font-weight: 400; font-style: normal; font-size: 16px;">Collaborative Learner eXperience Evaluation and redesign Method</span>
    <p data-template-id="footer-note" class="canva-text text-xs" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">Proposta acadêmica para avaliação e melhoria da Learner eXperience no contexto colaborativo.</p>
   </footer>
@@ -2698,90 +2738,18 @@ const elementData = {
         updateQuestionnaireProgress();
 
 
-        const menuBtn = document.getElementById('menu-btn');
-        const nav = document.getElementById('main-nav');
-        const metodoMenu = document.getElementById('metodo-menu');
-        const metodoMenuBtn = document.getElementById('metodo-menu-btn');
-        const metodoSubmenu = document.getElementById('metodo-submenu');
-        const metodoMenuIcon = document.getElementById('metodo-menu-icon');
-        const isMobileMenu = () => window.matchMedia('(max-width: 767px)').matches;
-        const menuStorageKey = 'colexeem-menu-collapsed';
-        const syncMenuButton = () => {
-          const expanded = isMobileMenu() ? nav.classList.contains('nav-active') : !nav.classList.contains('nav-collapsed');
-          menuBtn.setAttribute('aria-controls', 'main-nav');
-          menuBtn.setAttribute('aria-expanded', String(expanded));
-          menuBtn.setAttribute('aria-label', expanded ? 'Recolher menu' : 'Abrir menu');
-        };
-        menuBtn.addEventListener('click', () => {
-          if (!isMobileMenu()) return;
-          nav.classList.toggle('nav-active');
-          syncMenuButton();
-        });
-        syncMenuButton();
-        document.addEventListener('pointerdown', (event) => {
-          if (!isMobileMenu() || !nav.classList.contains('nav-active')) return;
-          if (nav.contains(event.target) || menuBtn.contains(event.target)) return;
-          nav.classList.remove('nav-active'); closeMetodoMenu(); syncMenuButton();
-        });
-        window.addEventListener('resize', syncMenuButton);
-
-        function openMetodoMenu(focusFirst = false) {
-          metodoSubmenu.classList.remove('hidden');
-          metodoMenuBtn.setAttribute('aria-expanded', 'true');
-          if (metodoMenuIcon) metodoMenuIcon.style.transform = 'rotate(180deg)';
-          if (focusFirst) metodoSubmenu.querySelector('a')?.focus();
-        }
-
-        function closeMetodoMenu(returnFocus = false) {
-          metodoSubmenu.classList.add('hidden');
-          metodoMenuBtn.setAttribute('aria-expanded', 'false');
-          if (metodoMenuIcon) metodoMenuIcon.style.transform = '';
-          if (returnFocus) metodoMenuBtn.focus();
-        }
-
-        metodoMenuBtn.addEventListener('click', () => {
-          const isOpen = metodoMenuBtn.getAttribute('aria-expanded') === 'true';
-          isOpen ? closeMetodoMenu() : openMetodoMenu();
-        });
-
-        metodoMenuBtn.addEventListener('keydown', (event) => {
-          if (event.key === 'ArrowDown') {
-            event.preventDefault();
-            openMetodoMenu(true);
-          } else if (event.key === 'Escape') {
-            event.preventDefault();
-            closeMetodoMenu(true);
-          }
-        });
-
-        metodoSubmenu.addEventListener('keydown', (event) => {
-          const items = [...metodoSubmenu.querySelectorAll('a')];
-          const current = items.indexOf(document.activeElement);
-          if (event.key === 'Escape') {
-            event.preventDefault();
-            closeMetodoMenu(true);
-          } else if (event.key === 'ArrowDown') {
-            event.preventDefault();
-            items[(current + 1 + items.length) % items.length]?.focus();
-          } else if (event.key === 'ArrowUp') {
-            event.preventDefault();
-            items[(current - 1 + items.length) % items.length]?.focus();
-          }
-        });
-
-        document.addEventListener('click', (event) => {
-          if (metodoMenu && !metodoMenu.contains(event.target)) closeMetodoMenu();
-        });
-
-        nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-          if (isMobileMenu()) nav.classList.remove('nav-active');
-          syncMenuButton(); closeMetodoMenu();
-        }));
-        const header = document.getElementById('site-header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 60) { header.style.background = 'rgba(255,255,255,0.95)'; header.style.boxShadow = '0 1px 3px rgba(0,0,0,0.08)'; }
-            else { header.style.background = 'transparent'; header.style.boxShadow = 'none'; }
-        });
+        
+const menuBtn=document.getElementById('menu-btn');
+const sidebar=document.getElementById('cx-sidebar');
+if(menuBtn&&sidebar){
+ const sync=()=>{const open=sidebar.classList.contains('cx-mobile-open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');};
+ menuBtn.addEventListener('click',()=>{sidebar.classList.toggle('cx-mobile-open');sync();});
+ sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{sidebar.classList.remove('cx-mobile-open');sync();}));
+ document.addEventListener('pointerdown',e=>{if(!sidebar.classList.contains('cx-mobile-open'))return;if(sidebar.contains(e.target)||menuBtn.contains(e.target))return;sidebar.classList.remove('cx-mobile-open');sync();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sidebar.classList.contains('cx-mobile-open')){sidebar.classList.remove('cx-mobile-open');sync();menuBtn.focus();}});
+ window.addEventListener('resize',()=>{if(window.innerWidth>767){sidebar.classList.remove('cx-mobile-open');sync();}});
+ sync();
+}
     </script>
  
 <script>
