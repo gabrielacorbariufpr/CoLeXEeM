@@ -143,3 +143,17 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
  #menu-btn{width:38px!important;height:38px!important;min-width:38px!important}
  #site-header>div>a>div{width:38px!important;height:38px!important}
 }
+
+/* Em smartphones, o menu lateral abre pela direita; no desktop permanece à esquerda. */
+@media(max-width:767px){
+ #main-nav{
+  inset:0 0 0 auto!important;
+  left:auto!important;
+  right:0!important;
+  border-right:0!important;
+  border-left:1px solid var(--cx-line)!important;
+  box-shadow:-18px 0 48px rgba(20,43,31,.14)!important;
+  transform:translateX(105%)!important;
+ }
+ #main-nav.nav-active{transform:translateX(0)!important}
+}
