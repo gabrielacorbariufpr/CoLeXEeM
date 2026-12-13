@@ -10,7 +10,7 @@ body{background:#fff!important;color:var(--cx-ink);font-family:'DM Sans',sans-se
 #inicio>img,#inicio>.absolute.inset-0{display:none!important}
 #inicio .max-w-6xl{max-width:1240px}
 #inicio h1{font-family:'Fraunces',Georgia,serif!important;font-size:clamp(2rem,3.2vw,3rem)!important;line-height:1.1!important;letter-spacing:-.03em!important;max-width:650px}
-#inicio .grid.md\:grid-cols-2{gap:clamp(28px,6vw,84px)!important}
+#inicio .grid{gap:clamp(28px,6vw,84px)!important}
 #inicio .canva-button{border-radius:3px!important;box-shadow:none!important;transform:none!important}
 #inicio .canva-button[style*="background: rgb(6, 95, 70)"]{background:var(--cx-green)!important}
 #inicio .canva-button[style*="background: rgb(236, 253, 245)"]{background:#fff!important;border:1px solid var(--cx-green)!important;color:var(--cx-green)!important}
@@ -41,7 +41,7 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
  #site-header>div{padding-left:18px!important;padding-right:18px!important}
  #inicio{padding-top:104px!important;padding-bottom:36px!important}
  #inicio h1{font-size:clamp(1.8rem,6vw,2.2rem)!important;line-height:1.12!important;max-width:100%!important}
- #inicio .grid.md\:grid-cols-2{gap:24px!important}
+ #inicio .grid{gap:24px!important}
  #inicio .hidden.md\:block{display:block!important;height:260px!important;min-height:260px!important;max-width:100%;overflow:hidden}
  #inicio .orbit-lg{width:240px!important;height:240px!important}
  #inicio .orbit-sm{width:160px!important;height:160px!important}
@@ -396,7 +396,7 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
  margin-left:0!important;
  margin-right:0!important;
 }
-#inicio .grid.md\\:grid-cols-2{
+#inicio .grid{
  display:grid!important;
  grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr)!important;
  align-items:center!important;
@@ -410,6 +410,6 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
  word-break:normal!important;
 }
 @media(max-width:767px){
- #inicio .grid.md\\:grid-cols-2{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+ #inicio .grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
  #inicio h1[data-template-id="hero-title"]{max-width:none!important}
 }
