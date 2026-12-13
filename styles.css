@@ -922,3 +922,52 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
  #sobre .about-component{min-height:0}
  #sobre .about-difference{grid-template-columns:1fr;gap:18px;padding:26px}
 }
+
+
+/* Seção Sobre em fluxo vertical, seguindo a composição da página inicial. */
+#sobre.colexeem-about .about-intro{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:22px!important;margin-bottom:52px!important;
+}
+#sobre.colexeem-about .about-intro>div{width:100%!important;max-width:100%!important}
+#sobre.colexeem-about .about-title{max-width:1050px!important}
+#sobre.colexeem-about .about-lead,
+#sobre.colexeem-about .about-copy{max-width:1120px!important}
+#sobre.colexeem-about .about-section-heading{
+ max-width:none!important;margin:48px 0 24px!important;text-align:left!important;
+}
+#sobre.colexeem-about .about-capabilities-heading{margin-top:58px!important}
+#sobre.colexeem-about .about-components{
+ display:flex!important;flex-direction:column!important;gap:16px!important;
+}
+#sobre.colexeem-about .about-component{
+ display:grid!important;grid-template-columns:64px minmax(0,1fr)!important;
+ grid-template-rows:auto auto 1fr auto!important;column-gap:20px!important;
+ align-items:start!important;min-height:0!important;padding:24px 28px!important;
+}
+#sobre.colexeem-about .about-component .about-icon{
+ grid-column:1!important;grid-row:1 / span 3!important;margin:0!important;
+}
+#sobre.colexeem-about .about-component .about-number,
+#sobre.colexeem-about .about-component h4,
+#sobre.colexeem-about .about-component p,
+#sobre.colexeem-about .about-component a{
+ grid-column:2!important;
+}
+#sobre.colexeem-about .about-component .about-number{grid-row:1!important}
+#sobre.colexeem-about .about-component h4{grid-row:2!important}
+#sobre.colexeem-about .about-component p{grid-row:3!important}
+#sobre.colexeem-about .about-component a{grid-row:4!important;margin-top:14px!important}
+#sobre.colexeem-about .about-difference{
+ display:flex!important;flex-direction:column!important;gap:18px!important;
+ padding:32px!important;
+}
+#sobre.colexeem-about .about-difference>div{width:100%!important}
+@media(max-width:767px){
+ #sobre.colexeem-about .about-component{
+  grid-template-columns:48px minmax(0,1fr)!important;column-gap:14px!important;
+  padding:20px!important;
+ }
+ #sobre.colexeem-about .about-icon{width:44px!important;height:44px!important}
+ #sobre.colexeem-about .about-difference{padding:24px!important}
+}
