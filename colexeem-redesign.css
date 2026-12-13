@@ -6,10 +6,10 @@ body{background:#fff!important;color:var(--cx-ink);font-family:'DM Sans',sans-se
 #site-header nav a,#site-header nav button{border-radius:2px!important;box-shadow:none!important}
 #site-header nav a:hover,#site-header nav button:hover{background:transparent!important;color:var(--cx-green)!important}
 #site-header nav a[href="#composicao"]{background:var(--cx-green)!important;color:#fff!important;padding:9px 18px!important}
-#inicio{padding-top:145px!important;padding-bottom:64px!important;background:#fff!important}
+#inicio{padding-top:120px!important;padding-bottom:48px!important;background:#fff!important}
 #inicio>img,#inicio>.absolute.inset-0{display:none!important}
 #inicio .max-w-6xl{max-width:1240px}
-#inicio h1{font-family:'Fraunces',Georgia,serif!important;font-size:clamp(2.25rem,4.2vw,4.25rem)!important;line-height:1.12!important;letter-spacing:-.035em!important;max-width:760px}
+#inicio h1{font-family:'Fraunces',Georgia,serif!important;font-size:clamp(2rem,3.2vw,3rem)!important;line-height:1.1!important;letter-spacing:-.03em!important;max-width:650px}
 #inicio .grid.md\:grid-cols-2{gap:clamp(28px,6vw,84px)!important}
 #inicio .canva-button{border-radius:3px!important;box-shadow:none!important;transform:none!important}
 #inicio .canva-button[style*="background: rgb(6, 95, 70)"]{background:var(--cx-green)!important}
@@ -39,8 +39,8 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
 @media(max-width:767px){
  #site-header{top:32px!important}
  #site-header>div{padding-left:18px!important;padding-right:18px!important}
- #inicio{padding-top:118px!important;padding-bottom:42px!important}
- #inicio h1{font-size:clamp(1.7rem,7vw,2.4rem)!important}
+ #inicio{padding-top:104px!important;padding-bottom:36px!important}
+ #inicio h1{font-size:clamp(1.8rem,6vw,2.2rem)!important;line-height:1.12!important;max-width:100%!important}
  #inicio .grid.md\:grid-cols-2{gap:24px!important}
  #inicio .hidden.md\:block{display:block!important;height:260px!important;min-height:260px!important;max-width:100%;overflow:hidden}
  #inicio .orbit-lg{width:240px!important;height:240px!important}
