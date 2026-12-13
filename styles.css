@@ -128,3 +128,18 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
 #main-nav #metodo-submenu{position:static!important;width:100%!important;margin-top:8px!important;box-shadow:none!important;border-color:var(--cx-line)!important}
 @media(max-width:767px){#site-header{top:32px!important}#site-header>div{padding-left:18px!important;padding-right:18px!important}#main-nav{width:min(340px,86vw)!important;padding-top:96px!important}}
 @media(prefers-reduced-motion:reduce){#main-nav{transition:none!important}}
+
+/* Refinamento do cabeçalho: alinhamento e proporção do botão e da marca. */
+#site-header{top:24px!important;background:rgba(255,255,255,.97)!important}
+#site-header>div{max-width:1240px!important;padding-top:10px!important;padding-bottom:10px!important;min-height:60px;align-items:center!important;gap:12px!important}
+#menu-btn{width:40px!important;height:40px!important;min-width:40px!important;padding:0!important;border:1px solid var(--cx-line)!important;border-radius:5px!important;background:#fff!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+#menu-btn:hover{background:var(--cx-soft)!important}
+#site-header>a,#site-header>div>a{display:inline-flex!important;align-items:center!important;gap:10px!important;line-height:1!important}
+#site-header>div>a>div{width:40px!important;height:40px!important}
+#site-header>div>a strong{font-size:17px!important;letter-spacing:-.02em!important;white-space:nowrap}
+@media(max-width:767px){
+ #site-header{top:32px!important}
+ #site-header>div{min-height:56px;padding-left:18px!important;padding-right:18px!important;gap:10px!important}
+ #menu-btn{width:38px!important;height:38px!important;min-width:38px!important}
+ #site-header>div>a>div{width:38px!important;height:38px!important}
+}
