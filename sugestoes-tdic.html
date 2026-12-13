@@ -229,6 +229,40 @@ html, body { max-width: 100%; overflow-x: hidden; }
 @media(prefers-reduced-motion:reduce){.cx-sidebar{transition:none}}
 </style>
 
+
+<style id="tdic-menu-icon-layout">
+/* Esta organização visual é exclusiva da página Sugestões de TDIC. */
+body.tdic-page .cx-side-nav{align-items:stretch!important;gap:10px!important}
+body.tdic-page .cx-nav-group{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+body.tdic-page .cx-nav-heading,
+body.tdic-page .cx-nav-link{
+  min-height:88px!important;width:100%!important;
+  display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:center!important;
+  gap:7px!important;padding:10px 8px!important;
+  text-align:center!important;border-radius:14px!important;
+  line-height:1.25!important;
+}
+body.tdic-page .cx-nav-icon{
+  width:38px!important;height:38px!important;flex:0 0 38px!important;
+  display:grid!important;place-items:center!important;color:#a9c4bd!important;
+}
+body.tdic-page .cx-nav-icon svg{width:34px!important;height:34px!important;stroke-width:1.9!important}
+body.tdic-page .cx-nav-link:hover{background:#e8f1ef!important}
+body.tdic-page .cx-sub-link{
+  margin:3px 0!important;padding:9px 8px!important;
+  text-align:center!important;border-radius:10px!important;
+}
+@media(min-width:768px){
+ body.tdic-page .cx-sidebar{padding:18px 10px!important}
+}
+@media(max-width:767px){
+ body.tdic-page .cx-sidebar{padding:18px 10px!important}
+ body.tdic-page .cx-nav-heading,
+ body.tdic-page .cx-nav-link{min-height:82px!important}
+}
+</style>
+
 </head>
  <body data-template-id="__page-root" class="w-full min-h-screen tdic-page" style="background: rgb(248, 250, 249);">
   <!-- Barra de acessibilidade -->
