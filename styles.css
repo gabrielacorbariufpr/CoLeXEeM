@@ -56,150 +56,131 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
 #inicio h1[data-template-id="hero-title"]{font-size:clamp(2rem,3.2vw,3rem)!important;line-height:1.1!important;max-width:650px!important;}
 @media(max-width:767px){#inicio h1[data-template-id="hero-title"]{font-size:clamp(1.8rem,6vw,2.2rem)!important;max-width:100%!important;}}
 
-
-/* Menu mobile: painel opaco para separar a navegação do conteúdo da página. */
-@media (max-width: 767px) {
-  #main-nav {
-    position: fixed !important;
-    top: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    left: auto !important;
-    width: min(82vw, 340px) !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    padding: 96px 24px 32px !important;
-    background: #ffffff !important;
-    opacity: 1 !important;
-    box-shadow: -18px 0 42px rgba(20, 43, 31, .16) !important;
-    border-left: 1px solid var(--cx-line) !important;
-    z-index: 100 !important;
-  }
-
-  #main-nav a,
-  #main-nav button {
-    background-color: transparent;
-  }
-
-  #main-nav a[href="#composicao"] {
-    background: var(--cx-green) !important;
-    color: #ffffff !important;
-    width: 100%;
-    justify-content: center;
-  }
-
-  #main-nav #metodo-menu,
-  #main-nav > a:not([href="#composicao"]) {
-    width: 100%;
-  }
-
-  #main-nav #metodo-menu-btn {
-    width: 100%;
-    justify-content: space-between;
-  }
+/* Navegação lateral: aberta no desktop e recolhida no mobile. */
+#site-header{
+  top:24px!important;
+  z-index:120!important;
+  background:rgba(255,255,255,.97)!important;
+  box-shadow:0 1px 0 rgba(23,63,44,.10)!important;
 }
-
-
-
-/* Navegação lateral recolhida por botão em desktop e dispositivos móveis. */
-#site-header{background:rgba(255,255,255,.97)!important;box-shadow:0 1px 0 rgba(23,63,44,.10)!important}
-#site-header>div{justify-content:flex-start!important;gap:16px!important}
-#menu-btn{display:inline-flex!important;flex:0 0 auto;position:relative;z-index:120!important;cursor:pointer}
-#main-nav{position:fixed!important;inset:0 auto 0 0!important;width:340px!important;max-width:86vw!important;height:100vh!important;height:100dvh!important;padding:104px 28px 32px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:14px!important;overflow-y:auto!important;background:#fff!important;border-right:1px solid var(--cx-line)!important;box-shadow:18px 0 48px rgba(20,43,31,.14)!important;opacity:1!important;z-index:110!important;transform:translateX(-105%)!important;transition:transform .28s ease!important}
-#main-nav.nav-active{transform:translateX(0)!important}
-#main-nav #metodo-menu,#main-nav>a:not([href="#composicao"]){width:100%!important}
-#main-nav #metodo-menu-btn{width:100%!important;justify-content:space-between!important}
-#main-nav a,#main-nav button{font-size:1rem}
-#main-nav a[href="#composicao"]{width:100%!important;justify-content:center!important;background:var(--cx-green)!important;color:#fff!important}
-#main-nav #metodo-submenu{position:static!important;width:100%!important;margin-top:8px!important;box-shadow:none!important;border-color:var(--cx-line)!important}
-@media(max-width:767px){#site-header{top:32px!important}#site-header>div{padding-left:18px!important;padding-right:18px!important}#main-nav{width:min(340px,86vw)!important;padding-top:96px!important}}
-@media(prefers-reduced-motion:reduce){#main-nav{transition:none!important}}
-
-/* Navegação lateral recolhida por botão em desktop e dispositivos móveis. */
-#site-header{background:rgba(255,255,255,.97)!important;box-shadow:0 1px 0 rgba(23,63,44,.10)!important}
-#site-header>div{justify-content:flex-start!important;gap:16px!important}
-#menu-btn{display:inline-flex!important;flex:0 0 auto;position:relative;z-index:120!important;cursor:pointer}
-#main-nav{position:fixed!important;inset:0 auto 0 0!important;width:340px!important;max-width:86vw!important;height:100vh!important;height:100dvh!important;padding:104px 28px 32px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:14px!important;overflow-y:auto!important;background:#fff!important;border-right:1px solid var(--cx-line)!important;box-shadow:18px 0 48px rgba(20,43,31,.14)!important;opacity:1!important;z-index:110!important;transform:translateX(-105%)!important;transition:transform .28s ease!important}
-#main-nav.nav-active{transform:translateX(0)!important}
-#main-nav #metodo-menu,#main-nav>a:not([href="#composicao"]){width:100%!important}
-#main-nav #metodo-menu-btn{width:100%!important;justify-content:space-between!important}
-#main-nav a,#main-nav button{font-size:1rem}
-#main-nav a[href="#composicao"]{width:100%!important;justify-content:center!important;background:var(--cx-green)!important;color:#fff!important}
-#main-nav #metodo-submenu{position:static!important;width:100%!important;margin-top:8px!important;box-shadow:none!important;border-color:var(--cx-line)!important}
-@media(max-width:767px){#site-header{top:32px!important}#site-header>div{padding-left:18px!important;padding-right:18px!important}#main-nav{width:min(340px,86vw)!important;padding-top:96px!important}}
-@media(prefers-reduced-motion:reduce){#main-nav{transition:none!important}}
-
-/* Refinamento do cabeçalho: alinhamento e proporção do botão e da marca. */
-#site-header{top:24px!important;background:rgba(255,255,255,.97)!important}
-#site-header>div{max-width:1240px!important;padding-top:10px!important;padding-bottom:10px!important;min-height:60px;align-items:center!important;gap:12px!important}
-#menu-btn{width:40px!important;height:40px!important;min-width:40px!important;padding:0!important;border:1px solid var(--cx-line)!important;border-radius:5px!important;background:#fff!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
-#menu-btn:hover{background:var(--cx-soft)!important}
-#site-header>a,#site-header>div>a{display:inline-flex!important;align-items:center!important;gap:10px!important;line-height:1!important}
+#site-header>div{
+  max-width:1240px!important;
+  min-height:60px;
+  padding-top:10px!important;
+  padding-bottom:10px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+}
+#site-header>div>a{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin-right:auto!important;
+  line-height:1!important;
+}
 #site-header>div>a>div{width:40px!important;height:40px!important}
-#site-header>div>a strong{font-size:17px!important;letter-spacing:-.02em!important;white-space:nowrap}
-@media(max-width:767px){
- #site-header{top:32px!important}
- #site-header>div{min-height:56px;padding-left:18px!important;padding-right:18px!important;gap:10px!important}
- #menu-btn{width:38px!important;height:38px!important;min-width:38px!important}
- #site-header>div>a>div{width:38px!important;height:38px!important}
+#site-header>div>a strong{
+  font-size:17px!important;
+  letter-spacing:-.02em!important;
+  white-space:nowrap;
 }
-
-/* Em smartphones, o menu lateral abre pela direita; no desktop permanece à esquerda. */
-@media(max-width:767px){
- #main-nav{
-  inset:0 0 0 auto!important;
-  left:auto!important;
-  right:0!important;
-  border-right:0!important;
-  border-left:1px solid var(--cx-line)!important;
-  box-shadow:-18px 0 48px rgba(20,43,31,.14)!important;
-  transform:translateX(105%)!important;
- }
- #main-nav.nav-active{transform:translateX(0)!important}
-}
-
-/* Alinha todo o conjunto do cabeçalho à direita em smartphones. */
-@media(max-width:767px){
- #site-header>div{
-  justify-content:flex-end!important;
+#menu-btn{
+  display:inline-flex!important;
+  flex:0 0 40px!important;
+  width:40px!important;
+  height:40px!important;
   margin-left:auto!important;
-  margin-right:0!important;
- }
+  order:2!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0!important;
+  position:relative;
+  z-index:130!important;
+  cursor:pointer;
+  border:1px solid var(--cx-line)!important;
+  border-radius:5px!important;
+  background:#fff!important;
 }
-
-/* Marca à esquerda e botão do menu à direita em todas as larguras. */
-#site-header>div{justify-content:space-between!important}
-#site-header>div>a{margin-right:auto!important}
-#menu-btn{margin-left:auto!important;order:2!important}
-@media(max-width:767px){
- #site-header>div{justify-content:space-between!important}
- #site-header>div>a{margin-right:auto!important}
- #menu-btn{margin-left:auto!important}
-}
-
-/* Menu lateral visível por padrão no desktop, com opção de recolher. */
-@media(min-width:768px){
- #main-nav{
+#menu-btn:hover{background:var(--cx-soft)!important}
+#main-nav{
   position:fixed!important;
-  top:74px!important;left:0!important;right:auto!important;
-  width:280px!important;max-width:280px!important;
+  top:74px!important;
+  bottom:0!important;
+  left:0!important;
+  right:auto!important;
+  width:280px!important;
+  max-width:86vw!important;
   height:calc(100vh - 74px)!important;
+  height:calc(100dvh - 74px)!important;
   padding:28px 22px!important;
-  transform:translateX(0)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:14px!important;
+  overflow-y:auto!important;
+  opacity:1!important;
   background:#fff!important;
   border-right:1px solid var(--cx-line)!important;
   border-left:0!important;
   box-shadow:8px 0 28px rgba(20,43,31,.08)!important;
-  z-index:90!important;
- }
- #main-nav.nav-collapsed{transform:translateX(-105%)!important}
- #main-nav.nav-active{transform:translateX(0)!important}
- #site-header{z-index:120!important}
- #site-header>div{justify-content:space-between!important}
- #site-header>div>a{margin-right:auto!important}
- #menu-btn{margin-left:auto!important;order:2!important}
+  z-index:110!important;
+  transform:translateX(0)!important;
+  transition:transform .28s ease!important;
+}
+#main-nav.nav-collapsed{transform:translateX(-105%)!important}
+#main-nav #metodo-menu,
+#main-nav>a:not([href="#composicao"]){width:100%!important}
+#main-nav #metodo-menu-btn{
+  width:100%!important;
+  justify-content:space-between!important;
+}
+#main-nav a,#main-nav button{font-size:1rem}
+#main-nav a[href="#composicao"]{
+  width:100%!important;
+  justify-content:center!important;
+  background:var(--cx-green)!important;
+  color:#fff!important;
+}
+#main-nav #metodo-submenu{
+  position:static!important;
+  width:100%!important;
+  margin-top:8px!important;
+  box-shadow:none!important;
+  border-color:var(--cx-line)!important;
 }
 @media(max-width:767px){
- #main-nav{transform:translateX(105%)!important;right:0!important;left:auto!important}
- #main-nav.nav-active{transform:translateX(0)!important}
+  #site-header{top:32px!important}
+  #site-header>div{
+    min-height:56px;
+    padding-left:18px!important;
+    padding-right:18px!important;
+    gap:10px!important;
+  }
+  #site-header>div>a>div{width:38px!important;height:38px!important}
+  #menu-btn{
+    flex-basis:38px!important;
+    width:38px!important;
+    height:38px!important;
+  }
+  #main-nav{
+    top:0!important;
+    right:0!important;
+    bottom:0!important;
+    left:auto!important;
+    width:min(340px,86vw)!important;
+    height:100vh!important;
+    height:100dvh!important;
+    padding:96px 24px 32px!important;
+    border-right:0!important;
+    border-left:1px solid var(--cx-line)!important;
+    box-shadow:-18px 0 48px rgba(20,43,31,.14)!important;
+    transform:translateX(105%)!important;
+  }
+  #main-nav.nav-active{transform:translateX(0)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #main-nav{transition:none!important}
 }
