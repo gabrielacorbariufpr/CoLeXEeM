@@ -2701,7 +2701,6 @@ const elementData = {
         const metodoMenuIcon = document.getElementById('metodo-menu-icon');
         const isMobileMenu = () => window.matchMedia('(max-width: 767px)').matches;
         const menuStorageKey = 'colexeem-menu-collapsed';
-        if (!isMobileMenu() && localStorage.getItem(menuStorageKey) === '1') nav.classList.add('nav-collapsed');
         const syncMenuButton = () => {
           const expanded = isMobileMenu() ? nav.classList.contains('nav-active') : !nav.classList.contains('nav-collapsed');
           menuBtn.setAttribute('aria-controls', 'main-nav');
@@ -2709,12 +2708,8 @@ const elementData = {
           menuBtn.setAttribute('aria-label', expanded ? 'Recolher menu' : 'Abrir menu');
         };
         menuBtn.addEventListener('click', () => {
-          if (isMobileMenu()) nav.classList.toggle('nav-active');
-          else {
-            nav.classList.toggle('nav-collapsed');
-            if (nav.classList.contains('nav-collapsed')) { localStorage.setItem(menuStorageKey, '1'); closeMetodoMenu(); }
-            else localStorage.removeItem(menuStorageKey);
-          }
+          if (!isMobileMenu()) return;
+          nav.classList.toggle('nav-active');
           syncMenuButton();
         });
         syncMenuButton();
@@ -2775,7 +2770,6 @@ const elementData = {
 
         nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
           if (isMobileMenu()) nav.classList.remove('nav-active');
-          else { nav.classList.add('nav-collapsed'); localStorage.setItem(menuStorageKey, '1'); }
           syncMenuButton(); closeMetodoMenu();
         }));
         const header = document.getElementById('site-header');
