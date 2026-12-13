@@ -520,11 +520,12 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
   #como-usar .grid.md\\:grid-cols-2{grid-template-columns:minmax(0,1fr)!important}
 }
 
-/* Ordem de leitura do protótipo: hero, três cartões informativos e aplicação detalhada. */
+/* Posicionamento explícito dos blocos na página inicial. */
 @media(min-width:1100px){
- #conteudo-principal>#inicio{grid-row:1!important}
- #conteudo-principal>#sobre{grid-row:2!important}
- #conteudo-principal>#objetivo{grid-row:2!important}
- #conteudo-principal>#como-usar{grid-row:2!important}
- #conteudo-principal>#composicao{grid-row:3!important}
+ #conteudo-principal{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important}
+ #conteudo-principal>#inicio{grid-column:1 / -1!important;grid-row:1!important}
+ #conteudo-principal>#sobre{grid-column:1!important;grid-row:2!important}
+ #conteudo-principal>#objetivo{grid-column:2!important;grid-row:2!important}
+ #conteudo-principal>#como-usar{grid-column:3!important;grid-row:2!important}
+ #conteudo-principal>#composicao{grid-column:1 / -1!important;grid-row:3!important}
 }
