@@ -258,6 +258,32 @@ body.dashboard-page #conteudo-principal > #dashboard > div{
 }
 </style>
 
+
+<style id="colexeem-dashboard-isolated-layout">
+/* Nesta rota, todas as seções do site são ocultadas globalmente,
+   mantendo apenas a seção do dashboard, mesmo que a estrutura seja aninhada. */
+body.dashboard-page #conteudo-principal{
+ display:block!important;width:100%!important;max-width:none!important;min-width:0!important;
+ margin:0!important;padding:0!important;columns:1!important;column-count:1!important;
+ column-width:auto!important;grid-template-columns:minmax(0,1fr)!important;
+}
+body.dashboard-page #conteudo-principal section:not(#dashboard){
+ display:none!important;visibility:hidden!important;
+}
+body.dashboard-page #conteudo-principal #dashboard{
+ display:block!important;visibility:visible!important;position:relative!important;
+ float:none!important;clear:both!important;width:100%!important;max-width:none!important;
+ min-width:0!important;margin:0!important;padding:4.5rem clamp(20px,5vw,76px) 5rem!important;
+ box-sizing:border-box!important;columns:1!important;column-count:1!important;
+ grid-column:1/-1!important;
+}
+body.dashboard-page #conteudo-principal #dashboard>.max-w-6xl{
+ display:block!important;width:100%!important;max-width:1320px!important;
+ margin-left:auto!important;margin-right:auto!important;
+}
+body.dashboard-page footer#rodape{display:none!important}
+@media(max-width:767px){body.dashboard-page #conteudo-principal #dashboard{padding:2rem 16px 3rem!important}}
+</style>
 </head>
  <body data-template-id="__page-root" class="dashboard-page w-full min-h-screen" style="background: rgb(248, 250, 249);">
   <!-- Barra de acessibilidade -->
