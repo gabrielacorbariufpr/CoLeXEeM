@@ -789,3 +789,45 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
     line-height:1.55!important;
   }
 }
+
+
+/* Acessibilidade tipográfica — escala ampliada em todas as páginas e campos. */
+#conteudo-principal {
+  font-size:17px!important;
+  line-height:1.7!important;
+}
+#conteudo-principal :is(p,li,label,th,td,dd,dt,legend,figcaption,blockquote) {
+  font-size:17px!important;
+  line-height:1.7!important;
+}
+#conteudo-principal :is(input,textarea,select,option,button) {
+  font-size:17px!important;
+  line-height:1.5!important;
+}
+#conteudo-principal :is(input,textarea,select) {
+  min-height:46px;
+}
+#conteudo-principal textarea {
+  min-height:120px;
+}
+#conteudo-principal :is(.text-xs,.text-sm,small,[class*="text-[11px]"],[class*="text-[12px]"],[class*="text-[13px]"],[class*="text-[14px]"]) {
+  font-size:15px!important;
+  line-height:1.55!important;
+}
+#conteudo-principal :is(h1,h2,h3,h4) {
+  line-height:1.25!important;
+}
+#conteudo-principal h2 {font-size:clamp(1.65rem,2.2vw,2.15rem)!important}
+#conteudo-principal h3 {font-size:clamp(1.25rem,1.6vw,1.55rem)!important}
+#site-header .cx-brand strong {font-size:22px!important}
+.cx-nav-heading,.cx-nav-link {font-size:16px!important;line-height:1.5!important}
+.cx-sub-link {font-size:15px!important;line-height:1.5!important}
+@media(max-width:767px) {
+  #conteudo-principal {font-size:16px!important}
+  #conteudo-principal :is(p,li,label,th,td,dd,dt,legend,figcaption,blockquote) {
+    font-size:16px!important;
+  }
+  #conteudo-principal :is(input,textarea,select,option,button) {
+    font-size:16px!important;
+  }
+}
