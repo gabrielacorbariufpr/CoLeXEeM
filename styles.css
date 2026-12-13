@@ -734,3 +734,58 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
   #inicio > .max-w-6xl > .grid,
   #inicio > .max-w-6xl > .mt-12.grid {display:grid!important;grid-template-columns:minmax(0,1fr)!important}
 }
+
+
+/* Correção dos três cartões-resumo: estilizar somente o cartão externo. */
+@media (min-width: 1100px) {
+  #inicio .mt-12.grid > [data-template-id="summary-1"],
+  #inicio .mt-12.grid > [data-template-id="summary-2"],
+  #inicio .mt-12.grid > [data-template-id="summary-3"] {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:118px!important;
+    height:auto!important;
+    padding:20px 22px!important;
+    margin:0!important;
+    border:1px solid #dcebe2!important;
+    border-radius:15px!important;
+    background:#fff!important;
+    box-sizing:border-box!important;
+    overflow:visible!important;
+  }
+  #inicio .mt-12.grid > [data-template-id="summary-1"] > *,
+  #inicio .mt-12.grid > [data-template-id="summary-2"] > *,
+  #inicio .mt-12.grid > [data-template-id="summary-3"] > * {
+    display:block!important;
+    position:static!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    white-space:normal!important;
+    overflow:visible!important;
+    overflow-wrap:break-word!important;
+    word-break:normal!important;
+    box-sizing:border-box!important;
+  }
+  #inicio .mt-12.grid > [data-template-id="summary-1"] > strong,
+  #inicio .mt-12.grid > [data-template-id="summary-2"] > strong,
+  #inicio .mt-12.grid > [data-template-id="summary-3"] > strong {
+    margin-bottom:8px!important;
+    line-height:1.35!important;
+  }
+  #inicio .mt-12.grid > [data-template-id="summary-1"] > span,
+  #inicio .mt-12.grid > [data-template-id="summary-2"] > span,
+  #inicio .mt-12.grid > [data-template-id="summary-3"] > span {
+    line-height:1.55!important;
+  }
+}
