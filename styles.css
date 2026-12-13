@@ -98,3 +98,18 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
     justify-content: space-between;
   }
 }
+
+
+/* Navegação mobile abre pela lateral esquerda. */
+@media (max-width: 767px) {
+  #main-nav {
+    left: 0 !important;
+    right: auto !important;
+    transform: translateX(-100%) !important;
+    transition: transform .3s ease !important;
+  }
+
+  #main-nav.nav-active {
+    transform: translateX(0) !important;
+  }
+}
