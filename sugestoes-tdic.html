@@ -154,6 +154,23 @@ html, body { max-width: 100%; overflow-x: hidden; }
   }
 </style>
 \n<style>@media(min-width:768px){#site-header{z-index:120!important}#site-header>div{display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:14px!important}#site-header>div>a{order:1!important;margin:0!important}#menu-btn{order:0!important;display:inline-flex!important;flex:0 0 40px!important;width:40px!important;height:40px!important;margin:0!important;align-items:center!important;justify-content:center!important;z-index:130!important}#main-nav{position:fixed!important;top:74px!important;bottom:0!important;left:0!important;right:auto!important;width:280px!important;max-width:86vw!important;height:calc(100vh - 74px)!important;height:calc(100dvh - 74px)!important;padding:28px 22px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:14px!important;overflow-y:auto!important;background:#fff!important;border-right:1px solid #dce4dc!important;box-shadow:8px 0 28px rgba(20,43,31,.08)!important;z-index:110!important;transform:translateX(0)!important;transition:transform .28s ease!important}#main-nav.nav-collapsed{transform:translateX(-105%)!important}#main-nav #metodo-menu,#main-nav>a:not([href*="#composicao"]){width:100%!important}#main-nav #metodo-menu-btn{width:100%!important;justify-content:space-between!important}}@media(max-width:767px){#main-nav{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(340px,86vw)!important;height:100vh!important;height:100dvh!important;padding:96px 24px 32px!important;background:#fff!important;border-left:1px solid #dce4dc!important;box-shadow:-18px 0 48px rgba(20,43,31,.14)!important;transform:translateX(105%)!important}#main-nav.nav-active{transform:translateX(0)!important}}</style>
+<style>
+@media(min-width:768px){
+ #site-header{z-index:120!important}
+ #site-header>div{display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:14px!important}
+ #menu-btn{order:0!important;display:inline-flex!important;flex:0 0 40px!important;width:40px!important;height:40px!important;margin:0!important;align-items:center!important;justify-content:center!important;z-index:130!important;padding:0!important;border:1px solid #dce4dc!important;border-radius:5px!important;background:#fff!important}
+ #site-header>div>a{order:1!important;margin:0!important}
+ #main-nav{position:fixed!important;top:74px!important;bottom:0!important;left:0!important;right:auto!important;width:280px!important;max-width:86vw!important;height:calc(100vh - 74px)!important;height:calc(100dvh - 74px)!important;padding:28px 22px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:14px!important;overflow-y:auto!important;background:#fff!important;border-right:1px solid #dce4dc!important;box-shadow:8px 0 28px rgba(20,43,31,.08)!important;z-index:110!important;transform:translateX(0)!important;transition:transform .28s ease!important}
+ #main-nav.nav-collapsed{transform:translateX(-105%)!important}
+ #main-nav #metodo-menu,#main-nav>a{width:100%!important}
+ #main-nav #metodo-menu-btn{width:100%!important;justify-content:space-between!important}
+}
+@media(max-width:767px){
+ #menu-btn{display:inline-flex!important}
+ #main-nav{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(340px,86vw)!important;height:100vh!important;height:100dvh!important;padding:96px 24px 32px!important;background:#fff!important;border-left:1px solid #dce4dc!important;box-shadow:-18px 0 48px rgba(20,43,31,.14)!important;transform:translateX(105%)!important}
+ #main-nav.nav-active{transform:translateX(0)!important}
+}
+</style>
 </head>
  <body data-template-id="__page-root" class="dashboard-page w-full min-h-screen" style="background: rgb(248, 250, 249);">
   <!-- Barra de acessibilidade -->
@@ -202,7 +219,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between"><a href="./index.html#inicio" class="flex items-center gap-3">
      <div class="w-12 h-12 flex items-center justify-center shrink-0">
       <img src="colexeem-logo.png" alt="" aria-hidden="true" class="w-full h-full object-contain" style="display:block;">
-     </div><strong class="text-emerald-900 font-bold text-lg">CoLeXEeM</strong> </a> <button id="menu-btn" type="button" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Abrir menu"> <span class="w-6 h-0.5 bg-emerald-900 rounded"></span><span class="w-6 h-0.5 bg-emerald-900 rounded"></span><span class="w-6 h-0.5 bg-emerald-900 rounded"></span> </button> 
+     </div><strong class="text-emerald-900 font-bold text-lg">CoLeXEeM</strong> </a> <button id="menu-btn" type="button" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Abrir menu"> <span class="w-6 h-0.5 bg-emerald-900 rounded"></span><span class="w-6 h-0.5 bg-emerald-900 rounded"></span><span class="w-6 h-0.5 bg-emerald-900 rounded"></span> </button>  
     <nav id="main-nav" class="fixed md:relative top-0 right-0 h-full md:h-auto w-72 md:w-auto bg-white md:bg-transparent shadow-xl md:shadow-none transform translate-x-full md:translate-x-0 transition-transform duration-300 flex flex-col md:flex-row items-start md:items-center gap-3 md:gap-5 p-8 md:p-0 z-50" aria-label="Navegação principal">
       <a href="./index.html#composicao" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 font-semibold transition-colors">Aplicar</a>
 
