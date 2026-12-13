@@ -157,3 +157,12 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
  }
  #main-nav.nav-active{transform:translateX(0)!important}
 }
+
+/* Alinha todo o conjunto do cabeçalho à direita em smartphones. */
+@media(max-width:767px){
+ #site-header>div{
+  justify-content:flex-end!important;
+  margin-left:auto!important;
+  margin-right:0!important;
+ }
+}
