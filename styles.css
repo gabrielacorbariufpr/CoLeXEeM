@@ -366,3 +366,50 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
  #inicio h1[data-template-id="hero-title"]{font-size:clamp(1.8rem,7vw,2.4rem)!important;line-height:1.12!important}
 }
 @media(prefers-reduced-motion:reduce){.cx-sidebar{transition:none!important}}
+
+
+/* Correção de fluxo: as seções da página devem ficar empilhadas, não em colunas. */
+.cx-main-column{display:block!important;flex:1 1 0!important;min-width:0!important}
+#conteudo-principal{
+ display:block!important;
+ position:relative!important;
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+}
+#conteudo-principal>section{
+ display:block!important;
+ position:relative!important;
+ float:none!important;
+ clear:both!important;
+ flex:none!important;
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+}
+#conteudo-principal>section>.max-w-6xl,
+#conteudo-principal>section>.max-w-5xl,
+#conteudo-principal>section>.max-w-4xl{
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ margin-left:0!important;
+ margin-right:0!important;
+}
+#inicio .grid.md\\:grid-cols-2{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr)!important;
+ align-items:center!important;
+ gap:clamp(28px,4vw,72px)!important;
+}
+#inicio .fade-up{min-width:0!important}
+#inicio h1[data-template-id="hero-title"]{
+ width:100%!important;
+ max-width:760px!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+}
+@media(max-width:767px){
+ #inicio .grid.md\\:grid-cols-2{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+ #inicio h1[data-template-id="hero-title"]{max-width:none!important}
+}
