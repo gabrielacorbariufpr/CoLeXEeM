@@ -223,3 +223,21 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
     max-width:100%!important;
   }
 }
+
+
+/* Cabeçalho desktop: botão e identidade agrupados à esquerda. */
+@media(min-width:768px){
+  #site-header>div{
+    justify-content:flex-start!important;
+    gap:14px!important;
+  }
+  #menu-btn{
+    order:0!important;
+    margin:0!important;
+    flex:0 0 40px!important;
+  }
+  #site-header>div>a{
+    order:1!important;
+    margin:0!important;
+  }
+}
