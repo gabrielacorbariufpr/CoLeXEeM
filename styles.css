@@ -452,9 +452,9 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
     padding:0!important;
     margin:0!important;
   }
-  #sobre .grid.md\\:grid-cols-2,
-  #objetivo .grid.md\\:grid-cols-2,
-  #como-usar .grid.md\\:grid-cols-2{
+  #sobre .grid,
+  #objetivo .grid,
+  #como-usar .grid{
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
     gap:18px!important;
