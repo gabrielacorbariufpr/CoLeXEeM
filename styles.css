@@ -166,3 +166,13 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
   margin-right:0!important;
  }
 }
+
+/* Marca à esquerda e botão do menu à direita em todas as larguras. */
+#site-header>div{justify-content:space-between!important}
+#site-header>div>a{margin-right:auto!important}
+#menu-btn{margin-left:auto!important;order:2!important}
+@media(max-width:767px){
+ #site-header>div{justify-content:space-between!important}
+ #site-header>div>a{margin-right:auto!important}
+ #menu-btn{margin-left:auto!important}
+}
