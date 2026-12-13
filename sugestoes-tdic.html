@@ -269,6 +269,24 @@ body.tdic-page #conteudo-principal>#camada-tdic>.max-w-6xl{
  body.tdic-page #conteudo-principal>#camada-tdic{padding:2rem 16px 3rem!important}
 }
 </style>
+
+<style id="colexeem-tdic-isolated-layout">
+/* A seção de TDIC fica fora do main original. Isole-a para impedir
+   que as colunas/seções da página inicial e do dashboard vazem para esta rota. */
+body.tdic-page #conteudo-principal{display:none!important}
+body.tdic-page #camada-tdic{
+ display:block!important;visibility:visible!important;position:relative!important;
+ float:none!important;clear:both!important;width:100%!important;max-width:none!important;
+ min-width:0!important;margin:0!important;padding:4.5rem clamp(20px,5vw,76px) 5rem!important;
+ box-sizing:border-box!important;columns:1!important;column-count:1!important;
+}
+body.tdic-page #camada-tdic>.max-w-6xl{
+ display:block!important;width:100%!important;max-width:1320px!important;
+ margin-left:auto!important;margin-right:auto!important;columns:1!important;column-count:1!important;
+}
+body.tdic-page footer#rodape{display:none!important}
+@media(max-width:767px){body.tdic-page #camada-tdic{padding:2rem 16px 3rem!important}}
+</style>
 </head>
  <body data-template-id="__page-root" class="dashboard-page w-full min-h-screen tdic-page" style="background: rgb(248, 250, 249);">
   <!-- Barra de acessibilidade -->
