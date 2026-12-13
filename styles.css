@@ -891,3 +891,34 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
   box-shadow:none!important;
 }
 .cx-layout{border:0!important}
+
+
+/* Seção Sobre reorganizada, inspirada na arquitetura informativa da página Sobre da MEC RED. */
+#sobre.colexeem-about{background:#fff!important;color:#18372b}
+#sobre .about-eyebrow{display:block;margin-bottom:12px;color:#087443;font-size:13px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+#sobre .about-title{max-width:680px;color:#102f22;font-size:clamp(2.1rem,4vw,3.35rem);line-height:1.12;font-weight:750}
+#sobre .about-lead{margin-bottom:16px;color:#214b38;font-size:19px;line-height:1.75}
+#sobre .about-copy{color:#52675b;font-size:17px;line-height:1.8}
+#sobre .about-section-heading{max-width:850px;margin:0 auto 34px;text-align:center}
+#sobre .about-section-heading h3,#sobre .about-difference h3{margin-bottom:12px;color:#102f22;font-size:clamp(1.8rem,3vw,2.45rem);line-height:1.2;font-weight:700}
+#sobre .about-section-heading p{color:#52675b;font-size:17px;line-height:1.7}
+#sobre .about-capabilities-heading{margin-top:68px}
+#sobre .about-components{align-items:stretch}
+#sobre .about-component{display:flex;flex-direction:column;align-items:flex-start;padding:28px;border:1px solid #dcebe2;border-radius:18px;background:#fff;min-height:330px}
+#sobre .about-icon{display:grid;place-items:center;width:52px;height:52px;margin-bottom:24px;border-radius:15px;background:#e5f5eb;color:#087443}
+#sobre .about-icon svg{width:26px;height:26px}
+#sobre .about-number{margin-bottom:10px;color:#648071;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+#sobre .about-component h4{margin-bottom:12px;color:#173c2b;font-size:21px;font-weight:750;line-height:1.3}
+#sobre .about-component p{flex:1;color:#52675b;font-size:16px;line-height:1.7}
+#sobre .about-component a,#sobre .about-cta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:#087443;font-size:15px;font-weight:700;text-decoration:none}
+#sobre .about-component a:hover,#sobre .about-cta:hover{text-decoration:underline}
+#sobre .about-component a svg,#sobre .about-cta svg{width:17px;height:17px}
+#sobre .about-difference{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start;padding:38px;border-radius:20px;background:#eef8f1}
+#sobre .about-difference-copy p{color:#385747;font-size:17px;line-height:1.8}
+@media(max-width:767px){
+ #sobre .about-intro{gap:24px}
+ #sobre .about-section-heading{text-align:left}
+ #sobre .about-capabilities-heading{margin-top:46px}
+ #sobre .about-component{min-height:0}
+ #sobre .about-difference{grid-template-columns:1fr;gap:18px;padding:26px}
+}
