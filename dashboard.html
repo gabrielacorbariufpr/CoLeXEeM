@@ -259,6 +259,31 @@ body.dashboard-page #conteudo-principal > #dashboard > div{
 </style>
 
 
+<style id="shared-sidebar-menu-layout">
+
+/* Menu lateral padronizado em todas as páginas do CoLeXEeM. */
+.cx-side-nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+.cx-nav-group{display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:4px 0 10px!important;margin:0 0 2px!important}
+.cx-nav-heading,.cx-nav-link{
+  box-sizing:border-box!important;min-height:82px!important;width:100%!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-items:center!important;gap:7px!important;padding:10px 8px!important;
+  border-radius:14px!important;text-align:center!important;line-height:1.25!important;
+  color:#214b38!important;font-size:16px!important;font-weight:650!important;text-decoration:none!important;
+}
+.cx-nav-heading{cursor:default!important}
+.cx-nav-icon{width:38px!important;height:38px!important;flex:0 0 38px!important;display:grid!important;place-items:center!important;color:#a9c4bd!important}
+.cx-nav-icon svg{width:34px!important;height:34px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.cx-nav-link:hover,.cx-nav-link[aria-current="page"]{background:#e4f3e9!important;color:#087443!important}
+.cx-sub-link{display:block!important;width:100%!important;box-sizing:border-box!important;margin:3px 0!important;padding:9px 8px!important;border-radius:10px!important;color:#63786c!important;text-align:center!important;text-decoration:none!important;font-size:15px!important;line-height:1.35!important}
+.cx-sub-link:hover{background:#e8f1ef!important;color:#087443!important}
+@media(min-width:768px){.cx-sidebar{padding:18px 10px!important}}
+@media(max-width:767px){
+ .cx-sidebar{padding:18px 10px!important}
+ .cx-nav-heading,.cx-nav-link{min-height:78px!important}
+}
+
+</style>
 </head>
  <body data-template-id="__page-root" class="w-full min-h-screen dashboard-page" style="background: rgb(248, 250, 249);">
   <!-- Barra de acessibilidade -->
