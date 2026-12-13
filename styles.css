@@ -184,3 +184,42 @@ button,a{transition:color .18s ease,background-color .18s ease,border-color .18s
 @media(prefers-reduced-motion:reduce){
   #main-nav{transition:none!important}
 }
+
+
+/* Ajuste final do cabeçalho e da tipografia principal. */
+#site-header>div{
+  width:100%!important;
+  max-width:1240px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  justify-content:space-between!important;
+}
+#site-header>div>a{
+  margin-left:0!important;
+  margin-right:auto!important;
+  justify-self:flex-start!important;
+}
+#menu-btn{margin-left:auto!important}
+#inicio h1[data-template-id="hero-title"]{
+  font-size:clamp(1.8rem,2.7vw,2.5rem)!important;
+  line-height:1.12!important;
+  max-width:590px!important;
+}
+@media(max-width:767px){
+  #site-header>div{
+    width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding-left:18px!important;
+    padding-right:18px!important;
+  }
+  #site-header>div>a{
+    margin-left:0!important;
+    margin-right:auto!important;
+  }
+  #inicio h1[data-template-id="hero-title"]{
+    font-size:clamp(1.65rem,5.2vw,1.9rem)!important;
+    line-height:1.15!important;
+    max-width:100%!important;
+  }
+}
