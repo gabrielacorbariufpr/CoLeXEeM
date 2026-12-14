@@ -497,7 +497,52 @@ body .cx-layout aside.cx-sidebar nav#main-nav>a.cx-nav-link>span:last-child{
  body .cx.layout .cx-main-column,body .cx-layout .cx-main-column{width:100%!important;max-width:100%!important;margin:0!important}
 }
 </style>
-</head>
+<style id="sidebar-final-override">
+@media screen and (min-width:768px) {
+ html body.dashboard-page .cx-layout > aside#cx-sidebar,
+ html body.tdic-page .cx-layout > aside#cx-sidebar,
+ html body:not(.dashboard-page):not(.tdic-page) .cx-layout > aside#cx-sidebar {
+  display:block!important; position:fixed!important;
+  top:28px!important; right:auto!important; bottom:0!important; left:0!important;
+  width:234px!important; min-width:234px!important; max-width:234px!important;
+  height:calc(100vh - 28px)!important; margin:0!important;
+  padding:24px 14px!important; box-sizing:border-box!important;
+  overflow-x:hidden!important; overflow-y:auto!important;
+  background:#fff!important; border-right:1px solid #e4ece7!important;
+  z-index:100!important; transform:none!important;
+ }
+ html body.dashboard-page .cx-layout > aside#cx-sidebar nav#main-nav,
+ html body.tdic-page .cx-layout > aside#cx-sidebar nav#main-nav,
+ html body:not(.dashboard-page):not(.tdic-page) .cx-layout > aside#cx-sidebar nav#main-nav {
+  display:flex!important; flex-direction:column!important; flex-wrap:nowrap!important;
+  align-items:stretch!important; justify-content:flex-start!important;
+  width:100%!important; height:auto!important; gap:4px!important;
+ }
+ html body.dashboard-page .cx-layout > aside#cx-sidebar nav#main-nav > a,
+ html body.tdic-page .cx-layout > aside#cx-sidebar nav#main-nav > a,
+ html body:not(.dashboard-page):not(.tdic-page) .cx-layout > aside#cx-sidebar nav#main-nav > a {
+  display:flex!important; flex:0 0 auto!important; position:relative!important;
+  width:100%!important; max-width:100%!important; min-width:0!important;
+  min-height:48px!important; height:auto!important; margin:0!important;
+  padding:10px 12px!important; box-sizing:border-box!important;
+  flex-direction:row!important; align-items:center!important; justify-content:flex-start!important;
+  gap:14px!important; white-space:normal!important; border-radius:12px!important;
+ }
+ html body.dashboard-page .cx-layout > aside#cx-sidebar .cx-menu-brand,
+ html body.tdic-page .cx-layout > aside#cx-sidebar .cx-menu-brand {
+  display:flex!important; width:100%!important; min-height:58px!important;
+  align-items:center!important; justify-content:flex-start!important;
+  margin:0 0 18px!important; padding:6px 10px!important; box-sizing:border-box!important;
+ }
+ html body.dashboard-page .cx-layout > .cx-main-column,
+ html body.tdic-page .cx-layout > .cx-main-column,
+ html body:not(.dashboard-page):not(.tdic-page) .cx-layout > .cx-main-column {
+  display:block!important; position:relative!important;
+  width:calc(100% - 234px)!important; min-width:0!important; max-width:none!important;
+  margin:0 0 0 234px!important; padding:0!important; box-sizing:border-box!important;
+ }
+}
+</style></head>
  <body data-template-id="__page-root" class="w-full min-h-screen tdic-page" style="background: rgb(248, 250, 249);">
   <!-- Barra de acessibilidade -->
   <div id="accessibility-bar" class="accessibility-bar fixed top-0 left-0 w-full z-[60]">
