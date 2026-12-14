@@ -590,6 +590,40 @@ body .cx-layout aside.cx-sidebar nav#main-nav>a.cx-nav-link>span:last-child{
  body.cx-menu-open #cx-mobile-menu-backdrop{display:block!important}
  body.cx-menu-open{overflow:hidden!important}
 }
+</style><style id="home-mobile-fixed-drawer-final">
+@media screen and (max-width:767px){
+ /* Evita que overflow horizontal transforme o body em contêiner de rolagem do painel fixo. */
+ html{overflow-x:clip!important}
+ body{overflow-x:clip!important}
+ body>#cx-sidebar#cx-sidebar.cx-sidebar{
+  position:fixed!important;
+  top:90px!important;right:0!important;bottom:0!important;left:auto!important;
+  width:min(340px,88vw)!important;max-width:88vw!important;min-width:0!important;
+  height:auto!important;max-height:none!important;
+  margin:0!important;box-sizing:border-box!important;
+  z-index:2147482000!important;
+  transform:translate3d(105%,0,0)!important;
+  visibility:hidden!important;pointer-events:none!important;
+  transition:transform .24s ease,visibility .24s ease!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  will-change:transform!important;
+ }
+ body>#cx-sidebar#cx-sidebar.cx-sidebar.cx-mobile-open{
+  position:fixed!important;top:90px!important;right:0!important;bottom:0!important;left:auto!important;
+  transform:translate3d(0,0,0)!important;
+  visibility:visible!important;pointer-events:auto!important;
+ }
+ #site-header{
+  position:fixed!important;top:32px!important;left:0!important;right:0!important;
+  z-index:2147483000!important;transform:none!important;
+ }
+ #cx-mobile-menu-backdrop{
+  position:fixed!important;top:90px!important;right:0!important;bottom:0!important;left:0!important;
+  z-index:2147481000!important;
+ }
+}
 </style></head>
  <body data-template-id="__page-root" class="w-full min-h-screen" style="background: rgb(248, 250, 249);">
   <!-- Barra de acessibilidade -->
