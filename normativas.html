@@ -624,49 +624,93 @@ body .cx-layout aside.cx-sidebar nav#main-nav>a.cx-nav-link>span:last-child{
   z-index:2147481000!important;
  }
 }
-</style></head>
+</style><style id="cx-accessibility-unified-style">
+.accessibility-bar{
+ position:fixed!important;inset:0 0 auto 0!important;z-index:300!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:16px!important;width:100%!important;min-height:32px!important;height:32px!important;
+ padding:0 14px!important;box-sizing:border-box!important;overflow-x:auto!important;
+ background:#fff!important;border-bottom:1px solid #e5e9e6!important;
+ color:#657168!important;font-family:'DM Sans',Arial,sans-serif!important;
+ font-size:10px!important;line-height:1!important;white-space:nowrap!important;
+}
+.accessibility-shortcuts,.accessibility-tools{
+ display:flex!important;align-items:center!important;gap:clamp(9px,1.6vw,28px)!important;
+ min-width:max-content!important;height:100%!important;
+}
+.accessibility-shortcuts{flex:1 1 auto!important;justify-content:space-between!important}
+.accessibility-shortcuts a{
+ color:#69736d!important;text-decoration:none!important;font-size:10px!important;
+ line-height:1!important;padding:4px 0!important;border-radius:3px!important;
+}
+.accessibility-shortcuts a:hover,.accessibility-shortcuts a:focus-visible{
+ color:#087354!important;text-decoration:underline!important;
+}
+.accessibility-tools{flex:0 0 auto!important;gap:8px!important}
+.accessibility-label,.accessibility-name{color:#68736c!important;font-size:10px!important}
+.accessibility-control{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:18px!important;min-height:22px!important;padding:2px 3px!important;
+ border:0!important;border-radius:3px!important;background:transparent!important;
+ color:#526159!important;font-family:inherit!important;font-size:10px!important;
+ font-weight:600!important;line-height:1!important;cursor:pointer!important;
+}
+.accessibility-control:hover,.accessibility-control:focus-visible{
+ background:#edf5f0!important;color:#075f46!important;outline:2px solid #398466!important;outline-offset:1px!important;
+}
+.contrast-control{gap:5px!important;margin-left:clamp(8px,2vw,28px)!important}
+.contrast-control span{font-size:15px!important;line-height:1!important}
+.accessibility-name{margin-left:clamp(8px,2vw,24px)!important}
+html{scroll-padding-top:48px!important}
+#site-header{top:32px!important}
+body.colexeem-home-page .cx-sidebar,body.colexeem-dashboard-page .cx-sidebar{
+ top:32px!important;height:calc(100vh - 32px)!important;
+}
+body.colexeem-home-page .cx-sidebar.cx-mobile-open,body.colexeem-dashboard-page .cx-sidebar.cx-mobile-open{
+ top:32px!important;height:calc(100dvh - 32px)!important;
+}
+body.colexeem-dashboard-page #conteudo-principal{padding-top:54px!important}
+body.high-contrast .accessibility-bar{
+ background:#000!important;color:#fff!important;border-color:#fff!important;
+}
+body.high-contrast .accessibility-bar a,
+body.high-contrast .accessibility-bar button,
+body.high-contrast .accessibility-bar span{color:#ffff00!important}
+@media(max-width:900px){
+ .accessibility-bar{gap:14px!important;padding:0 10px!important}
+ .accessibility-shortcuts{gap:14px!important;justify-content:flex-start!important}
+ .accessibility-tools{gap:5px!important}
+ .accessibility-label{display:none!important}
+}
+@media(max-width:600px){
+ .accessibility-bar{justify-content:flex-start!important;overflow-x:auto!important}
+ .accessibility-shortcuts{flex:0 0 auto!important;gap:16px!important}
+ .accessibility-tools{margin-left:12px!important}
+ .accessibility-name{display:none!important}
+}
+</style>
+</head>
  <body data-template-id="__page-root" style="background: rgb(248, 250, 249);" class="w-full min-h-screen colexeem-home-page cx-page-normativas">
-  <!-- Barra de acessibilidade -->
-  <div id="accessibility-bar" class="accessibility-bar fixed top-0 left-0 w-full z-[60] cx-accessibility-source">
-    <div class="max-w-6xl mx-auto px-6 h-8 flex items-center justify-between gap-3" aria-label="Recursos de acessibilidade">
-      <nav aria-label="Atalhos de acessibilidade" class="flex items-center gap-3 text-xs">
-        <a href="#conteudo-principal" accesskey="1"
-           class="text-sky-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-sm"
-           title="Ir para o conteúdo (Alt+1)">
-          Conteúdo <span class="accessibility-key" aria-hidden="true">1</span>
-        </a>
-        <a href="#main-nav" accesskey="2"
-           class="text-sky-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-sm"
-           title="Ir para o menu (Alt+2)">
-          Menu <span class="accessibility-key" aria-hidden="true">2</span>
-        </a>
-        <a href="#rodape" accesskey="3"
-           class="text-sky-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-sm"
-           title="Ir para o rodapé (Alt+3)">
-          Rodapé <span class="accessibility-key" aria-hidden="true">3</span>
-        </a>
-      </nav>
-      <div class="flex items-center justify-end gap-1">
-      <button id="toggle-contrast" type="button" class="accessibility-control"
-              aria-label="Alternar alto contraste" aria-pressed="false" title="Alto contraste (Alt+4)">
-        <span aria-hidden="true" style="font-size:15px;">◐</span>
-        <span class="accessibility-key" aria-hidden="true">4</span>
-      </button>
-
-      <button id="increase-font" type="button" class="accessibility-control"
-              aria-label="Aumentar tamanho do texto" title="Aumentar texto (Alt+5)">
-        <span aria-hidden="true">A+</span>
-        <span class="accessibility-key" aria-hidden="true">5</span>
-      </button>
-
-      <button id="decrease-font" type="button" class="accessibility-control"
-              aria-label="Diminuir tamanho do texto" title="Diminuir texto (Alt+6)">
-        <span aria-hidden="true">A−</span>
-        <span class="accessibility-key" aria-hidden="true">6</span>
-      </button>
-      </div>
-    </div>
+  <!-- Barra de acessibilidade padronizada -->
+<div id="accessibility-bar" class="accessibility-bar" role="region" aria-label="Recursos de acessibilidade">
+  <nav class="accessibility-shortcuts" aria-label="Atalhos de navegação">
+    <a href="#conteudo-principal" accesskey="1" title="Alt+1">1- Ir para o conteúdo.</a>
+    <a href="#main-nav" accesskey="2" title="Alt+2">2- Ir para o menu.</a>
+    <a href="dashboard.html#dash-search-student" accesskey="3" title="Alt+3">3- Ir para a busca.</a>
+    <a href="dashboard.html#dashboard-login-form" accesskey="4" title="Alt+4">4- Ir para o login.</a>
+    <a href="dashboard.html#dashboard-contact" accesskey="5" title="Alt+5">5- Ir para o cadastro.</a>
+  </nav>
+  <div class="accessibility-tools">
+    <span class="accessibility-label">Tamanho do texto:</span>
+    <button id="decrease-font" class="accessibility-control" type="button" aria-label="Diminuir tamanho do texto" title="Diminuir texto">A-</button>
+    <button id="reset-font" class="accessibility-control" type="button" aria-label="Restaurar tamanho do texto" title="Tamanho padrão">A</button>
+    <button id="increase-font" class="accessibility-control" type="button" aria-label="Aumentar tamanho do texto" title="Aumentar texto">A+</button>
+    <button id="toggle-contrast" class="accessibility-control contrast-control" type="button" aria-pressed="false" aria-label="Ativar alto contraste">
+      Alto contraste <span aria-hidden="true">◐</span>
+    </button>
+    <span class="accessibility-name">Acessibilidade</span>
   </div>
+</div>
 <!-- Header -->
   <header id="site-header" class="cx-topbar">
   <div class="cx-topbar-inner">
@@ -1692,57 +1736,43 @@ body .cx-layout aside.cx-sidebar nav#main-nav>a.cx-nav-link>span:last-child{
   <script>
         lucide.createIcons();
 
-        // Recursos de acessibilidade
-        const contrastBtn = document.getElementById('toggle-contrast');
-        const increaseFontBtn = document.getElementById('increase-font');
-        const decreaseFontBtn = document.getElementById('decrease-font');
-
-        let fontScale = Number(localStorage.getItem('colexeem-font-scale')) || 1;
-        const contrastEnabled = localStorage.getItem('colexeem-high-contrast') === 'true';
-
-        function applyFontScale() {
-            document.documentElement.style.fontSize = `${fontScale * 100}%`;
-            localStorage.setItem('colexeem-font-scale', String(fontScale));
-        }
-
-        function setContrast(enabled) {
-            document.body.classList.toggle('high-contrast', enabled);
-            contrastBtn.setAttribute('aria-pressed', String(enabled));
-            localStorage.setItem('colexeem-high-contrast', String(enabled));
-        }
-
-        setContrast(contrastEnabled);
-        applyFontScale();
-
-        contrastBtn.addEventListener('click', () => {
-            setContrast(!document.body.classList.contains('high-contrast'));
-        });
-
-        increaseFontBtn.addEventListener('click', () => {
-            fontScale = Math.min(1.30, +(fontScale + 0.10).toFixed(2));
-            applyFontScale();
-        });
-
-        decreaseFontBtn.addEventListener('click', () => {
-            fontScale = Math.max(0.80, +(fontScale - 0.10).toFixed(2));
-            applyFontScale();
-        });
-
-        document.addEventListener('keydown', (event) => {
-            if (!event.altKey) return;
-
-            if (event.key === '4') {
-                event.preventDefault();
-                contrastBtn.click();
-            } else if (event.key === '5') {
-                event.preventDefault();
-                increaseFontBtn.click();
-            } else if (event.key === '6') {
-                event.preventDefault();
-                decreaseFontBtn.click();
-            }
-        });
-
+        <script id="cx-accessibility-unified-script">
+(function(){
+ const contrastBtn=document.getElementById('toggle-contrast');
+ const decreaseBtn=document.getElementById('decrease-font');
+ const resetBtn=document.getElementById('reset-font');
+ const increaseBtn=document.getElementById('increase-font');
+ if(!contrastBtn||!decreaseBtn||!resetBtn||!increaseBtn)return;
+ let fontScale=1;
+ try{fontScale=Number(localStorage.getItem('colexeem-font-scale'))||1}catch(e){}
+ let contrastEnabled=false;
+ try{contrastEnabled=localStorage.getItem('colexeem-high-contrast')==='true'}catch(e){}
+ function save(key,value){try{localStorage.setItem(key,String(value))}catch(e){}}
+ function applyFontScale(){
+  fontScale=Math.max(.8,Math.min(1.3,fontScale));
+  document.documentElement.style.fontSize=(fontScale*100)+'%';
+  save('colexeem-font-scale',fontScale);
+ }
+ function setContrast(enabled){
+  document.body.classList.toggle('high-contrast',enabled);
+  contrastBtn.setAttribute('aria-pressed',String(enabled));
+  contrastBtn.setAttribute('aria-label',enabled?'Desativar alto contraste':'Ativar alto contraste');
+  save('colexeem-high-contrast',enabled);
+ }
+ applyFontScale();setContrast(contrastEnabled);
+ decreaseBtn.addEventListener('click',()=>{fontScale=+(fontScale-.1).toFixed(2);applyFontScale()});
+ resetBtn.addEventListener('click',()=>{fontScale=1;applyFontScale()});
+ increaseBtn.addEventListener('click',()=>{fontScale=+(fontScale+.1).toFixed(2);applyFontScale()});
+ contrastBtn.addEventListener('click',()=>setContrast(!document.body.classList.contains('high-contrast')));
+ document.addEventListener('keydown',event=>{
+  if(!event.altKey)return;
+  if(event.key==='6'){event.preventDefault();contrastBtn.click()}
+  else if(event.key==='7'){event.preventDefault();decreaseBtn.click()}
+  else if(event.key==='8'){event.preventDefault();increaseBtn.click()}
+  else if(event.key==='9'){event.preventDefault();resetBtn.click()}
+ });
+})();
+</script>
 
         // Informações dos elementos avaliados
         const elementsReferencesModal = document.getElementById('elements-references-modal');
