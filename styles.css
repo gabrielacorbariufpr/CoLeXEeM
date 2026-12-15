@@ -1352,3 +1352,10 @@ body.cx-method-view #main-nav .cx-nav-link[data-cx-view="method"]{background:#e4
  body.cx-method-view .cx-method-panel .cx-method-intro,body.cx-method-view .cx-method-panel .cx-method-closing{font-size:13px!important}
  body.cx-method-view .cx-method-panel li{font-size:12.5px!important}
 }
+
+@media(min-width:768px){
+ body.cx-method-view .cx-sidebar{width:200px!important;padding-left:12px!important;padding-right:12px!important}
+ body.cx-method-view .cx-main-column{width:calc(100% - 200px)!important;max-width:calc(100% - 200px)!important;margin-left:200px!important}
+ body.cx-method-view .cx-menu-brand{gap:9px!important}
+ body.cx-method-view .cx-side-nav .cx-nav-link{gap:12px!important;padding-left:10px!important;padding-right:8px!important;font-size:12px!important}
+}
