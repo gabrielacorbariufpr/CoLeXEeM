@@ -1135,3 +1135,37 @@ body .cx-layout .cx-side-nav .cx-nav-heading{
     width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;
   }
 }
+
+
+/* Página inicial: conteúdo em fluxo vertical e sem colunas paralelas. */
+.cx-overview-grid.colexeem-home-flow{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:0!important;width:100%!important;max-width:none!important;
+}
+.cx-overview-grid.colexeem-home-flow>section{
+  display:block!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;box-sizing:border-box!important;
+}
+.cx-overview-grid.colexeem-home-flow>section>.max-w-6xl,
+.cx-overview-grid.colexeem-home-flow>section>div.max-w-6xl{
+  width:100%!important;max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;
+}
+#sobre.colexeem-about .about-boxes{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:22px!important;
+}
+#sobre.colexeem-about .about-info-box{width:100%!important;max-width:100%!important}
+#objetivo .grid{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:22px!important;
+}
+#objetivo .grid>div,#objetivo .grid>article{width:100%!important;max-width:100%!important}
+#objetivo .space-y-4{display:flex!important;flex-direction:column!important;gap:14px!important}
+#como-usar .flex.flex-col.gap-8{align-items:stretch!important}
+#como-usar .flex.flex-col.gap-8>div{width:100%!important;max-width:100%!important}
+#como-usar .grid{display:flex!important;flex-direction:column!important;gap:14px!important}
+#como-usar .grid>div{width:100%!important;max-width:100%!important}
+@media(max-width:767px){
+  .cx-overview-grid.colexeem-home-flow>section{padding-top:42px!important;padding-bottom:42px!important}
+  #sobre.colexeem-about .about-info-box{padding:22px!important}
+  #objetivo .grid{gap:16px!important}
+  #como-usar .flex.flex-col.gap-8{gap:18px!important}
+}
