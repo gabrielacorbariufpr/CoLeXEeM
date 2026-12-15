@@ -530,6 +530,35 @@ body.dashboard-page #conteudo-principal > #dashboard > div{
  body.cx-menu-open{overflow:hidden!important}
 }
 </style><link rel="stylesheet" href="styles.css?v=layout-viewport-20261215">
+<style id="dashboard-fullscreen-layout">
+body.dashboard-page #conteudo-principal > #dashboard{
+  min-height:calc(100vh - 102px)!important;
+  padding:clamp(28px,5vh,64px) 0!important;
+  display:flex!important;
+  align-items:center!important;
+  box-sizing:border-box!important;
+}
+body.dashboard-page #conteudo-principal > #dashboard > div{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+}
+#dashboard-intro-layout{width:100%!important}
+#dashboard-auth{align-self:center!important}
+@media(max-width:1279px){
+  body.dashboard-page #conteudo-principal > #dashboard{align-items:flex-start!important}
+}
+@media(max-width:767px){
+  body.dashboard-page #conteudo-principal > #dashboard{
+    min-height:calc(100dvh - 90px)!important;
+    padding:28px 0 36px!important;
+  }
+  #dashboard-intro-layout{gap:26px!important}
+  #dashboard-auth{padding:22px!important}
+  #dashboard-login-form{grid-template-columns:minmax(0,1fr)!important}
+  #dashboard-login-form>*{grid-column:1!important}
+}
+</style>
 </head>
  <body data-template-id="__page-root" style="background: rgb(248, 250, 249);" class="w-full min-h-screen dashboard-page colexeem-dashboard-page">
   <!-- Barra de acessibilidade -->
@@ -604,38 +633,38 @@ body.dashboard-page #conteudo-principal > #dashboard > div{
  <div class="cx-main-column">
   <main id="conteudo-principal" tabindex="-1">
 <section id="dashboard" class="py-20 bg-slate-50 border-t border-slate-200">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="mb-8">
-        <div class="max-w-5xl">
-          <span class="block text-xs font-bold uppercase tracking-wider text-emerald-800 mb-3">Visão geral da avaliação</span>
-          <h1 class="heading-font text-4xl md:text-5xl font-bold text-emerald-950 leading-tight mb-4">Dashboard</h1>
-          <p class="text-gray-700 text-sm md:text-base leading-relaxed max-w-5xl">
-            O <em>dashboard</em> do CoLeXEeM é o espaço previsto para consultar os resultados da avaliação da experiência dos aprendizes (<em>Learner eXperience</em> – LX) em contextos colaborativos mediados por Tecnologias Digitais de Informação e Comunicação (TDIC).
-          </p>
-          <div class="mt-6 rounded-r-xl border-l-4 border-emerald-700 bg-emerald-50 px-5 py-4 md:px-6 md:py-5 text-sm md:text-base leading-relaxed text-gray-700">
-            <p><strong class="text-emerald-900">Para que serve:</strong> apoiar educadores e pesquisadores na leitura dos resultados individuais e da turma, identificando aspectos da LX que podem orientar decisões e melhorias nas próximas atividades.</p>
+    <div class="w-full max-w-none mx-auto px-5 sm:px-8 xl:px-14">
+      <div id="dashboard-intro-layout" class="grid grid-cols-1 xl:grid-cols-[minmax(0,1.12fr)_minmax(390px,0.88fr)] gap-8 xl:gap-14 items-center w-full">
+        <div class="min-w-0">
+          <div class="mb-8 xl:mb-0">
+            <h1 class="heading-font text-4xl md:text-5xl xl:text-6xl font-bold text-emerald-950 leading-tight mb-5">Dashboard</h1>
+            <p class="text-gray-700 text-base md:text-lg leading-relaxed max-w-3xl">
+              O <em>dashboard</em> do CoLeXEeM é o espaço previsto para consultar os resultados da avaliação da experiência dos aprendizes (<em>Learner eXperience</em> – LX) em contextos colaborativos mediados por Tecnologias Digitais de Informação e Comunicação (TDIC).
+            </p>
+            <div class="mt-7 rounded-r-xl border-l-4 border-emerald-700 bg-emerald-50 px-5 py-5 md:px-7 md:py-6 text-base md:text-lg leading-relaxed text-gray-700">
+              <p><strong class="text-emerald-900">Para que serve:</strong> apoiar educadores e pesquisadores na leitura dos resultados individuais e da turma, identificando aspectos da LX que podem orientar decisões e melhorias nas próximas atividades.</p>
+            </div>
           </div>
+          <div id="dashboard-user" class="hidden text-sm text-gray-600 bg-white border border-gray-200 rounded-xl px-4 py-3 mt-5"></div>
         </div>
-        <div id="dashboard-user" class="hidden text-sm text-gray-600 bg-white border border-gray-200 rounded-xl px-4 py-3 mt-5"></div>
-      </div>
 
-      <div id="dashboard-auth" class="bg-white border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm max-w-2xl mx-auto">
-        <div class="flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center shrink-0"><i data-lucide="lock-keyhole" style="width:21px;height:21px"></i></div>
-          <div class="flex-1">
-            <h3 class="font-bold text-emerald-950 text-lg">Acesso do professor</h3>
-            <p class="text-sm text-gray-600 mt-1">Acesse com o usuário cadastrado para consultar os dados.</p>
-            <form id="dashboard-login-form" class="grid sm:grid-cols-2 gap-3 mt-5">
-              <input id="dashboard-email" type="email" required placeholder="E-mail" class="rounded-xl border border-gray-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
-              <input id="dashboard-password" type="password" required placeholder="Senha" class="rounded-xl border border-gray-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
-              <button type="submit" class="sm:col-span-2 rounded-xl bg-emerald-700 text-white font-semibold px-4 py-2.5 hover:bg-emerald-800 transition">Acessar no Dashboard</button>
-            
-<p class="mt-4 text-sm text-gray-500 text-center leading-relaxed">
-  Para solicitar o cadastro de um novo usuário, entre em contato com a responsável pelo CoLeXEeM pelo e-mail
-  <a href="mailto:gabrielacorbari@gmail.com" class="font-semibold text-sky-700 hover:underline">gabrielacorbari@gmail.com</a>.
-</p>
-</form>
-            <p id="dashboard-auth-message" class="hidden text-sm mt-3"></p>
+        <div id="dashboard-auth" class="w-full max-w-none bg-white border border-gray-200 rounded-2xl p-6 md:p-8 xl:p-9 shadow-sm">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center shrink-0"><i data-lucide="lock-keyhole" style="width:21px;height:21px"></i></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-bold text-emerald-950 text-xl md:text-2xl">Acesso do professor</h3>
+              <p class="text-sm md:text-base text-gray-600 mt-2">Acesse com o usuário cadastrado para consultar os dados.</p>
+              <form id="dashboard-login-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+                <input id="dashboard-email" type="email" required placeholder="E-mail" class="w-full min-w-0 rounded-xl border border-gray-300 px-3 py-3 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <input id="dashboard-password" type="password" required placeholder="Senha" class="w-full min-w-0 rounded-xl border border-gray-300 px-3 py-3 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <button type="submit" class="sm:col-span-2 rounded-xl bg-emerald-700 text-white font-semibold px-4 py-3 hover:bg-emerald-800 transition">Acessar no Dashboard</button>
+                <p class="sm:col-span-2 mt-3 text-sm text-gray-500 text-center leading-relaxed">
+                  Para solicitar o cadastro de um novo usuário, entre em contato com a responsável pelo CoLeXEeM pelo e-mail
+                  <a href="mailto:gabrielacorbari@gmail.com" class="font-semibold text-sky-700 hover:underline">gabrielacorbari@gmail.com</a>.
+                </p>
+              </form>
+              <p id="dashboard-auth-message" class="hidden text-sm mt-3"></p>
+            </div>
           </div>
         </div>
       </div>
