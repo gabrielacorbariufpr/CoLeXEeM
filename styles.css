@@ -1502,3 +1502,99 @@ body.cx-page-diretrizes #composicao{display:none!important;visibility:hidden!imp
  body.cx-page-diretrizes .cx-guidelines-content>ul>li,body.cx-page-diretrizes .cx-guidelines-moment>p{font-size:13px!important}
  body.cx-page-diretrizes .cx-guidelines-content>ul>li{margin-bottom:12px!important}
 }
+
+/* Diretrizes: mesmo enquadramento e alinhamento das páginas O Método e Normativas */
+body.cx-page-diretrizes #conteudo-principal{
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ min-height:0!important;
+ margin:0!important;
+ padding:25px clamp(22px,3.8vw,48px)!important;
+ box-sizing:border-box!important;
+ background:#f7f9f8!important;
+}
+body.cx-page-diretrizes #conteudo-principal>section#cx-page-diretrizes-intro{
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ margin:0!important;
+ padding:0!important;
+ background:transparent!important;
+ text-align:left!important;
+}
+body.cx-page-diretrizes .cx-guidelines-panel{
+ position:relative!important;
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ min-height:485px!important;
+ margin:0!important;
+ padding:44px 46px 48px!important;
+ box-sizing:border-box!important;
+ border:1px solid #dce4df!important;
+ border-radius:19px!important;
+ background:#fff!important;
+ box-shadow:0 2px 8px rgba(24,45,33,.025)!important;
+ text-align:left!important;
+}
+body.cx-page-diretrizes .cx-guidelines-panel>.cx-method-accent{
+ width:34px!important;height:4px!important;margin:0 0 13px!important;
+}
+body.cx-page-diretrizes .cx-guidelines-panel>h1{
+ width:auto!important;margin:0 0 14px!important;padding:0!important;
+ border:0!important;outline:0!important;
+ color:#0d3528!important;font-family:'Fraunces',Georgia,serif!important;
+ font-size:42px!important;font-weight:800!important;line-height:1.15!important;
+ letter-spacing:-.035em!important;text-align:left!important;
+}
+body.cx-page-diretrizes .cx-guidelines-lead,
+body.cx-page-diretrizes .cx-guidelines-moment>p{
+ margin:0!important;color:#46504b!important;
+ font-family:'DM Sans',Arial,sans-serif!important;font-size:13px!important;
+ line-height:1.65!important;text-align:left!important;
+}
+body.cx-page-diretrizes .cx-guidelines-panel .cx-normativas-access{
+ min-height:45px!important;margin:17px 0 20px!important;padding:0 19px!important;
+ font-size:12px!important;border-radius:11px!important;
+}
+body.cx-page-diretrizes .cx-guidelines-content{margin:0 0 18px!important}
+body.cx-page-diretrizes .cx-guidelines-content>h2{
+ margin:0 0 7px!important;padding:0!important;color:#0d3528!important;
+ font-family:'Fraunces',Georgia,serif!important;font-size:21px!important;
+ font-weight:800!important;line-height:1.3!important;text-align:left!important;
+}
+body.cx-page-diretrizes .cx-guidelines-content>ul{
+ display:block!important;margin:0 0 10px!important;padding:0 0 0 38px!important;
+ list-style:disc!important;
+}
+body.cx-page-diretrizes .cx-guidelines-content>ul>li{
+ display:list-item!important;margin:0 0 8px!important;padding:0!important;
+ color:#46504b!important;font-family:'DM Sans',Arial,sans-serif!important;
+ font-size:12.5px!important;line-height:1.65!important;text-align:left!important;
+}
+body.cx-page-diretrizes .cx-guidelines-content>ul>li::marker{color:#343b36!important}
+body.cx-page-diretrizes .cx-guidelines-content>ul>li strong{
+ color:#087052!important;font-weight:800!important;
+}
+body.cx-page-diretrizes .cx-guidelines-moment{margin:0!important;padding:0!important}
+body.cx-page-diretrizes #composicao{
+ display:none!important;visibility:hidden!important;height:0!important;
+ min-height:0!important;max-height:0!important;margin:0!important;
+ padding:0!important;overflow:hidden!important;
+}
+@media(max-width:767px){
+ body.cx-page-diretrizes #conteudo-principal{padding:18px 14px 32px!important}
+ body.cx-page-diretrizes .cx-guidelines-panel{
+  min-height:0!important;padding:28px 22px 32px!important;border-radius:16px!important;
+ }
+ body.cx-page-diretrizes .cx-guidelines-panel>h1{font-size:34px!important}
+ body.cx-page-diretrizes .cx-guidelines-content>h2{font-size:19px!important}
+ body.cx-page-diretrizes .cx-guidelines-content>ul{padding-left:25px!important}
+ body.cx-page-diretrizes .cx-guidelines-content>ul>li,
+ body.cx-page-diretrizes .cx-guidelines-lead,
+ body.cx-page-diretrizes .cx-guidelines-moment>p{font-size:12.5px!important}
+ body.cx-page-diretrizes .cx-guidelines-panel .cx-normativas-access{
+  min-height:46px!important;margin-bottom:20px!important;
+ }
+}
