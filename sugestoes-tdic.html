@@ -125,7 +125,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 }
 </style>
 <style id="ux-refinements">section[id],main[id],footer[id]{scroll-margin-top:7rem}.question-element-page{scroll-margin-top:9rem}.question-item[aria-invalid="true"]::before{content:"Esta sentença precisa ser respondida.";display:block;margin-bottom:.5rem;color:#9f1239;font-size:.78rem;font-weight:700}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}</style>
-\n  <link rel="stylesheet" href="styles.css?v=tdic-isolated-controller-20261215-3">
+\n  <link rel="stylesheet" href="styles.css?v=tdic-layout-fit-20261215-4">
 <style id="method-menu-logo-style">
 .cx-nav-heading{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important}
 .cx-nav-heading .cx-method-logo{width:42px!important;height:42px!important;flex:0 0 42px!important;display:grid!important;place-items:center!important}
@@ -625,43 +625,7 @@ body .cx-layout aside.cx-sidebar nav#main-nav>a.cx-nav-link>span:last-child{
  }
 }
 </style>
-<style id="tdic-viewport-height-fix">
-/* Padroniza a altura da página TDIC e mantém o rodapé no fim da área útil. */
-html, body { min-height:100%; }
-body.cx-page-tdic {
-  min-height:100vh !important;
-  min-height:100dvh !important;
-  display:flex !important;
-  flex-direction:column !important;
-}
-body.cx-page-tdic > .cx-layout {
-  flex:1 0 auto !important;
-  min-height:calc(100vh - 150px) !important;
-  min-height:calc(100dvh - 150px) !important;
-}
-body.cx-page-tdic .cx-main-column {
-  min-height:100% !important;
-}
-body.cx-page-tdic #conteudo-principal {
-  min-height:calc(100vh - 190px) !important;
-  min-height:calc(100dvh - 190px) !important;
-  box-sizing:border-box !important;
-}
-body.cx-page-tdic #rodape {
-  flex-shrink:0 !important;
-  margin-top:auto !important;
-}
-@media(max-width:767px) {
-  body.cx-page-tdic > .cx-layout {
-    min-height:calc(100vh - 130px) !important;
-    min-height:calc(100dvh - 130px) !important;
-  }
-  body.cx-page-tdic #conteudo-principal {
-    min-height:calc(100vh - 170px) !important;
-    min-height:calc(100dvh - 170px) !important;
-  }
-}
-</style>
+
 
 </head>
  <body data-template-id="__page-root" style="background: rgb(248, 250, 249);" class="w-full min-h-screen colexeem-home-page cx-page-tdic">
