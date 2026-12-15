@@ -809,6 +809,63 @@ body.high-contrast .accessibility-bar span{color:#ffff00!important}
  .accessibility-tools{margin-left:12px!important}
  .accessibility-name{display:none!important}
 }
+
+/* Correção definitiva da barra: uma única linha, sem sobreposição ou rolagem horizontal. */
+#accessibility-bar{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+ justify-content:space-between!important;gap:12px!important;
+ width:100%!important;min-width:0!important;max-width:100vw!important;
+ height:32px!important;min-height:32px!important;padding:0 12px!important;
+ box-sizing:border-box!important;overflow:hidden!important;white-space:nowrap!important;
+}
+#accessibility-bar>nav.accessibility-shortcuts{
+ display:flex!important;flex:1 1 auto!important;flex-flow:row nowrap!important;
+ align-items:center!important;justify-content:flex-start!important;
+ gap:clamp(8px,1.1vw,20px)!important;width:auto!important;min-width:0!important;
+ max-width:none!important;height:100%!important;overflow:hidden!important;
+}
+#accessibility-bar>nav.accessibility-shortcuts>a{
+ display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;
+ min-width:0!important;white-space:nowrap!important;font-size:10px!important;
+ line-height:1!important;font-weight:500!important;padding:2px 0!important;
+}
+#accessibility-bar>div.accessibility-tools{
+ display:flex!important;flex:0 0 auto!important;flex-flow:row nowrap!important;
+ align-items:center!important;justify-content:flex-end!important;gap:5px!important;
+ width:auto!important;min-width:0!important;max-width:none!important;height:100%!important;
+ min-height:0!important;margin:0!important;padding:0!important;
+ grid-template-columns:none!important;overflow:visible!important;white-space:nowrap!important;
+}
+#accessibility-bar>div.accessibility-tools .accessibility-label,
+#accessibility-bar>div.accessibility-tools .accessibility-name{
+ display:inline!important;flex:0 0 auto!important;margin:0 3px!important;
+ padding:0!important;font-size:9px!important;line-height:1!important;white-space:nowrap!important;
+}
+#accessibility-bar>div.accessibility-tools .accessibility-control{
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:center!important;min-width:17px!important;width:auto!important;
+ min-height:20px!important;height:20px!important;margin:0!important;padding:1px 3px!important;
+ font-size:9px!important;line-height:1!important;white-space:nowrap!important;
+}
+#accessibility-bar>div.accessibility-tools .contrast-control{gap:3px!important;margin:0 2px!important}
+#accessibility-bar>div.accessibility-tools .contrast-control span{font-size:12px!important}
+@media(max-width:900px){
+ #accessibility-bar{gap:7px!important;padding:0 8px!important}
+ #accessibility-bar>nav.accessibility-shortcuts{gap:8px!important}
+ #accessibility-bar>nav.accessibility-shortcuts>a{font-size:9px!important}
+ #accessibility-bar>div.accessibility-tools{gap:3px!important}
+ #accessibility-bar>div.accessibility-tools .accessibility-label,
+ #accessibility-bar>div.accessibility-tools .accessibility-name{display:none!important}
+}
+@media(max-width:560px){
+ #accessibility-bar{gap:5px!important;padding:0 6px!important}
+ #accessibility-bar>nav.accessibility-shortcuts{gap:6px!important}
+ #accessibility-bar>nav.accessibility-shortcuts>a{font-size:8px!important;letter-spacing:-.15px!important}
+ #accessibility-bar>div.accessibility-tools .accessibility-control{min-width:15px!important;padding:1px 2px!important;font-size:8px!important}
+ #accessibility-bar>div.accessibility-tools .contrast-control{font-size:0!important}
+ #accessibility-bar>div.accessibility-tools .contrast-control span{font-size:12px!important}
+}
+
 </style>
 </head>
  <body data-template-id="__page-root" style="background: rgb(248, 250, 249);" class="w-full min-h-screen colexeem-home-page cx-page-tdic cx-tdic-view">
