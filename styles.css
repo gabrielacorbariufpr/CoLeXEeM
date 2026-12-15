@@ -1697,3 +1697,92 @@ body.cx-page-tdic.cx-tdic-view #rodape {
     padding-bottom:24px !important;
   }
 }
+
+
+/* TDIC — replica o enquadramento de largura e painel da página Diretrizes. */
+body.cx-page-tdic.cx-tdic-view #conteudo-principal{
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ min-height:0!important;
+ height:auto!important;
+ margin:0!important;
+ padding:25px clamp(22px,3.8vw,48px)!important;
+ box-sizing:border-box!important;
+ background:#f7f9f8!important;
+}
+body.cx-page-tdic.cx-tdic-view #conteudo-principal>section#tdic-page{
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ min-height:0!important;
+ margin:0!important;
+ padding:0!important;
+ background:transparent!important;
+}
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel{
+ position:relative!important;
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ min-height:0!important;
+ margin:0!important;
+ padding:44px 46px 48px!important;
+ box-sizing:border-box!important;
+ border:1px solid #dce4df!important;
+ border-radius:19px!important;
+ background:#fff!important;
+ box-shadow:0 2px 8px rgba(24,45,33,.025)!important;
+ text-align:left!important;
+}
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>.cx-method-accent{
+ display:block!important;width:34px!important;height:4px!important;
+ margin:0 0 13px!important;border-radius:5px!important;background:#087354!important;
+}
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>h1{
+ display:block!important;width:auto!important;margin:0 0 14px!important;padding:0!important;
+ border:0!important;outline:0!important;color:#0d3528!important;
+ font-family:'Fraunces',Georgia,serif!important;font-size:42px!important;
+ font-weight:800!important;line-height:1.15!important;letter-spacing:-.035em!important;
+ text-align:left!important;
+}
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-intro,
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-closing{
+ margin:0!important;color:#46504b!important;
+ font-family:'DM Sans',Arial,sans-serif!important;font-size:13px!important;
+ line-height:1.65!important;text-align:left!important;
+}
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>ul{
+ display:block!important;margin:0 0 10px!important;padding:0 0 0 38px!important;
+ list-style:disc!important;
+}
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>ul>li{
+ display:list-item!important;margin:0 0 8px!important;padding:0!important;
+ color:#46504b!important;font-family:'DM Sans',Arial,sans-serif!important;
+ font-size:12.5px!important;line-height:1.65!important;text-align:left!important;
+}
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>ul>li::marker{color:#343b36!important}
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>ul>li strong{
+ color:#087052!important;font-weight:800!important;
+}
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>h2{
+ margin:20px 0 8px!important;padding:0!important;color:#0d3528!important;
+ font-family:'Fraunces',Georgia,serif!important;font-size:26px!important;
+ font-weight:800!important;line-height:1.3!important;text-align:left!important;
+}
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel #composicao{display:none!important}
+body.cx-page-tdic.cx-tdic-view #main-nav .cx-nav-link[href$="sugestoes-tdic.html"]{
+ background:#e4f3eb!important;color:#07664b!important;font-weight:700!important;
+}
+@media(max-width:767px){
+ body.cx-page-tdic.cx-tdic-view #conteudo-principal{padding:18px 14px 32px!important}
+ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel{
+  min-height:0!important;padding:28px 22px 32px!important;border-radius:16px!important;
+ }
+ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>h1{font-size:34px!important}
+ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>h2{font-size:19px!important}
+ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-intro,
+ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-closing,
+ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>ul>li{font-size:12.5px!important}
+ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>ul{padding-left:25px!important}
+}
