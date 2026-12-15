@@ -624,8 +624,107 @@ body .cx-layout aside.cx-sidebar nav#main-nav>a.cx-nav-link>span:last-child{
   z-index:2147481000!important;
  }
 }
-</style></head>
- <body data-template-id="__page-root" style="background: rgb(248, 250, 249);" class="w-full min-h-screen colexeem-home-page cx-page-diretrizes">
+</style><style id="cx-about-only-style">
+/* Página Sobre: conteúdo único e enquadramento padronizado */
+body.cx-page-sobre #conteudo-principal{
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ min-height:0!important;
+ margin:0!important;
+ padding:25px clamp(22px,3.8vw,48px)!important;
+ box-sizing:border-box!important;
+ background:#f7f9f8!important;
+}
+body.cx-page-sobre #conteudo-principal>section#cx-page-sobre-intro{
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ margin:0!important;
+ padding:0!important;
+ background:transparent!important;
+ text-align:left!important;
+}
+body.cx-page-sobre .cx-guidelines-panel{
+ position:relative!important;
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ min-height:485px!important;
+ margin:0!important;
+ padding:44px 46px 48px!important;
+ box-sizing:border-box!important;
+ border:1px solid #dce4df!important;
+ border-radius:19px!important;
+ background:#fff!important;
+ box-shadow:0 2px 8px rgba(24,45,33,.025)!important;
+ text-align:left!important;
+}
+body.cx-page-sobre .cx-guidelines-panel>.cx-method-accent{
+ width:34px!important;height:4px!important;margin:0 0 13px!important;
+}
+body.cx-page-sobre .cx-guidelines-panel>h1{
+ width:auto!important;margin:0 0 14px!important;padding:0!important;
+ border:0!important;outline:0!important;
+ color:#0d3528!important;font-family:'Fraunces',Georgia,serif!important;
+ font-size:42px!important;font-weight:800!important;line-height:1.15!important;
+ letter-spacing:-.035em!important;text-align:left!important;
+}
+body.cx-page-sobre .cx-guidelines-lead,\nbody.cx-page-sobre .cx-guidelines-content>p,
+body.cx-page-sobre .cx-guidelines-moment>p{
+ margin:0!important;color:#46504b!important;
+ font-family:'DM Sans',Arial,sans-serif!important;font-size:13px!important;
+ line-height:1.65!important;text-align:left!important;
+}
+body.cx-page-sobre .cx-guidelines-panel .cx-normativas-access{
+ min-height:45px!important;margin:17px 0 20px!important;padding:0 19px!important;
+ font-size:12px!important;border-radius:11px!important;
+}
+body.cx-page-sobre .cx-guidelines-content{margin:0 0 18px!important}
+body.cx-page-sobre .cx-guidelines-content>h2{
+ margin:0 0 7px!important;padding:0!important;color:#0d3528!important;
+ font-family:'Fraunces',Georgia,serif!important;font-size:21px!important;
+ font-weight:800!important;line-height:1.3!important;text-align:left!important;
+}
+body.cx-page-sobre .cx-guidelines-content>ul{
+ display:block!important;margin:0 0 10px!important;padding:0 0 0 38px!important;
+ list-style:disc!important;
+}
+body.cx-page-sobre .cx-guidelines-content>ul>li{
+ display:list-item!important;margin:0 0 8px!important;padding:0!important;
+ color:#46504b!important;font-family:'DM Sans',Arial,sans-serif!important;
+ font-size:15px!important;line-height:1.65!important;text-align:left!important;
+}
+body.cx-page-sobre .cx-guidelines-content>ul>li::marker{color:#343b36!important}
+body.cx-page-sobre .cx-guidelines-content>ul>li strong{
+ color:#087052!important;font-weight:800!important;
+}
+body.cx-page-sobre .cx-guidelines-moment{margin:0!important;padding:0!important}
+body.cx-page-sobre #composicao{
+ display:none!important;visibility:hidden!important;height:0!important;
+ min-height:0!important;max-height:0!important;margin:0!important;
+ padding:0!important;overflow:hidden!important;
+}
+@media(max-width:767px){
+ body.cx-page-sobre #conteudo-principal{padding:18px 14px 32px!important}
+ body.cx-page-sobre .cx-guidelines-panel{
+  min-height:0!important;padding:28px 22px 32px!important;border-radius:16px!important;
+ }
+ body.cx-page-sobre .cx-guidelines-panel>h1{font-size:34px!important}
+ body.cx-page-sobre .cx-guidelines-content>h2{font-size:19px!important}
+ body.cx-page-sobre .cx-guidelines-content>ul{padding-left:25px!important}
+ body.cx-page-sobre .cx-guidelines-content>ul>li,
+ body.cx-page-sobre .cx-guidelines-lead,
+ body.cx-page-sobre .cx-guidelines-moment>p{font-size:12.5px!important}
+ body.cx-page-sobre .cx-guidelines-panel .cx-normativas-access{
+  min-height:46px!important;margin-bottom:20px!important;
+ }
+}
+
+
+</style>
+</head>
+ <body data-template-id="__page-root" style="background: rgb(248, 250, 249);" class="w-full min-h-screen colexeem-home-page cx-page-sobre">
   <!-- Barra de acessibilidade -->
   <div id="accessibility-bar" class="accessibility-bar fixed top-0 left-0 w-full z-[60] cx-accessibility-source">
     <div class="max-w-6xl mx-auto px-6 h-8 flex items-center justify-between gap-3" aria-label="Recursos de acessibilidade">
@@ -699,10 +798,10 @@ body .cx-layout aside.cx-sidebar nav#main-nav>a.cx-nav-link>span:last-child{
 </aside>
   <div class="cx-main-column">
   <main id="conteudo-principal" tabindex="-1">
-<section id="cx-page-diretrizes-intro" class="cx-separate-page-intro cx-guidelines-page" aria-labelledby="cx-guidelines-title">
+<section id="sobre" class="cx-separate-page-intro cx-guidelines-page" aria-labelledby="sobre-title">
   <div class="cx-guidelines-panel">
     <span class="cx-method-accent" aria-hidden="true"></span>
-    <h1 id="cx-guidelines-title">Sobre</h1>
+    <h1 id="sobre-title">Sobre</h1>
     <p class="cx-guidelines-lead">Esta seção reúne informações sobre pesquisas relacionadas ao CoLeXEeM e esclarece os limites das informações disponíveis sobre a manutenção da página.</p>
 
     <section class="cx-guidelines-content" aria-labelledby="sobre-developer-title">
@@ -720,993 +819,7 @@ body .cx-layout aside.cx-sidebar nav#main-nav>a.cx-nav-link>span:last-child{
     </section>
   </div>
 </section>
-
-<section id="normativas-page" class="cx-method-page cx-normativas-page" aria-labelledby="normativas-page-title" hidden>
-  <div class="cx-method-panel">
-    <span class="cx-method-accent" aria-hidden="true"></span>
-    <h1 id="normativas-page-title">Normativas</h1>
-    <p class="cx-method-intro">As normativas são consultadas <strong>antes da avaliação</strong>. Elas orientam o avaliador a verificar se há condições para aplicar a avaliação da experiência dos aprendizes (<em>Learner eXperience</em> - LX) no contexto colaborativo mediado por Tecnologias Digitais de Comunicação e Informação (TDIC).</p>
-    <button type="button" class="cx-normativas-access" id="cx-open-normativas">Acessar normativas <i data-lucide="arrow-right" aria-hidden="true"></i></button>
-    <h2>O que verificar antes de avaliar</h2>
-    <ul>
-      <li><strong>Contexto da atividade:</strong> identificar qual atividade educacional será avaliada, seus objetivos e em que momento a avaliação ocorrerá, podendo ser durante a realização ou após a conclusão.</li>
-      <li><strong>Caráter colaborativo:</strong> verificar como os aprendizes participam e interagem na atividade e como o trabalho em grupo está organizado, para que a avaliação corresponda à experiência vivida.</li>
-      <li><strong>Uso de TDIC:</strong> reconhecer quais tecnologias mediam a atividade e como são utilizadas na comunicação e na colaboração dos aprendizes.</li>
-      <li><strong>Aplicação da avaliação:</strong> definir quem participará da avaliação e assegurar que os aprendizes possam relatar sua experiência na atividade por meio do formulário de avaliação da LX.</li>
-      <li><strong>Leitura dos resultados:</strong> situar as respostas no contexto da atividade para que a consulta aos resultados individuais e da turma apoie a interpretação e as melhorias posteriores.</li>
-    </ul>
-    <p class="cx-method-closing">Esses pontos ajudam o avaliador a preparar o processo avaliativo de modo coerente com a atividade. As normativas antecedem a coleta de <em>feedback</em>; as diretrizes de melhoria são consideradas após a avaliação.</p>
-  </div>
-</section>
-
-<section id="metodo-page" class="cx-method-page" aria-labelledby="metodo-page-title" hidden>
-  <div class="cx-method-panel">
-    <span class="cx-method-accent" aria-hidden="true"></span>
-    <h1 id="metodo-page-title">O Método</h1>
-    <p class="cx-method-intro">O CoLeXEeM é um método para avaliar e melhorar a experiência dos aprendizes (<em>Learner experience</em> - LX) no contexto colaborativo mediada por Tecnologias Digitais de Comunicação e Informação (TDIC). Ele apoia educadores e pesquisadores no planejamento, na avaliação e na melhoria da LX.</p>
-    <h2>Como o método funciona</h2>
-    <ul>
-      <li><strong>Normativas (antes da avaliação):</strong> estabelecem as condições necessárias para a aplicação da avaliação, orientando o avaliador quanto às condições do processo.</li>
-      <li><strong>Formulário de avaliação:</strong> permite coletar o <em>feedback</em> dos aprendizes sobre sua experiência durante a atividade colaborativa mediada por TDIC.</li>
-      <li><strong>Diretrizes (após a avaliação):</strong> apoiam a interpretação dos resultados e orientam ações para promover melhorias na LX.</li>
-    </ul>
-    <p class="cx-method-closing">A avaliação pode ocorrer durante a atividade educacional, permitindo ajustes imediatos, ou após sua conclusão, para aperfeiçoar atividades futuras. O <em>dashboard</em> auxilia o avaliador na consulta aos resultados individuais e da turma.</p>
-  </div>
-</section>
-<!-- Hero -->
-   <section id="inicio" class="relative overflow-hidden pt-24 pb-16 md:pt-32 md:pb-24"><img data-template-id="hero-image" class="canva-image absolute inset-0 w-full h-full object-cover opacity-10" loading="lazy" src="https://images.pexels.com/photos/5212687/pexels-photo-5212687.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="A group of diverse students collaborating on laptops in a classroom setting, guided by a teacher.">
-    <div class="absolute inset-0 bg-gradient-to-b from-emerald-50/80 to-white/90"></div>
-    <div class="relative z-10 max-w-6xl mx-auto px-6">
-     <div class="grid md:grid-cols-2 gap-12 items-center">
-      <div class="fade-up">
-       <h1 data-template-id="hero-title" class="canva-text heading-font font-bold leading-tight mb-6" style="color: rgb(15, 43, 29); font-weight: 700; font-style: normal; font-size: clamp(2rem, 3.2vw, 3rem) !important; line-height: 1.1 !important; max-width: 650px;"><span class="cx-hero-line-dark">Escute quem aprende.</span><em class="cx-hero-line-green">Transforme a experiência.</em></h1>
-       <div class="flex flex-wrap gap-4"><a href="#composicao" class="canva-button inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-transform hover:scale-105 shadow-sm" style="background: rgb(6, 95, 70); color: rgb(255, 255, 255); font-size: 16px;"><i data-lucide="play-circle" style="width:18px;height:18px"></i> Começar pelo método</a> <a href="#sobre" data-template-id="cta-primary" class="canva-button inline-block px-6 py-3 rounded-xl font-semibold transition-transform hover:scale-105" style="background: rgb(236, 253, 245); color: rgb(6, 95, 70); font-weight: 600; font-style: normal; font-size: 16px; border:1px solid rgb(167,243,208);">Conhecer o método</a> <a href="#como-usar" data-template-id="cta-secondary" class="canva-button inline-block px-6 py-3 rounded-xl font-semibold border-2 border-emerald-700 transition-transform hover:scale-105" style="color: rgb(6, 95, 70); font-weight: 600; font-style: normal; font-size: 16px;">Como usar</a>
-       </div>
-      </div>
-      <div class="cx-hero-visual">
-        <div class="cx-hero-image-backdrop"></div>
-        <img src="https://images.pexels.com/photos/5212687/pexels-photo-5212687.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Aprendizes colaborando em computadores em uma sala de aula" fetchpriority="high">
-        <div class="cx-hero-note"><span class="cx-hero-note-icon"><i data-lucide="users" style="width:24px;height:24px"></i></span><strong>Aprender juntos, melhorar juntos.</strong></div>
-      </div>    </div><div class="cx-intro-strip"><div class="cx-intro-label"><span class="cx-spark-icon"><i data-lucide="sparkles"></i></span><strong>O que é o CoLeXEeM?</strong></div><p>Um método de avaliação da LX em contextos colaborativos com TDIC. Ele conecta escuta, análise e recomendações para apoiar decisões pedagógicas mais conscientes e acessíveis.</p></div>
-    </div>
-   </section>
-<div class="cx-overview-grid colexeem-home-flow">
-<section id="sobre" class="colexeem-about py-20">
-  <div class="max-w-6xl mx-auto px-6 about-boxes">
-    <article class="about-info-box about-intro-box">
-      <span class="about-eyebrow">Sobre o método</span>
-      <h2 class="heading-font about-title">O que é o CoLeXEeM?</h2>
-      <p class="about-lead">O Collaborative Learner eXperience Evaluation and redesign Method (CoLeXEeM) é um método para avaliar a experiência de aprendizagem (LX) em atividades colaborativas mediadas por Tecnologias Digitais de Informação e Comunicação (TDIC).</p>
-      <p class="about-copy">Sua aplicação articula orientações para preparar a avaliação, coletar a percepção dos aprendizes e analisar os resultados.</p>
-    </article>
-
-    <article class="about-info-box about-audience-box">
-      <span class="about-eyebrow">Público-alvo</span>
-      <h3 class="heading-font">A quem se destina?</h3>
-      <p>Destina-se a educadores, pesquisadores e avaliadores que desejam avaliar atividades colaborativas mediadas por TDIC.</p>
-    </article>
-
-    <article class="about-info-box about-components-box">
-      <span class="about-eyebrow">O que você encontra?</span>
-      <h3 class="heading-font">Três componentes que orientam a avaliação</h3>
-      <p class="about-box-intro">Cada componente contribui para uma etapa específica da avaliação.</p>
-      <div class="about-components">
-        <article class="about-component">
-          <div class="about-icon"><i data-lucide="clipboard-check"></i></div>
-          <span class="about-number">01 · Antes da avaliação</span>
-          <h4>Normativas</h4>
-          <p>Estabelecem as condições necessárias para a aplicação da avaliação e orientam o avaliador quanto às condições mínimas do processo.</p>
-          <a href="#normativas-card">Conhecer as normativas <i data-lucide="arrow-up-right"></i></a>
-        </article>
-        <article class="about-component">
-          <div class="about-icon"><i data-lucide="message-square-text"></i></div>
-          <span class="about-number">02 · Durante a avaliação</span>
-          <h4>Formulário de Avaliação da LX</h4>
-          <p>Coleta o feedback dos aprendizes sobre a experiência vivenciada durante a atividade colaborativa e a interação com TDIC.</p>
-          <a href="#questionario-card">Conhecer o formulário <i data-lucide="arrow-up-right"></i></a>
-        </article>
-        <article class="about-component">
-          <div class="about-icon"><i data-lucide="lightbulb"></i></div>
-          <span class="about-number">03 · Pós-avaliação</span>
-          <h4>Diretrizes</h4>
-          <p>Apoiam a interpretação dos resultados e orientam ações para promover melhorias na experiência de aprendizagem.</p>
-          <a href="#diretrizes-card">Conhecer as diretrizes <i data-lucide="arrow-up-right"></i></a>
-        </article>
-      </div>
-    </article>
-
-  </div>
-</section>
-<section id="objetivo" data-template-id="objetivo-section" class="canva-section py-20" style="background: rgb(236, 253, 245);">
-    <div class="max-w-6xl mx-auto px-6"><span data-template-id="section-2-label" class="canva-text text-xs font-semibold uppercase tracking-widest block mb-12" style="color: rgb(4, 120, 87); font-weight: 600; font-style: normal; font-size: 16px;">03 · Objetivo</span>
-     <div class="grid md:grid-cols-2 gap-12 items-start">
-      <div>
-       <p data-template-id="objetivo-kicker" class="canva-text text-sm font-semibold uppercase tracking-wider mb-3" style="color: rgb(4, 120, 87); font-weight: 600; font-style: normal; font-size: 13px;">Por que utilizar?</p>
-       <h2 data-template-id="objetivo-title" class="canva-text heading-font font-bold leading-tight mb-6" style="color: rgb(15, 43, 29); font-weight: 700; font-style: normal; font-size: 24px;">Quais são as finalidades da avaliação?</h2>
-       <p data-template-id="objetivo-body" class="canva-text leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">A aplicação do método permite compreender a experiência dos aprendizes e transformar os resultados em ações de aprimoramento.</p>
-      </div>
-      <div class="space-y-4">
-       <article data-template-id="obj-card-1" class="canva-card rounded-xl p-5 flex gap-4 items-start border border-emerald-200 shadow-sm" style="background: rgb(255, 255, 255);"><span class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-sm shrink-0">01</span>
-        <div>
-         <h3 data-template-id="obj-card-1-title" class="canva-text font-bold mb-1" style="color: rgb(15, 43, 29); font-weight: 700; font-style: normal; font-size: 19px;">Avaliar a LX</h3>
-         <p data-template-id="obj-card-1-desc" class="canva-text text-sm leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Identificar como os aprendizes percebem a atividade colaborativa e a interação com a TDIC.</p>
-        </div>
-       </article>
-       <article data-template-id="obj-card-2" class="canva-card rounded-xl p-5 flex gap-4 items-start border border-emerald-200 shadow-sm" style="background: rgb(255, 255, 255);"><span class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-sm shrink-0">02</span>
-        <div>
-         <h3 data-template-id="obj-card-2-title" class="canva-text font-bold mb-1" style="color: rgb(15, 43, 29); font-weight: 700; font-style: normal; font-size: 19px;">Subsidiar a melhoria</h3>
-         <p data-template-id="obj-card-2-desc" class="canva-text text-sm leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Orientar decisões e ações para aprimorar a experiência em atividades futuras ou ainda em andamento.</p>
-        </div>
-       </article>
-      </div>
-     </div>
-    </div>
-   </section>
-<section id="como-usar" class="py-20 bg-gray-50">
-  <div class="max-w-6xl mx-auto px-6">
-
-    <span data-template-id="section-4-label"
-          class="canva-text text-xs font-semibold uppercase tracking-widest block mb-12"
-          style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">
-      04 · Como usar
-    </span>
-
-    <!-- Introdução -->
-    <div class="flex flex-col gap-8 mb-14">
-      <div>
-        <p data-template-id="uso-kicker"
-           class="canva-text text-sm font-semibold uppercase tracking-wider mb-3"
-           style="color: rgb(6, 95, 70); font-weight: 600; font-style: normal; font-size: 13px;">
-          Aplicação do CoLeXEeM
-        </p>
-
-        <h2 data-template-id="uso-title"
-            class="canva-text heading-font font-bold leading-tight mb-6"
-            style="color: rgb(15, 43, 29); font-weight: 700; font-style: normal; font-size: 24px;">
-          Guia para aplicação do CoLeXEeM
-        </h2>
-
-        <p data-template-id="uso-body"
-           class="canva-text leading-relaxed"
-           style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">
-          O CoLeXEeM é aplicado em atividades colaborativas mediadas por TDIC.
-          O processo envolve a preparação do contexto, o preenchimento das normativas,
-          a realização da atividade, a avaliação da LX, a análise dos resultados e a
-          aplicação de melhorias. A avaliação pode ocorrer durante ou após a atividade
-          colaborativa.
-        </p>
-      </div>
-
-      <!-- Download do organograma -->
-      <div class="rounded-2xl border border-emerald-200 bg-white p-6 flex flex-col justify-between">
-        <div>
-          <div class="w-11 h-11 rounded-full bg-emerald-100 flex items-center justify-center mb-4">
-            <i data-lucide="route"
-               style="width:22px;height:22px;color:#065f46"></i>
-          </div>
-
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">
-            Guia visual
-          </span>
-
-          <h3 class="heading-font text-xl font-bold text-emerald-950 mt-2 mb-2">
-            Organograma de aplicação
-          </h3>
-
-          <p class="text-sm leading-relaxed text-gray-600 mb-5">
-            Consulte o fluxo completo do CoLeXEeM com os passos e os possíveis
-            caminhos da avaliação durante ou após a atividade colaborativa.
-          </p>
-        </div>
-
-        <a href="passo-a-passo-colexeem.pdf"
-           download
-           class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 text-white font-semibold hover:bg-emerald-800 transition">
-          <i data-lucide="download" style="width:18px;height:18px;"></i>
-          Baixar organograma em PDF
-        </a>
-      </div>
-    </div>
-
-    <!-- Passo a passo -->
-    <div class="bg-white border border-gray-200 rounded-2xl p-6 md:p-8">
-
-      <div class="mb-10">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">
-          Passo a passo
-        </span>
-        <h3 class="heading-font text-2xl font-bold text-emerald-950 mt-2">
-          Como aplicar o método
-        </h3>
-        <p class="text-gray-600 mt-2 max-w-3xl">
-          Siga os passos abaixo. O caminho de melhoria varia de acordo com o
-          momento escolhido para realizar a avaliação da LX.
-        </p>
-      </div>
-
-      <ol class="relative pl-12 space-y-10">
-        <div class="timeline-line" aria-hidden="true"></div>
-
-        <!-- PASSO 1 -->
-        <li class="relative">
-          <div class="absolute left-[-48px] w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
-            1
-          </div>
-
-          <span class="text-xs font-bold uppercase tracking-wider block mb-1 text-emerald-600">
-            Preparar
-          </span>
-
-          <h3 class="font-bold mb-1 text-emerald-950 text-lg">
-            Definir o contexto da avaliação
-          </h3>
-
-          <p class="text-sm leading-relaxed text-gray-600">
-            Defina a atividade colaborativa mediada por TDIC em que ocorrerá a
-            avaliação da LX. Identifique a atividade proposta, os participantes,
-            a TDIC utilizada e os objetivos de aprendizagem.
-          </p>
-        </li>
-
-        <!-- PASSO 2 -->
-        <li class="relative">
-          <div class="absolute left-[-48px] w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
-            2
-          </div>
-
-          <span class="text-xs font-bold uppercase tracking-wider block mb-1 text-emerald-600">
-            Planejar
-          </span>
-
-          <h3 class="font-bold mb-1 text-emerald-950 text-lg">
-            Preencher as normativas
-          </h3>
-
-          <p class="text-sm leading-relaxed text-gray-600">
-            Antes do início da atividade, preencha as normativas do CoLeXEeM,
-            registrando informações sobre o planejamento da atividade colaborativa,
-            as estratégias pedagógicas, a organização dos grupos e os demais
-            aspectos que caracterizam o contexto da avaliação.
-          </p>
-        </li>
-
-        <!-- PASSO 3 -->
-        <li class="relative">
-          <div class="absolute left-[-48px] w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">
-            3
-          </div>
-
-          <span class="text-xs font-bold uppercase tracking-wider block mb-1 text-emerald-600">
-            Realizar
-          </span>
-
-          <h3 class="font-bold mb-1 text-emerald-950 text-lg">
-            Iniciar a atividade colaborativa
-          </h3>
-
-          <p class="text-sm leading-relaxed text-gray-600">
-            Após a preparação do contexto, inicie normalmente a atividade
-            colaborativa mediada pela TDIC definida no planejamento.
-          </p>
-        </li>
-
-        <!-- PASSO 4 -->
-        <li class="relative">
-          <div class="absolute left-[-48px] w-10 h-10 rounded-full bg-sky-600 text-white flex items-center justify-center font-bold text-sm">
-            4
-          </div>
-
-          <span class="text-xs font-bold uppercase tracking-wider block mb-1 text-sky-700">
-            Definir
-          </span>
-
-          <h3 class="font-bold mb-1 text-emerald-950 text-lg">
-            Definir o momento da avaliação da LX
-          </h3>
-
-          <p class="text-sm leading-relaxed text-gray-600">
-            Defina se a avaliação será realizada durante a execução da atividade
-            colaborativa ou após o seu término. Essa decisão deve considerar os
-            objetivos da avaliação e a possibilidade de realizar intervenções
-            durante a atividade.
-          </p>
-
-          <div class="grid sm:grid-cols-2 gap-3 mt-4">
-            <div class="rounded-xl border border-sky-200 bg-sky-50 p-4">
-              <strong class="text-sky-900 text-sm block mb-1">
-                Durante a atividade
-              </strong>
-              <p class="text-xs leading-relaxed text-sky-800">
-                Permite identificar aspectos da LX e realizar intervenções ainda
-                durante a execução da atividade.
-              </p>
-            </div>
-
-            <div class="rounded-xl border border-amber-200 bg-amber-50 p-4">
-              <strong class="text-amber-900 text-sm block mb-1">
-                Após a atividade
-              </strong>
-              <p class="text-xs leading-relaxed text-amber-800">
-                Permite utilizar os resultados para revisar o planejamento e
-                aperfeiçoar futuras aplicações.
-              </p>
-            </div>
-          </div>
-        </li>
-
-        <!-- PASSO 5 -->
-        <li class="relative">
-          <div class="absolute left-[-48px] w-10 h-10 rounded-full bg-sky-600 text-white flex items-center justify-center font-bold text-sm">
-            5
-          </div>
-
-          <span class="text-xs font-bold uppercase tracking-wider block mb-1 text-sky-700">
-            Avaliar
-          </span>
-
-          <h3 class="font-bold mb-1 text-emerald-950 text-lg">
-            Aplicar o Formulário de Avaliação da LX
-          </h3>
-
-          <p class="text-sm leading-relaxed text-gray-600">
-            No momento previamente definido, disponibilize o Formulário de
-            Avaliação da LX aos aprendizes. Cada aprendiz responde considerando
-            sua experiência na atividade colaborativa mediada por TDIC.
-          </p>
-        </li>
-
-        <!-- PASSO 6 -->
-        <li class="relative">
-          <div class="absolute left-[-48px] w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm">
-            6
-          </div>
-
-          <span class="text-xs font-bold uppercase tracking-wider block mb-1 text-amber-700">
-            Analisar
-          </span>
-
-          <h3 class="font-bold mb-1 text-emerald-950 text-lg">
-            Analisar os resultados com as diretrizes
-          </h3>
-
-          <p class="text-sm leading-relaxed text-gray-600">
-            Analise os resultados obtidos com o auxílio das diretrizes do CoLeXEeM.
-            Identifique os aspectos da LX que apresentaram resultados satisfatórios
-            e aqueles que necessitam de melhorias.
-          </p>
-        </li>
-
-        <!-- PASSO 7 -->
-        <li class="relative">
-          <div class="absolute left-[-48px] w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm">
-            7
-          </div>
-
-          <span class="text-xs font-bold uppercase tracking-wider block mb-1 text-amber-700">
-            Melhorar
-          </span>
-
-          <h3 class="font-bold mb-3 text-emerald-950 text-lg">
-            Revisar as normativas e definir as melhorias
-          </h3>
-
-          <p class="text-sm leading-relaxed text-gray-600 mb-4">
-            A partir da análise dos resultados, revise as normativas e utilize
-            as diretrizes para definir as ações de melhoria. A aplicação dessas
-            ações depende do momento em que a avaliação foi realizada.
-          </p>
-
-          <!-- Bifurcação -->
-          <div class="grid md:grid-cols-2 gap-4">
-
-            <div class="rounded-2xl border-2 border-sky-200 bg-sky-50 p-5">
-              <div class="flex items-center gap-2 mb-3">
-                <i data-lucide="activity"
-                   style="width:19px;height:19px;color:#0369a1"></i>
-                <strong class="text-sky-950">
-                  Se a avaliação ocorreu durante
-                </strong>
-              </div>
-
-              <p class="text-sm leading-relaxed text-sky-900">
-                Realize intervenções imediatas na atividade colaborativa. Os
-                ajustes podem envolver a organização dos grupos, as estratégias
-                pedagógicas, a utilização da TDIC ou outros aspectos identificados
-                durante a análise.
-              </p>
-            </div>
-
-            <div class="rounded-2xl border-2 border-amber-200 bg-amber-50 p-5">
-              <div class="flex items-center gap-2 mb-3">
-                <i data-lucide="calendar-clock"
-                   style="width:19px;height:19px;color:#92400e"></i>
-                <strong class="text-amber-950">
-                  Se a avaliação ocorreu após
-                </strong>
-              </div>
-
-              <p class="text-sm leading-relaxed text-amber-900">
-                Utilize as diretrizes para revisar as normativas e identificar
-                ações que possam aperfeiçoar futuras aplicações da atividade
-                colaborativa.
-              </p>
-            </div>
-
-          </div>
-        </li>
-
-        <!-- PASSO 8 -->
-        <li class="relative">
-          <div class="absolute left-[-48px] w-10 h-10 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">
-            8
-          </div>
-
-          <span class="text-xs font-bold uppercase tracking-wider block mb-1 text-emerald-700">
-            Aplicar melhorias
-          </span>
-
-          <h3 class="font-bold mb-1 text-emerald-950 text-lg">
-            Implementar as ações de melhoria
-          </h3>
-
-          <p class="text-sm leading-relaxed text-gray-600">
-            Quando a avaliação ocorrer durante a atividade, implemente os ajustes
-            e dê continuidade à atividade colaborativa até sua conclusão. Quando
-            ocorrer após o término, incorpore as melhorias ao planejamento da
-            próxima aplicação da atividade.
-          </p>
-        </li>
-
-        <!-- PASSO 9 -->
-        <li class="relative">
-          <div class="absolute left-[-48px] w-10 h-10 rounded-full bg-emerald-950 text-white flex items-center justify-center font-bold text-sm">
-            9
-          </div>
-
-          <span class="text-xs font-bold uppercase tracking-wider block mb-1 text-emerald-800">
-            Reavaliar
-          </span>
-
-          <h3 class="font-bold mb-1 text-emerald-950 text-lg">
-            Realizar uma nova avaliação da LX
-          </h3>
-
-          <p class="text-sm leading-relaxed text-gray-600">
-            Caso seja necessário acompanhar os efeitos das alterações realizadas,
-            aplique novamente o Formulário de Avaliação da LX. Em uma nova execução
-            da atividade, a reavaliação permite verificar se as melhorias
-            implementadas contribuíram para melhorar a LX.
-          </p>
-        </li>
-
-      </ol>
-    </div>
-
-    <!-- Ciclo contínuo -->
-    <div class="mt-8 rounded-2xl bg-emerald-950 p-6 md:p-8 text-white">
-      <div class="flex flex-col md:flex-row md:items-center gap-5">
-
-        <div class="w-12 h-12 rounded-full bg-emerald-800 flex items-center justify-center shrink-0">
-          <i data-lucide="refresh-cw"
-             style="width:23px;height:23px;color:#ffffff"></i>
-        </div>
-
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">
-            Melhoria contínua
-          </span>
-
-          <h3 class="heading-font text-xl font-bold mt-1 mb-2">
-            Avaliar, melhorar e reavaliar
-          </h3>
-
-          <p class="text-sm leading-relaxed text-emerald-100">
-            A cada nova aplicação, os resultados da avaliação podem subsidiar
-            revisões nas normativas, no planejamento da atividade colaborativa
-            e na utilização das TDIC, promovendo um processo contínuo de
-            aperfeiçoamento da LX.
-          </p>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Acesso aos componentes -->
-    <div class="mt-8 text-center">
-      <a href="#composicao"
-         class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-700 text-white font-semibold shadow-sm hover:bg-emerald-800 transition focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300"
-         aria-label="Ir para os componentes do CoLeXEeM">
-        <i data-lucide="layout-grid" aria-hidden="true" style="width:19px;height:19px;"></i>
-        Acessar os componentes do CoLeXEeM
-        <i data-lucide="arrow-up-right" aria-hidden="true" style="width:17px;height:17px;"></i>
-      </a>
-      <p class="text-sm text-gray-500 mt-3">
-        Acesse as Normativas, o Formulário de Avaliação da LX e as Diretrizes.
-      </p>
-    </div>
-
-  </div>
-</section>
-</div>
-<section id="composicao" class="py-20">
-    <div class="max-w-6xl mx-auto px-6"><span data-template-id="section-3-label" class="canva-text text-xs font-semibold uppercase tracking-widest block mb-6" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">01 · Aplicar o CoLeXEeM · Composição</span>
-     <div class="mb-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 md:p-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-       <div><span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Acesso rápido</span><h2 class="heading-font text-2xl font-bold text-emerald-950 mt-1">Prepare → Avalie → Analise e melhore</h2><p class="text-sm text-emerald-900 mt-2 max-w-3xl">Os três componentes abaixo apresentam o fluxo de aplicação do CoLeXEeM. Você pode começar pelas normativas, realizar a avaliação e, em seguida, utilizar os resultados para orientar a consulta às diretrizes.</p></div>
-       <a href="#como-usar" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-emerald-200 text-emerald-800 font-semibold hover:bg-emerald-100 transition shrink-0">Ver passo a passo <i data-lucide="arrow-down" style="width:17px;height:17px"></i></a>
-      </div>
-     </div>
-     <div class="text-center max-w-2xl mx-auto mb-14">
-      <p data-template-id="comp-kicker" class="canva-text text-sm font-semibold uppercase tracking-wider mb-3" style="color: rgb(6, 95, 70); font-weight: 600; font-style: normal; font-size: 13px;">Estrutura do método</p>
-      <h2 data-template-id="comp-title" class="canva-text heading-font font-bold leading-tight mb-4" style="color: rgb(15, 43, 29); font-weight: 700; font-style: normal; font-size: 24px;">Três componentes complementares.</h2>
-      <p data-template-id="comp-subtitle" class="canva-text leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Em conjunto, os componentes permitem que a avaliação seja conduzida de forma sistemática e que seus resultados sejam convertidos em recomendações práticas.</p>
-     </div>
-     <div class="grid md:grid-cols-3 gap-6 mb-14"><!-- Normativas -->
-      <article id="normativas-card" data-template-id="comp-card-1" class="canva-card rounded-2xl p-8 border border-emerald-200 cursor-pointer transition-transform hover:-translate-y-1 hover:shadow-lg" style="background: rgb(255, 255, 255);" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="normativas-modal">
-       <div class="flex items-center justify-between mb-6">
-        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">01</span><span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full inline-flex items-center gap-1"><i data-lucide="user-round" style="width:13px;height:13px"></i> Professor/Avaliador</span>
-       </div>
-       <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center mb-4">
-        <i data-lucide="shield-check" style="width:24px;height:24px;color:#065f46"></i>
-       </div>
-       <h3 data-template-id="comp-card-1-title" class="canva-text heading-font font-bold mb-3" style="color: rgb(15, 43, 29); font-weight: 700; font-style: normal; font-size: 19px;">Normativas</h3>
-       <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Prepare</p><p data-template-id="comp-card-1-desc" class="canva-text text-sm leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Estabelecem as condições para a aplicação da avaliação da LX, orientando o avaliador quanto aos requisitos mínimos do processo avaliativo.</p><div class="mt-5 pt-4 border-t border-emerald-100 text-emerald-800 font-bold text-sm inline-flex items-center gap-2">Preencher normativas <i data-lucide="arrow-right" style="width:16px;height:16px"></i></div>
-      </article><!-- Formulário de Avaliação da LX -->
-      <article id="questionario-card" data-template-id="comp-card-2" class="canva-card rounded-2xl p-8 border border-sky-200 cursor-pointer transition-transform hover:-translate-y-1 hover:shadow-lg" style="background: rgb(255, 255, 255);" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="questionario-modal">
-       <div class="flex items-center justify-between mb-6">
-        <span class="text-xs font-bold text-sky-600 bg-sky-50 px-3 py-1 rounded-full">02</span><span class="text-xs font-bold text-sky-800 bg-sky-100 px-3 py-1 rounded-full inline-flex items-center gap-1"><i data-lucide="users-round" style="width:13px;height:13px"></i> Aprendiz</span>
-       </div>
-       <div class="w-12 h-12 rounded-full bg-sky-100 flex items-center justify-center mb-4">
-        <i data-lucide="clipboard-list" style="width:24px;height:24px;color:#0c4a6e"></i>
-       </div>
-       <h3 data-template-id="comp-card-2-title" class="canva-text heading-font font-bold mb-3" style="color: rgb(15, 43, 29); font-weight: 700; font-style: normal; font-size: 19px;">Formulário de Avaliação da LX</h3>
-       <p class="text-xs font-bold uppercase tracking-wider text-sky-700 mb-2">Avalie</p><p data-template-id="comp-card-2-desc" class="canva-text text-sm leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Permite coletar as percepções dos aprendizes sobre sua LX em atividades colaborativas mediadas por TDIC e calcular os resultados por elemento.</p><div class="mt-5 pt-4 border-t border-sky-100 text-sky-800 font-bold text-sm inline-flex items-center gap-2">Responder formulário <i data-lucide="arrow-right" style="width:16px;height:16px"></i></div>
-      </article><!-- Diretrizes -->
-      <article id="diretrizes-card" data-template-id="comp-card-3" class="canva-card rounded-2xl p-8 border border-amber-200 cursor-pointer transition-transform hover:-translate-y-1 hover:shadow-lg" style="background: rgb(255, 255, 255);" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="diretrizes-modal" aria-label="Consultar as diretrizes">
-       <div class="flex items-center justify-between mb-6">
-        <span class="text-xs font-bold text-amber-600 bg-amber-50 px-3 py-1 rounded-full">03</span><span class="text-xs font-bold text-amber-900 bg-amber-100 px-3 py-1 rounded-full inline-flex items-center gap-1"><i data-lucide="user-round" style="width:13px;height:13px"></i> Professor/Avaliador</span>
-       </div>
-       <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center mb-4">
-        <i data-lucide="lightbulb" style="width:24px;height:24px;color:#92400e"></i>
-       </div>
-       <h3 data-template-id="comp-card-3-title" class="canva-text heading-font font-bold mb-3" style="color: rgb(15, 43, 29); font-weight: 700; font-style: normal; font-size: 19px;">Diretrizes</h3>
-       <p class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">Analise e melhore</p><p data-template-id="comp-card-3-desc" class="canva-text text-sm leading-relaxed" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">Apoiam a interpretação dos resultados e orientam ações para promover melhorias na LX em atividades colaborativas futuras.</p><div class="mt-5 pt-4 border-t border-amber-100 text-amber-800 font-bold text-sm inline-flex items-center gap-2">Consultar diretrizes <i data-lucide="arrow-right" style="width:16px;height:16px"></i></div>
-      </article>
-     </div><!-- Elements tags -->
-     <div data-template-id="elements-box" class="canva-card rounded-2xl p-8 text-center" style="background: rgb(248, 250, 249);"><div class="flex items-center justify-center gap-2 mb-2">
-  <span data-template-id="elements-label" class="canva-text text-xs font-bold uppercase tracking-wider" style="color: rgb(6, 95, 70); font-weight: 700; font-style: normal; font-size: 16px;">Elementos avaliados</span>
-  <button id="elements-references-btn" type="button" aria-label="Consultar referências dos elementos avaliados" aria-haspopup="dialog" aria-controls="elements-references-modal" title="Referências dos elementos" class="w-7 h-7 rounded-full inline-flex items-center justify-center border border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2">
-    <span aria-hidden="true" class="font-serif font-bold text-sm">i</span>
-  </button>
-</div>
-      <p data-template-id="elements-desc" class="canva-text text-sm mb-5" style="color: rgb(55, 65, 81); font-weight: 400; font-style: normal; font-size: 16px;">O Formulário de Avaliação da LX considera elementos da LX que impactam o trabalho colaborativo.</p>
-<div class="flex flex-wrap justify-center gap-3">
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Abertura"
-    style="background: rgb(243, 232, 255); color: rgb(88, 28, 135); font-size: 16px;">
-    Abertura
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Adaptabilidade"
-    style="background: rgb(236, 253, 245); color: rgb(6, 95, 70); font-size: 16px;">
-    Adaptabilidade
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Alegria"
-    style="background: rgb(255, 251, 235); color: rgb(146, 64, 14); font-size: 16px;">
-    Alegria
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Amabilidade"
-    style="background: rgb(243, 232, 255); color: rgb(88, 28, 135); font-size: 16px;">
-    Amabilidade
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Interesse"
-    style="background: rgb(255, 251, 235); color: rgb(146, 64, 14); font-size: 16px;">
-    Interesse
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Comunicação"
-    style="background: rgb(224, 242, 254); color: rgb(12, 74, 110); font-size: 16px;">
-    Comunicação
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Confiança"
-    style="background: rgb(255, 251, 235); color: rgb(146, 64, 14); font-size: 16px;">
-    Confiança
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Confortabilidade"
-    style="background: rgb(236, 253, 245); color: rgb(6, 95, 70); font-size: 16px;">
-    Confortabilidade
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Consciência"
-    style="background: rgb(243, 232, 255); color: rgb(88, 28, 135); font-size: 16px;">
-    Consciência
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Coordenação"
-    style="background: rgb(224, 242, 254); color: rgb(12, 74, 110); font-size: 16px;">
-    Coordenação
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Cooperação"
-    style="background: rgb(224, 242, 254); color: rgb(12, 74, 110); font-size: 16px;">
-    Cooperação
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Desejabilidade"
-    style="background: rgb(236, 253, 245); color: rgb(6, 95, 70); font-size: 16px;">
-    Desejabilidade
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Extroversão"
-    style="background: rgb(243, 232, 255); color: rgb(88, 28, 135); font-size: 16px;">
-    Extroversão
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Neuroticismo"
-    style="background: rgb(243, 232, 255); color: rgb(88, 28, 135); font-size: 16px;">
-    Neuroticismo
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Raiva"
-    style="background: rgb(255, 251, 235); color: rgb(146, 64, 14); font-size: 16px;">
-    Raiva
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Medo"
-    style="background: rgb(255, 251, 235); color: rgb(146, 64, 14); font-size: 16px;">
-    Medo
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Usabilidade"
-    style="background: rgb(236, 253, 245); color: rgb(6, 95, 70); font-size: 16px;">
-    Usabilidade
-  </button>
-  <button type="button" class="element-tag canva-tag px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-transform hover:scale-105"
-    data-element="Valor"
-    style="background: rgb(236, 253, 245); color: rgb(6, 95, 70); font-size: 16px;">
-    Valor
-  </button>
-</div>
-<!-- Modal de referências dos elementos -->
-<div id="elements-references-modal" class="fixed inset-0 z-[101] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="elements-references-title">
-  <div id="elements-references-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
-  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl p-7 md:p-8 max-h-[85vh] overflow-y-auto">
-    <button id="elements-references-close" type="button" aria-label="Fechar referências" class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 transition">
-      <span aria-hidden="true" class="text-xl leading-none">×</span>
-    </button>
-    <div class="w-11 h-11 rounded-full bg-emerald-100 flex items-center justify-center mb-5"><span aria-hidden="true" class="font-serif font-bold text-emerald-800">i</span></div>
-    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Fundamentação teórica</span>
-    <h3 id="elements-references-title" class="heading-font text-2xl font-bold text-emerald-950 mt-2 mb-3">Referências dos elementos avaliados</h3>
-    <p class="text-sm text-gray-600 mb-5">Os elementos utilizados no Formulário de Avaliação da LX são fundamentados nas seguintes referências:</p>
-    <ul class="space-y-3 text-sm text-gray-700">
-      <li class="rounded-xl border border-gray-200 p-4"><strong>McCrae e Costa (1999)</strong> — Abertura, Amabilidade, Consciência, Extroversão e Neuroticismo.</li>
-      <li class="rounded-xl border border-gray-200 p-4"><strong>Huang et al. (2019)</strong> — Adaptabilidade, Confortabilidade, Desejabilidade, Usabilidade e Valor.</li>
-      <li class="rounded-xl border border-gray-200 p-4"><strong>Plutchik (1980)</strong> — Alegria, Confiança, Interesse, Medo e Raiva.</li>
-      <li class="rounded-xl border border-gray-200 p-4"><strong>Pimentel et al. (2006)</strong> — Comunicação, Coordenação e Cooperação.</li>
-      <li class="rounded-xl border border-gray-200 p-4"><strong>Fredricks et al. (2004)</strong> — fundamentação complementar da Desejabilidade por meio do engajamento.</li>
-      <li class="rounded-xl border border-gray-200 p-4"><strong>Nielsen (1994)</strong> — fundamentação complementar da Usabilidade.</li>
-    </ul>
-  </div>
-</div>
-<!-- Modal de informações dos elementos -->
-<div id="element-modal"
-     class="fixed inset-0 z-[100] hidden items-center justify-center p-4"
-     role="dialog"
-     aria-modal="true"
-     aria-labelledby="element-modal-title">
-  <!-- Fundo escuro -->
-  <div id="element-modal-backdrop"
-       class="absolute inset-0 bg-black/50 backdrop-blur-sm">
-  </div>
-  <!-- Janela -->
-  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-xl p-7 md:p-8">
-    <!-- Botão fechar -->
-    <button id="element-modal-close"
-            type="button"
-            aria-label="Fechar informações"
-            class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition">
-      <i data-lucide="x" style="width:20px;height:20px;"></i>
-    </button>
-    <!-- Ícone -->
-    <div class="w-11 h-11 rounded-full bg-emerald-100 flex items-center justify-center mb-5">
-      <i data-lucide="info"
-         style="width:22px;height:22px;color:#065f46;"></i>
-    </div>
-    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">
-      Elemento da LX
-    </span>
-    <h3 id="element-modal-title"
-        class="heading-font text-2xl font-bold text-emerald-950 mt-2 mb-4">
-    </h3>
-
-    <p id="element-modal-description"
-       class="text-gray-600 leading-relaxed mb-6">
-    </p>
-
-    <div class="border-t border-gray-200 pt-4">
-      <span class="text-xs font-bold uppercase tracking-wider text-gray-400">
-        Fundamentação
-      </span>
-
-      <p id="element-modal-author"
-         class="text-sm font-semibold text-emerald-800 mt-1">
-      </p>
-    </div>
-
-  </div>
-</div>       
-     
-     </div>
-     </div>
-    </div>
-   </section>
-<!-- Aplicação / Composição priorizada na arquitetura da informação -->
-   
-<!-- Sobre -->
-   <!-- Objetivo -->
-   <!-- Composição -->
-
-<!-- Modal das Normativas -->
-<div id="normativas-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 md:p-6" role="dialog" aria-modal="true" aria-labelledby="normativas-modal-title">
-  <div id="normativas-modal-backdrop" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
-  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-6xl h-[92vh] overflow-hidden flex flex-col">
-    <div class="flex items-center justify-between gap-4 px-5 py-4 md:px-6 border-b border-gray-200">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Componente 01 · Prepare</span>
-        <h2 id="normativas-modal-title" class="heading-font text-xl md:text-2xl font-bold text-emerald-950 mt-1">Registro das Normativas do CoLeXEeM</h2>
-        <p class="text-sm text-gray-600 mt-1">Registre as informações de planejamento e complemente as respostas quando necessário.</p>
-      </div>
-      <a href="normativas.pdf" target="_blank" rel="noopener"
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-sky-300 bg-white text-sky-700 font-semibold hover:bg-sky-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 transition"
-        aria-label="Abrir PDF das normativas">
-        <i data-lucide="download" style="width:17px;height:17px;"></i> PDF
-      </a>
-      <button id="normativas-modal-close" type="button" aria-label="Fechar normativas" class="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition">
-        <i data-lucide="x" style="width:22px;height:22px;"></i>
-      </button>
-    </div>
-
-    <div class="flex-1 overflow-y-auto bg-gray-50" id="normativas-scroll">
-      <form id="normativas-form" novalidate class="p-5 md:p-7 space-y-7">
-        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950">
-          <strong>Como preencher:</strong> selecione as opções que representam o planejamento da atividade. Os campos de complemento são livres e podem ser usados para registrar detalhes específicos do contexto.
-        </div>
-        <div id="normativas-missing" class="hidden rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"></div>
-
-        <section class="space-y-4">
-          <h3 class="font-bold text-lg text-emerald-950 bg-emerald-100/70 border border-emerald-200 rounded-xl px-4 py-3">Categoria A – Contexto da atividade colaborativa</h3>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n1">
-            <h4 class="font-bold text-emerald-900">N1. Caracterização da atividade colaborativa</h4>
-            <p class="text-sm text-gray-600 mt-1 mb-4">Identifique as principais características da atividade colaborativa.</p>
-            <div class="grid md:grid-cols-2 gap-4">
-              <label class="text-sm font-semibold text-gray-700">Objetivo da atividade<input required name="n1_objetivo" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Ex.: desenvolver uma solução em grupo"></label>
-              <label class="text-sm font-semibold text-gray-700">Disciplina<input required name="n1_disciplina" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Ex.: Interação Humano-Computador"></label>
-              <label class="text-sm font-semibold text-gray-700">Duração<select required name="n1_duracao" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal"><option value="">Selecione</option><option>Uma aula</option><option>Várias aulas</option><option>Metade do semestre</option><option>Todo o semestre</option><option>Outra duração</option></select></label>
-              <fieldset><legend class="text-sm font-semibold text-gray-700 mb-2">Modalidade</legend><div class="flex flex-wrap gap-2"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n1_modalidade" value="Presencial" required class="accent-emerald-700">Presencial</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n1_modalidade" value="Híbrida" required class="accent-emerald-700">Híbrida</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n1_modalidade" value="Online" required class="accent-emerald-700">Online</label></div></fieldset>
-              <fieldset><legend class="text-sm font-semibold text-gray-700 mb-2">Tipo de atividade</legend><div class="flex flex-wrap gap-2"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n1_tipo" value="Resolução de problemas" class="accent-emerald-700">Resolução de problemas</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n1_tipo" value="Projeto" class="accent-emerald-700">Projeto</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n1_tipo" value="Estudo de caso" class="accent-emerald-700">Estudo de caso</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n1_tipo" value="Discussão" class="accent-emerald-700">Discussão</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n1_tipo" value="Outro" class="accent-emerald-700">Outro</label></div></fieldset>
-              <label class="text-sm font-semibold text-gray-700">Conteúdo<input required name="n1_conteudo" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Conteúdo abordado na atividade"></label>
-            </div>
-            <label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n1_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label>
-          </article>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n2"><h4 class="font-bold text-emerald-900">N2. Momento da avaliação</h4><p class="text-sm text-gray-600 mt-1 mb-4">Identifique quando a avaliação da LX ocorrerá.</p><div class="flex flex-wrap gap-2"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n2_momento" value="Durante a atividade" required class="accent-emerald-700">Durante a atividade</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n2_momento" value="Após a atividade" required class="accent-emerald-700">Após a atividade</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n2_momento" value="Durante e após" required class="accent-emerald-700">Durante e após</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n2_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-        </section>
-
-        <section class="space-y-4">
-          <h3 class="font-bold text-lg text-emerald-950 bg-emerald-100/70 border border-emerald-200 rounded-xl px-4 py-3">Categoria B – Estratégia pedagógica</h3>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n3"><h4 class="font-bold text-emerald-900">N3. Estratégia de aprendizagem</h4><p class="text-sm text-gray-600 mt-1 mb-4">Registre estratégias utilizadas além da formação dos grupos.</p><div class="flex flex-wrap gap-2"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n3_estrategia" value="PBL" class="accent-emerald-700">PBL</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n3_estrategia" value="Sala de aula invertida" class="accent-emerald-700">Sala de aula invertida</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n3_estrategia" value="Aprendizagem baseada em projetos" class="accent-emerald-700">Aprendizagem baseada em projetos</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n3_estrategia" value="Outra estratégia" class="accent-emerald-700">Outra estratégia</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n3_estrategia" value="Nenhuma estratégia adicional" class="accent-emerald-700">Nenhuma estratégia adicional</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n3_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n4"><h4 class="font-bold text-emerald-900">N4. Objetivos</h4><p class="text-sm text-gray-600 mt-1 mb-4">Defina objetivos do grupo e objetivos individuais.</p><div class="grid md:grid-cols-2 gap-4"><label class="text-sm font-semibold text-gray-700">Objetivo do grupo<textarea required name="n4_grupo" rows="3" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal"></textarea></label><label class="text-sm font-semibold text-gray-700">Objetivos individuais<textarea required name="n4_individual" rows="3" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal"></textarea></label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n4_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n5"><h4 class="font-bold text-emerald-900">N5. Feedback</h4><p class="text-sm text-gray-600 mt-1 mb-4">Planeje os momentos de feedback durante a atividade colaborativa.</p><div class="flex flex-wrap gap-2"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n5_feedback" value="No início" class="accent-emerald-700">No início</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n5_feedback" value="Durante a atividade" class="accent-emerald-700">Durante a atividade</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n5_feedback" value="Ao final" class="accent-emerald-700">Ao final</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n5_feedback" value="Feedback contínuo" class="accent-emerald-700">Feedback contínuo</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n5_feedback" value="Não foi planejado" class="accent-emerald-700">Não foi planejado</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n5_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-        </section>
-
-        <section class="space-y-4">
-          <h3 class="font-bold text-lg text-emerald-950 bg-emerald-100/70 border border-emerald-200 rounded-xl px-4 py-3">Categoria C – Organização dos grupos</h3>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n6"><h4 class="font-bold text-emerald-900">N6. Teorias para a formação dos grupos</h4><p class="text-sm text-gray-600 mt-1 mb-4">Registre se alguma teoria de aprendizagem apoiou a formação dos grupos.</p><div class="flex flex-wrap gap-2"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n6_teoria" value="Peer Tutorial Instruction" class="accent-emerald-700">Peer Tutorial Instruction</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n6_teoria" value="Anchored Instruction" class="accent-emerald-700">Anchored Instruction</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n6_teoria" value="Jigsaw" class="accent-emerald-700">Jigsaw</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n6_teoria" value="Outra teoria" class="accent-emerald-700">Outra teoria</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n6_teoria" value="Nenhuma teoria" class="accent-emerald-700">Nenhuma teoria</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n6_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n7"><h4 class="font-bold text-emerald-900">N7. Estratégia para formação dos grupos</h4><p class="text-sm text-gray-600 mt-1 mb-4">Registre a configuração utilizada para formar os grupos.</p><div class="flex flex-wrap gap-2"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n7_estrategia" value="Aleatória" required class="accent-emerald-700">Aleatória</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n7_estrategia" value="Autosseleção" required class="accent-emerald-700">Autosseleção</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n7_estrategia" value="Determinação do professor" required class="accent-emerald-700">Determinação do professor</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n7_estrategia" value="Baseada em teoria de aprendizagem" required class="accent-emerald-700">Baseada em teoria de aprendizagem</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n7_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n71"><h4 class="font-bold text-emerald-900">N7.1. Fatores utilizados para a formação dos grupos</h4><div class="flex flex-wrap gap-2 mt-4"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n71_fatores" value="Nível de conhecimento" class="accent-emerald-700">Nível de conhecimento</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n71_fatores" value="Habilidades" class="accent-emerald-700">Habilidades</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n71_fatores" value="Traços de personalidade" class="accent-emerald-700">Traços de personalidade</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n71_fatores" value="Experiências anteriores" class="accent-emerald-700">Experiências anteriores</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n71_fatores" value="Outro fator" class="accent-emerald-700">Outro fator</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n71_fatores" value="Não se aplica" class="accent-emerald-700">Não se aplica</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n71_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n72"><h4 class="font-bold text-emerald-900">N7.2. Diversidade dos grupos</h4><div class="flex flex-wrap gap-2 mt-4"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n72_diversidade" value="Homogêneo" required class="accent-emerald-700">Homogêneo</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n72_diversidade" value="Heterogêneo" required class="accent-emerald-700">Heterogêneo</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n72_diversidade" value="Misto" required class="accent-emerald-700">Misto</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n72_diversidade" value="Não se aplica" required class="accent-emerald-700">Não se aplica</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n72_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n73"><h4 class="font-bold text-emerald-900">N7.3. Estrutura e propósito do grupo</h4><div class="flex flex-wrap gap-2 mt-4"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n73_estrutura" value="Informal" required class="accent-emerald-700">Informal</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n73_estrutura" value="Formal" required class="accent-emerald-700">Formal</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n73_estrutura" value="Grupo-base" required class="accent-emerald-700">Grupo-base</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n73_estrutura" value="Outro" required class="accent-emerald-700">Outro</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n73_estrutura" value="Não se aplica" required class="accent-emerald-700">Não se aplica</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n73_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n74"><h4 class="font-bold text-emerald-900">N7.4. Número de membros</h4><div class="flex flex-wrap gap-2 mt-4"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n74_membros" value="Duplas" required class="accent-emerald-700">Duplas</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n74_membros" value="Trios" required class="accent-emerald-700">Trios</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n74_membros" value="Quartetos" required class="accent-emerald-700">Quartetos</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n74_membros" value="5 ou mais membros" required class="accent-emerald-700">5 ou mais membros</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="radio" name="n74_membros" value="Quantidade variável" required class="accent-emerald-700">Quantidade variável</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n74_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n75"><h4 class="font-bold text-emerald-900">N7.5. Definição de papéis</h4><div class="flex flex-wrap gap-2 mt-4"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n75_papeis" value="Líder" class="accent-emerald-700">Líder</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n75_papeis" value="Integrante ativo" class="accent-emerald-700">Integrante ativo</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n75_papeis" value="Integrante passivo" class="accent-emerald-700">Integrante passivo</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n75_papeis" value="Tutor" class="accent-emerald-700">Tutor</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n75_papeis" value="Tutorado" class="accent-emerald-700">Tutorado</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n75_papeis" value="Facilitador" class="accent-emerald-700">Facilitador</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n75_papeis" value="Relator" class="accent-emerald-700">Relator</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n75_papeis" value="Outro papel" class="accent-emerald-700">Outro papel</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n75_papeis" value="Não se aplica" class="accent-emerald-700">Não se aplica</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n75_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-        </section>
-
-        <section class="space-y-4">
-          <h3 class="font-bold text-lg text-emerald-950 bg-emerald-100/70 border border-emerald-200 rounded-xl px-4 py-3">Categoria D – Ecossistema tecnológico</h3>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n8d"><h4 class="font-bold text-emerald-900">N8. Dispositivos utilizados</h4><div class="flex flex-wrap gap-2 mt-4"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n8_dispositivos" value="Computador" class="accent-emerald-700">Computador</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n8_dispositivos" value="Notebook" class="accent-emerald-700">Notebook</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n8_dispositivos" value="Tablet" class="accent-emerald-700">Tablet</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n8_dispositivos" value="Smartphone" class="accent-emerald-700">Smartphone</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n8_dispositivos" value="Outro dispositivo" class="accent-emerald-700">Outro dispositivo</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n8d_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n8t"><h4 class="font-bold text-emerald-900">N8. TDIC utilizadas</h4><p class="text-sm text-gray-600 mt-1 mb-4">Registre as TDIC utilizadas para apoiar a colaboração.</p><div class="flex flex-wrap gap-2"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n8_tdic" value="Overleaf" class="accent-emerald-700">Overleaf</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n8_tdic" value="Google Drive" class="accent-emerald-700">Google Drive</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n8_tdic" value="MEC RED" class="accent-emerald-700">MEC RED</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n8_tdic" value="Trello" class="accent-emerald-700">Trello</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n8_tdic" value="Notion" class="accent-emerald-700">Notion</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n8_tdic" value="WhatsApp" class="accent-emerald-700">WhatsApp</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n8_tdic" value="Telegram" class="accent-emerald-700">Telegram</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n8_tdic" value="Outra TDIC" class="accent-emerald-700">Outra TDIC</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n8t_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n9"><h4 class="font-bold text-emerald-900">N9. Papel das TDIC</h4><p class="text-sm text-gray-600 mt-1 mb-4">Registre as finalidades apoiadas pelas TDIC.</p><div class="flex flex-wrap gap-2"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n9_papel" value="Comunicação" class="accent-emerald-700">Comunicação</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n9_papel" value="Coordenação" class="accent-emerald-700">Coordenação</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n9_papel" value="Cooperação" class="accent-emerald-700">Cooperação</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n9_papel" value="Outro papel" class="accent-emerald-700">Outro papel</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n9_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-        </section>
-
-        <section class="space-y-4">
-          <h3 class="font-bold text-lg text-emerald-950 bg-emerald-100/70 border border-emerald-200 rounded-xl px-4 py-3">Categoria E – Planejamento da avaliação e melhorias</h3>
-          <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n12"><h4 class="font-bold text-emerald-900">N12. Objetivo da avaliação</h4><p class="text-sm text-gray-600 mt-1 mb-4">Registre o objetivo previsto para a avaliação.</p><div class="flex flex-wrap gap-2"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n12_objetivo" value="Avaliar a LX vivenciada na atividade colaborativa" class="accent-emerald-700">Avaliar a LX vivenciada na atividade colaborativa</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n12_objetivo" value="Subsidiar melhorias na LX" class="accent-emerald-700">Subsidiar melhorias na LX</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm cursor-pointer hover:border-emerald-400"><input type="checkbox" name="n12_objetivo" value="Outro objetivo" class="accent-emerald-700">Outro objetivo</label></div><label class="block text-sm font-semibold text-gray-700 mt-4">Complemento da resposta <span class="font-normal text-gray-400">(opcional)</span><textarea name="n12_complemento" rows="2" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-normal" placeholder="Registre detalhes, justificativas ou outras informações relevantes."></textarea></label></article>
-        </section>
-
-        <div class="sticky bottom-0 bg-gray-50/95 backdrop-blur border-t border-gray-200 py-4 flex flex-wrap items-center justify-between gap-3">
-          <span id="normativas-save-status" class="text-xs text-gray-500">As respostas são salvas neste navegador.</span>
-          <div class="flex flex-wrap gap-2"><button type="button" id="normativas-limpar" class="px-4 py-2 rounded-lg border border-gray-300 bg-white text-gray-700 font-semibold hover:bg-gray-100">Limpar</button><button type="submit" class="px-5 py-2 rounded-lg bg-emerald-700 text-white font-semibold hover:bg-emerald-800 inline-flex items-center gap-2"><i data-lucide="check-circle" style="width:18px;height:18px"></i>Finalizar registro</button></div>
-        </div>
-      </form>
-
-      <section id="normativas-resultados" class="hidden p-5 md:p-7 space-y-5">
-        <div class="bg-white border border-emerald-200 rounded-2xl p-5"><span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Registro concluído</span><h3 class="heading-font text-2xl font-bold text-emerald-950 mt-1">Informações registradas nas normativas</h3><p class="text-sm text-gray-600 mt-2">Confira abaixo as informações registradas pelo professor.</p></div>
-        <div id="normativas-resumo" class="space-y-5"></div>
-        <div class="bg-white border border-gray-200 rounded-2xl p-5 flex flex-wrap gap-3 justify-between items-center">
-          <button type="button" id="normativas-voltar" class="px-4 py-2 rounded-lg border border-gray-300 bg-white text-gray-700 font-semibold hover:bg-gray-100">Voltar e editar</button>
-          <div class="flex flex-wrap gap-2"><button type="button" id="normativas-csv" class="px-4 py-2 rounded-lg bg-sky-700 text-white font-semibold hover:bg-sky-800">Baixar CSV</button><button type="button" id="normativas-json" class="px-4 py-2 rounded-lg bg-indigo-700 text-white font-semibold hover:bg-indigo-800">Baixar JSON</button><button type="button" id="normativas-pdf" class="px-4 py-2 rounded-lg bg-emerald-700 text-white font-semibold hover:bg-emerald-800">Baixar PDF</button></div>
-        </div>
-      </section>
-    </div>
-  </div>
-</div>
-
-<!-- Modal das Diretrizes -->
-<div id="diretrizes-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 md:p-6" role="dialog" aria-modal="true" aria-labelledby="diretrizes-modal-title">
-  <div id="diretrizes-modal-backdrop" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
-  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-6xl h-[90vh] overflow-hidden flex flex-col">
-    <div class="flex items-center justify-between gap-4 px-5 py-4 md:px-6 border-b border-gray-200">
-      <div><span class="text-xs font-bold uppercase tracking-wider text-amber-700">Componente 03</span><h2 id="diretrizes-modal-title" class="heading-font text-xl md:text-2xl font-bold text-emerald-950 mt-1">Diretrizes do CoLeXEeM</h2><p class="text-sm text-gray-600 mt-1">Consulte as diretrizes de forma flexível, considerando os resultados da avaliação e o contexto da atividade colaborativa.</p></div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="diretrizes-pdf" type="button" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-amber-200 text-amber-800 font-semibold hover:bg-amber-50 transition" aria-label="Baixar as diretrizes do CoLeXEeM em PDF">
-          <i data-lucide="file-down" style="width:18px;height:18px;"></i> PDF
-        </button>
-        <button id="diretrizes-modal-close" type="button" aria-label="Fechar diretrizes" class="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition"><i data-lucide="x" style="width:22px;height:22px;"></i></button>
-      </div>
-    </div>
-    <div id="diretrizes-scroll" class="flex-1 overflow-y-auto p-5 md:p-7 bg-amber-50/30">
-      <div class="overflow-x-auto rounded-xl border border-amber-200 bg-white">
-        <table class="w-full text-left border-collapse min-w-[850px]">
-          <thead class="bg-amber-50"><tr><th class="p-4 border-b border-amber-200 w-20">ID</th><th class="p-4 border-b border-amber-200 w-[32%]">Diretriz</th><th class="p-4 border-b border-amber-200">Ações recomendadas</th></tr></thead>
-          <tbody class="text-sm text-gray-700">
-            <tr><td class="p-4 border-b font-bold text-amber-800">D1</td><td class="p-4 border-b font-semibold text-emerald-950">Analisar os resultados da avaliação</td><td class="p-4 border-b">Analisar os resultados do questionário.</td></tr>
-            <tr><td class="p-4 border-b font-bold text-amber-800">D2</td><td class="p-4 border-b font-semibold text-emerald-950">Revisar o planejamento da atividade colaborativa</td><td class="p-4 border-b">Revisar os objetivos da atividade, alinhar o uso das TDIC às necessidades de aprendizagem, planejar tarefas que utilizem recursos colaborativos da TDIC e explicitar aos aprendizes a finalidade do seu uso.</td></tr>
-            <tr><td class="p-4 border-b font-bold text-amber-800">D3</td><td class="p-4 border-b font-semibold text-emerald-950">Reorganizar a estrutura dos grupos</td><td class="p-4 border-b">Revisar a estratégia de formação dos grupos, redefinir número de participantes, redistribuir tarefas, definir papéis e equilibrar responsabilidades.</td></tr>
-            <tr><td class="p-4 border-b font-bold text-amber-800">D4</td><td class="p-4 border-b font-semibold text-emerald-950">Fortalecer a mediação do professor durante a atividade</td><td class="p-4 border-b">Planejar momentos de acompanhamento, oferecer feedback contínuo, esclarecer dúvidas, reconhecer contribuições e estimular a participação dos grupos.</td></tr>
-            <tr><td class="p-4 border-b font-bold text-amber-800">D5</td><td class="p-4 border-b font-semibold text-emerald-950">Aprimorar a utilização das TDIC</td><td class="p-4 border-b">Apresentar previamente as funcionalidades das TDIC, disponibilizar orientações de uso, selecionar apenas recursos relevantes e simplificar o fluxo de interação da atividade.</td></tr>
-            <tr><td class="p-4 border-b font-bold text-amber-800">D6</td><td class="p-4 border-b font-semibold text-emerald-950">Estimular a comunicação e a construção colaborativa do conhecimento</td><td class="p-4 border-b">Incentivar discussões utilizando os recursos da TDIC, promover a tomada de decisão coletiva, registrar as contribuições dos integrantes e acompanhar a evolução das interações durante a atividade.</td></tr>
-            <tr><td class="p-4 font-bold text-amber-800">D7</td><td class="p-4 font-semibold text-emerald-950">Adequar a atividade às necessidades dos aprendizes</td><td class="p-4">Ajustar a duração da atividade, adequar sua complexidade, flexibilizar estratégias de aprendizagem, revisar os dispositivos previstos e adaptar o planejamento às características dos aprendizes.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Modal do Questionário interativo -->
-<div id="questionario-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-0 sm:p-2 md:p-5"
-     role="dialog" aria-modal="true" aria-labelledby="questionario-modal-title">
-  <div id="questionario-modal-backdrop" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
-  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-7xl h-[94vh] overflow-hidden overflow-x-hidden flex flex-col min-w-0">
-    <div class="flex items-start justify-between gap-4 p-5 md:p-6 border-b border-gray-200 bg-white">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Componente 02</span>
-        <h2 id="questionario-modal-title" class="heading-font text-xl md:text-2xl font-bold text-emerald-950 mt-1">Formulário de Avaliação da LX</h2>
-        <p class="text-sm text-gray-600 mt-1">Responda às sentenças considerando a atividade colaborativa e as TDIC utilizadas. Todos os elementos são apresentados nesta página.</p>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="questionário.pdf" download class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-sky-200 text-sky-800 font-semibold hover:bg-sky-50 transition" aria-label="Baixar versão do questionário em PDF">
-          <i data-lucide="download" style="width:18px;height:18px;"></i> PDF
-        </a>
-        <button id="questionario-modal-close" type="button" aria-label="Fechar formulário de avaliação" class="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition">
-          <i data-lucide="x" style="width:22px;height:22px;"></i>
-        </button>
-      </div>
-    </div>
-    <div class="border-b border-gray-100 px-5 md:px-6 py-3 bg-gray-50">
-      <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-gray-600 mb-2">
-        <span id="questionario-progress-text">0 de 77 sentenças respondidas</span>
-        <div class="flex items-center gap-3">
-          <span id="questionario-save-status" class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold" aria-live="polite">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Salvo automaticamente
-          </span>
-          <span id="questionario-progress-percent" class="font-bold text-sky-700">0%</span>
-        </div>
-      </div>
-      <div class="h-2 bg-gray-200 rounded-full overflow-hidden"><div id="questionario-progress-bar" class="h-full bg-sky-600 rounded-full transition-all duration-300" style="width:0%"></div></div>
-      <div class="flex flex-wrap items-center justify-between gap-2 mt-2"><span id="questionario-elements-progress" class="text-xs font-semibold text-gray-600">0 de 18 elementos concluídos</span><span class="text-[11px] text-gray-500">✓ concluído · ● em andamento · ○ não iniciado</span></div>
-      <nav id="questionario-element-nav" class="mt-3 hidden sm:flex sm:flex-wrap gap-2 pb-1" aria-label="Navegação pelos elementos do questionário"></nav>
-    </div>
-    <div id="questionario-scroll" class="flex-1 overflow-y-auto overflow-x-hidden bg-gray-50/60 min-w-0">
-      <form id="questionario-form" class="max-w-6xl mx-auto p-4 sm:p-5 md:p-8 space-y-6">
-        <section class="bg-white border border-gray-200 rounded-2xl p-5 md:p-6">
-          <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center"><i data-lucide="user-round" style="width:20px;height:20px;color:#0c4a6e"></i></div><div><h3 class="font-bold text-emerald-950">Caracterização do participante</h3><p class="text-sm text-gray-500">Campos reproduzidos da versão atual do questionário.</p></div></div>
-          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <label class="text-sm font-semibold text-gray-700">Nome<input name="nome" type="text" required class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
-            <label class="text-sm font-semibold text-gray-700">Código da turma/aplicação<input name="codigo_aplicacao" type="text" required placeholder="Ex.: CLX-20260814-AB12CD" class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal uppercase focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
-            <label class="text-sm font-semibold text-gray-700">Idade<input name="idade" type="number" min="0" class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
-            <label class="text-sm font-semibold text-gray-700">Curso<input name="curso" type="text" class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
-            <label class="text-sm font-semibold text-gray-700">Gênero<input name="genero" type="text" class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
-            <label class="text-sm font-semibold text-gray-700 md:col-span-2">Disciplina<input name="disciplina" type="text" class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
-            <label class="text-sm font-semibold text-gray-700 md:col-span-2">Atividade<input name="atividade" type="text" class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
-            <label class="text-sm font-semibold text-gray-700 md:col-span-2 lg:col-span-4">Integrantes do grupo<input name="integrantes" type="text" class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
-          </div>
-        </section>
-        <div class="bg-sky-50 border border-sky-100 rounded-2xl p-5"><h3 class="font-bold text-sky-950 mb-2">Escala de resposta</h3><p class="text-sm text-sky-900 leading-relaxed">1 = Discordo totalmente · 2 = Discordo fortemente · 3 = Discordo parcialmente · 4 = Não concordo nem discordo · 5 = Concordo parcialmente · 6 = Concordo fortemente · 7 = Concordo totalmente.</p></div>
-        <div id="questionario-sections" class="space-y-5"></div>
-        <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center bg-white border border-gray-200 rounded-2xl p-5"><div class="text-sm text-gray-500">As respostas são salvas automaticamente neste navegador e, ao finalizar, são enviadas ao banco de dados do CoLeXEeM.</div><div class="flex gap-2 sm:shrink-0 min-w-0"><button type="button" id="questionario-limpar" class="px-4 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition">Limpar</button><button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 text-white font-semibold hover:bg-emerald-800 transition inline-flex items-center justify-center gap-2"><i data-lucide="circle-check" style="width:18px;height:18px;"></i> Finalizar avaliação</button></div></div>
-      </form>
-      <section id="questionario-resultados" class="hidden max-w-3xl mx-auto p-5 md:p-8">
-        <div class="bg-white border border-emerald-200 rounded-2xl p-8 md:p-12 text-center shadow-sm" role="status" aria-live="polite">
-          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
-            <i data-lucide="circle-check" aria-hidden="true" style="width:34px;height:34px;"></i>
-          </div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Avaliação concluída</span>
-          <h3 class="heading-font text-2xl md:text-3xl font-bold text-emerald-950 mt-2">Resposta registrada com sucesso</h3>
-          <p class="text-gray-600 mt-3 max-w-xl mx-auto leading-relaxed">
-            Sua avaliação da LX foi finalizada e suas respostas foram registradas.
-          </p>
-        </div>
-      </section>
-
-    </div>
-  </div>
-</div>
-
-<!-- Camada de TDIC -->
-
-
-<!-- Como usar -->
-
-   </section><!-- Final CTA -->
-
-   <section id="dashboard" style="display:none !important;" class="py-20 bg-slate-50 border-t border-slate-200">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Análise consolidada</span>
-          <h2 class="heading-font text-3xl md:text-4xl font-bold text-emerald-950 mt-2">Dashboard</h2>
-          <p class="text-gray-600 mt-3 max-w-3xl">Consulte uma avaliação pelo nome do aluno ou consolide todos os aprendizes vinculados ao mesmo código de turma/aplicação.</p>
-        </div>
-        <div id="dashboard-user" class="hidden text-sm text-gray-600 bg-white border border-gray-200 rounded-xl px-4 py-3"></div>
-      </div>
-
-      <div id="dashboard-auth" class="bg-white border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm max-w-2xl mx-auto">
-        <div class="flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center shrink-0"><i data-lucide="lock-keyhole" style="width:21px;height:21px"></i></div>
-          <div class="flex-1">
-            <h3 class="font-bold text-emerald-950 text-lg">Acesso do professor</h3>
-            <p class="text-sm text-gray-600 mt-1">Entre com o usuário autorizado no Supabase para consultar os dados armazenados.</p>
-            <form id="dashboard-login-form" class="grid sm:grid-cols-2 gap-3 mt-5">
-              <input id="dashboard-email" type="email" required placeholder="E-mail" class="rounded-xl border border-gray-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
-              <input id="dashboard-password" type="password" required placeholder="Senha" class="rounded-xl border border-gray-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500">
-              <button type="submit" class="sm:col-span-2 rounded-xl bg-emerald-700 text-white font-semibold px-4 py-2.5 hover:bg-emerald-800 transition">Entrar no Dashboard</button>
-            </form>
-            <p id="dashboard-auth-message" class="hidden text-sm mt-3"></p>
-          </div>
-        </div>
-      </div>
-
-      <div id="dashboard-app" class="hidden space-y-6">
-        <div class="bg-white border border-gray-200 rounded-2xl p-5 md:p-6 shadow-sm">
-          <div class="flex flex-col lg:flex-row gap-4 lg:items-end">
-            <div class="flex-1">
-              <div class="grid sm:grid-cols-2 gap-3 mb-5" role="group" aria-label="Tipo de análise do dashboard">
-<button type="button" id="dash-mode-student" aria-pressed="true" class="text-left rounded-2xl border-2 border-sky-500 bg-sky-50 p-4 shadow-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-200 transition"><span class="inline-flex w-9 h-9 rounded-full bg-sky-100 text-sky-800 items-center justify-center mb-2"><i data-lucide="user-round" style="width:18px;height:18px"></i></span><strong class="block text-emerald-950">Analisar um aprendiz</strong><span class="block text-xs text-gray-600 mt-1">Consulte respostas, problemas e feedbacks individuais.</span></button>
-<button type="button" id="dash-mode-class" aria-pressed="false" class="text-left rounded-2xl border-2 border-gray-200 bg-white p-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-200 transition"><span class="inline-flex w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 items-center justify-center mb-2"><i data-lucide="users-round" style="width:18px;height:18px"></i></span><strong class="block text-emerald-950">Analisar uma turma</strong><span class="block text-xs text-gray-600 mt-1">Visualize resultados consolidados e problemas recorrentes.</span></button>
-</div>
-              <div id="dash-search-student">
-                <label class="block text-sm font-bold text-gray-700 mb-1">Nome do aluno</label>
-                <div class="flex gap-2"><input id="dash-student-name" type="text" placeholder="Digite o nome ou parte do nome" class="flex-1 rounded-xl border border-gray-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500"><button id="dash-search-student-btn" class="rounded-xl bg-sky-700 text-white px-5 py-2.5 font-semibold hover:bg-sky-800">Buscar</button></div>
-              </div>
-              <div id="dash-search-class" class="hidden">
-                <label class="block text-sm font-bold text-gray-700 mb-1">Código da turma/aplicação</label>
-                <div class="flex gap-2"><input id="dash-class-code" type="text" placeholder="Ex.: CLX-20260814-AB12CD" class="flex-1 uppercase rounded-xl border border-gray-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-sky-500"><button id="dash-search-class-btn" class="rounded-xl bg-sky-700 text-white px-5 py-2.5 font-semibold hover:bg-sky-800">Analisar turma</button></div>
-              </div>
-            </div>
-            <button id="dashboard-logout" type="button" class="rounded-xl border border-gray-300 px-4 py-2.5 text-gray-700 font-semibold hover:bg-gray-50">Sair</button>
-          </div>
-        </div>
-        <div id="dashboard-status" class="hidden rounded-xl border px-4 py-3 text-sm"></div>
-        <div id="dashboard-results" class="space-y-6"></div>
-      </div>
-    </div>
-   </section>
-
-  </main></div>
+</main></div>
 </div>
   <footer id="rodape" tabindex="-1" data-template-id="footer-section" class="canva-footer py-10 text-center" style="background: rgb(10, 31, 21);"><strong data-template-id="footer-brand" class="canva-text block text-lg mb-1" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">CoLeXEeM</strong> <span data-template-id="footer-tagline" class="canva-text block text-sm mb-3" style="color: rgb(167, 243, 208); font-weight: 400; font-style: normal; font-size: 16px;">Collaborative Learner eXperience Evaluation and redesign Method</span>
    <p data-template-id="footer-note" class="canva-text text-xs" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">Proposta acadêmica para avaliação e melhoria da Learner eXperience no contexto colaborativo.</p>
@@ -3758,7 +2871,7 @@ const elementData = {
 </script><script id="cx-independent-page-controller">
 (function(){
  const body=document.body,main=document.getElementById('conteudo-principal');
- const pageClass="cx-page-diretrizes",view="diretrizes";
+ const pageClass="cx-page-sobre",view="sobre";
  body.classList.add(pageClass);
  if(view==='method'){
   body.classList.add('cx-method-view');
