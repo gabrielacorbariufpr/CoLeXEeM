@@ -1463,3 +1463,12 @@ body.cx-page-formulario #composicao{
  padding:0!important;
  overflow:hidden!important;
 }
+
+/* Layout global: rodape no fim da janela sem rolagem artificial em paginas curtas. */
+html{min-height:100%;}
+body{display:flex!important;flex-direction:column!important;min-height:100vh!important;min-height:100dvh!important;}
+#conteudo-principal{flex:1 0 auto!important;min-height:0!important;}
+footer#rodape{flex:0 0 auto!important;margin-top:auto!important;}
+body[class*='cx-page-'] #conteudo-principal{min-height:0!important;}
+body.cx-page-formulario .cx-form-panel{min-height:0!important;}
+body.dashboard-page #dashboard{min-height:0!important;}
