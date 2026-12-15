@@ -1449,3 +1449,17 @@ body.cx-page-formulario #composicao{display:none!important}
  body.cx-page-formulario .cx-form-dimension>ul>li{font-size:12.5px!important}
  body.cx-page-formulario .cx-form-panel .cx-normativas-access{width:100%!important;min-height:48px!important;padding:0 12px!important;font-size:12px!important}
 }
+
+/* Correção definitiva: ocultar os cards antigos na página exclusiva do formulário. */
+body.cx-page-formulario #conteudo-principal > section#composicao,
+body.cx-page-formulario #conteudo-principal section#composicao,
+body.cx-page-formulario #composicao{
+ display:none!important;
+ visibility:hidden!important;
+ height:0!important;
+ min-height:0!important;
+ max-height:0!important;
+ margin:0!important;
+ padding:0!important;
+ overflow:hidden!important;
+}
