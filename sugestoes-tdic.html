@@ -624,7 +624,46 @@ body .cx-layout aside.cx-sidebar nav#main-nav>a.cx-nav-link>span:last-child{
   z-index:2147481000!important;
  }
 }
-</style></head>
+</style>
+<style id="tdic-viewport-height-fix">
+/* Padroniza a altura da página TDIC e mantém o rodapé no fim da área útil. */
+html, body { min-height:100%; }
+body.cx-page-tdic {
+  min-height:100vh !important;
+  min-height:100dvh !important;
+  display:flex !important;
+  flex-direction:column !important;
+}
+body.cx-page-tdic > .cx-layout {
+  flex:1 0 auto !important;
+  min-height:calc(100vh - 150px) !important;
+  min-height:calc(100dvh - 150px) !important;
+}
+body.cx-page-tdic .cx-main-column {
+  min-height:100% !important;
+}
+body.cx-page-tdic #conteudo-principal {
+  min-height:calc(100vh - 190px) !important;
+  min-height:calc(100dvh - 190px) !important;
+  box-sizing:border-box !important;
+}
+body.cx-page-tdic #rodape {
+  flex-shrink:0 !important;
+  margin-top:auto !important;
+}
+@media(max-width:767px) {
+  body.cx-page-tdic > .cx-layout {
+    min-height:calc(100vh - 130px) !important;
+    min-height:calc(100dvh - 130px) !important;
+  }
+  body.cx-page-tdic #conteudo-principal {
+    min-height:calc(100vh - 170px) !important;
+    min-height:calc(100dvh - 170px) !important;
+  }
+}
+</style>
+
+</head>
  <body data-template-id="__page-root" style="background: rgb(248, 250, 249);" class="w-full min-h-screen colexeem-home-page cx-page-tdic">
   <!-- Barra de acessibilidade -->
   <div id="accessibility-bar" class="accessibility-bar fixed top-0 left-0 w-full z-[60] cx-accessibility-source">
