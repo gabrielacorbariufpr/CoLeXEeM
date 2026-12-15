@@ -1243,7 +1243,7 @@ body .cx-layout .cx-side-nav .cx-nav-heading{
     margin-left:auto!important;
     margin-right:auto!important;
   }
-  #composicao .grid.md\\:grid-cols-3,
+  #composicao .grid.md\:grid-cols-3,
   #composicao .grid {
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
@@ -1395,11 +1395,11 @@ body.cx-page-diretrizes #conteudo-principal>*:not(#composicao):not(section[id$="
 body.cx-page-formulario #composicao,body.cx-page-diretrizes #composicao{display:block!important;max-width:1120px!important;margin:0 auto!important;padding:0!important}
 body.cx-page-formulario #composicao>.max-w-6xl,body.cx-page-diretrizes #composicao>.max-w-6xl{max-width:none!important;padding:0!important}
 body.cx-page-formulario #composicao>.max-w-6xl>*,body.cx-page-diretrizes #composicao>.max-w-6xl>*{display:none!important}
-body.cx-page-formulario #composicao .grid.md\\:grid-cols-3,body.cx-page-diretrizes #composicao .grid.md\\:grid-cols-3{display:grid!important;grid-template-columns:minmax(0,1fr)!important;max-width:800px!important;margin:24px auto!important}
+body.cx-page-formulario #composicao .grid.md\:grid-cols-3,body.cx-page-diretrizes #composicao .grid.md\:grid-cols-3{display:grid!important;grid-template-columns:minmax(0,1fr)!important;max-width:800px!important;margin:24px auto!important}
 body.cx-page-formulario #questionario-card,body.cx-page-diretrizes #diretrizes-card{display:block!important;cursor:pointer!important}
 body.cx-page-formulario .cx-separate-page-intro,body.cx-page-diretrizes .cx-separate-page-intro{display:block!important;max-width:1120px!important;margin:0 auto 18px!important;padding:0!important}
 .cx-separate-page-intro h1{margin:0 0 14px!important;color:#0d3528!important;font-family:'Fraunces',Georgia,serif!important;font-size:42px!important;font-weight:800!important;line-height:1.15!important}
 .cx-separate-page-intro p{margin:0 0 18px!important;color:#46504b!important;font-size:14px!important;line-height:1.7!important}
 body.cx-page-formulario #conteudo-principal,body.cx-page-diretrizes #conteudo-principal{padding-top:25px!important}
 body.cx-page-sobre #conteudo-principal{padding-top:24px!important}
-@media(max-width:767px){.cx-separate-page-intro h1{font-size:34px!important}body.cx-page-formulario #composicao .grid.md\\:grid-cols-3,body.cx-page-diretrizes #composicao .grid.md\\:grid-cols-3{margin:18px auto!important}}
+@media(max-width:767px){.cx-separate-page-intro h1{font-size:34px!important}body.cx-page-formulario #composicao .grid.md\:grid-cols-3,body.cx-page-diretrizes #composicao .grid.md\:grid-cols-3{margin:18px auto!important}}
