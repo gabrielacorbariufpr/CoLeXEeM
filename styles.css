@@ -1812,3 +1812,29 @@ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>ul>li{
  body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-closing,
  body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>ul>li{font-size:12.5px!important}
 }
+
+
+/* Ajuste final de tipografia TDIC para igualar o tamanho visual da tela Diretrizes. */
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>h1{
+ font-size:42px!important;
+}
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>h2{
+ font-size:32px!important;
+ line-height:1.3!important;
+}
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-intro,
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-closing{
+ font-size:15px!important;
+ line-height:1.75!important;
+}
+body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>ul>li{
+ font-size:14px!important;
+ line-height:1.7!important;
+}
+@media(max-width:767px){
+ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>h1{font-size:34px!important}
+ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>h2{font-size:22px!important}
+ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-intro,
+ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-closing,
+ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>ul>li{font-size:13px!important}
+}
