@@ -125,7 +125,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 }
 </style>
 <style id="ux-refinements">section[id],main[id],footer[id]{scroll-margin-top:7rem}.question-element-page{scroll-margin-top:9rem}.question-item[aria-invalid="true"]::before{content:"Esta sentença precisa ser respondida.";display:block;margin-bottom:.5rem;color:#9f1239;font-size:.78rem;font-weight:700}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}</style>
-\n  <link rel="stylesheet" href="styles.css?v=layout-viewport-20261215">
+\n  <link rel="stylesheet" href="styles.css?v=guidelines-page-20261215-1">
 <style id="method-menu-logo-style">
 .cx-nav-heading{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important}
 .cx-nav-heading .cx-method-logo{width:42px!important;height:42px!important;flex:0 0 42px!important;display:grid!important;place-items:center!important}
@@ -699,7 +699,32 @@ body .cx-layout aside.cx-sidebar nav#main-nav>a.cx-nav-link>span:last-child{
 </aside>
   <div class="cx-main-column">
   <main id="conteudo-principal" tabindex="-1">
-<section id="cx-page-diretrizes-intro" class="cx-separate-page-intro"><span class="cx-method-accent"></span><h1>Diretrizes</h1><p>Consulte orientações para interpretar os resultados da avaliação e planejar melhorias na experiência de aprendizagem.</p><button type="button" id="cx-open-target-card" class="cx-normativas-access">Acessar diretrizes <i data-lucide="arrow-right"></i></button></section>
+<section id="cx-page-diretrizes-intro" class="cx-separate-page-intro cx-guidelines-page" aria-labelledby="cx-guidelines-title">
+  <div class="cx-guidelines-panel">
+    <span class="cx-method-accent" aria-hidden="true"></span>
+    <h1 id="cx-guidelines-title">Diretrizes</h1>
+    <p class="cx-guidelines-lead">As diretrizes apoiam o avaliador na interpretação dos resultados e na definição de melhorias para a experiência dos aprendizes (<em>Learner eXperience</em> – LX). Sua aplicação deve considerar o contexto da atividade e os resultados da avaliação, de modo que as recomendações respondam às necessidades identificadas.</p>
+    <button type="button" id="cx-open-target-card" class="cx-normativas-access">Acessar diretrizes <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+
+    <section class="cx-guidelines-content" aria-labelledby="cx-guidelines-improvement-title">
+      <h2 id="cx-guidelines-improvement-title">Diretrizes de melhoria</h2>
+      <ul>
+        <li><strong>D1 — Analisar os resultados:</strong> identificar os aspectos satisfatórios e os que precisam de melhoria.</li>
+        <li><strong>D2 — Revisar o planejamento:</strong> ajustar objetivos, tarefas e uso das TDIC às necessidades de aprendizagem.</li>
+        <li><strong>D3 — Reorganizar os grupos:</strong> rever sua formação, tamanho, papéis e distribuição de responsabilidades.</li>
+        <li><strong>D4 — Fortalecer a mediação:</strong> acompanhar os grupos, oferecer feedback, esclarecer dúvidas e estimular a participação.</li>
+        <li><strong>D5 — Aprimorar o uso das TDIC:</strong> orientar os aprendizes, selecionar recursos relevantes e simplificar sua utilização.</li>
+        <li><strong>D6 — Estimular a colaboração:</strong> incentivar discussões, decisões coletivas e registro das contribuições.</li>
+        <li><strong>D7 — Adequar a atividade:</strong> ajustar duração, complexidade, estratégias e dispositivos às necessidades dos aprendizes.</li>
+      </ul>
+    </section>
+
+    <section class="cx-guidelines-content cx-guidelines-moment" aria-labelledby="cx-guidelines-moment-title">
+      <h2 id="cx-guidelines-moment-title">Momento de aplicação</h2>
+      <p>Quando a avaliação ocorre durante a atividade, as melhorias podem ser aplicadas imediatamente. Quando ocorre após a atividade, os resultados orientam o planejamento de futuras aplicações.</p>
+    </section>
+  </div>
+</section>
 
 <section id="normativas-page" class="cx-method-page cx-normativas-page" aria-labelledby="normativas-page-title" hidden>
   <div class="cx-method-panel">
@@ -3752,15 +3777,12 @@ const elementData = {
   const p=document.getElementById('sobre');if(p)p.style.display='block';
  }
  if(view==='formulario'||view==='diretrizes'){
-  const target=document.getElementById("diretrizes-card");
+  const target=document.getElementById(view==='formulario'?'questionario-card':'diretrizes-card');
   const comp=document.getElementById('composicao');
-  if(comp&&target){
-   const wrap=target.parentElement;
-   const container=comp.querySelector(':scope > .max-w-6xl');
-   if(container){[...container.children].forEach(el=>{el.style.display='none'});container.style.display='block';}
-   comp.style.display='block';wrap.style.display='grid';
-   [...wrap.children].forEach(el=>{if(el!==target)el.style.display='none'});
-   target.style.display='block';
+  if(comp){
+   comp.hidden=true;
+   comp.style.setProperty('display','none','important');
+   comp.setAttribute('aria-hidden','true');
   }
   document.getElementById('cx-open-target-card')?.addEventListener('click',()=>target?.click());
  }
