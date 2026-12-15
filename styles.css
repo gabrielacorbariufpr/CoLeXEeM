@@ -1359,3 +1359,22 @@ body.cx-method-view #main-nav .cx-nav-link[data-cx-view="method"]{background:#e4
  body.cx-method-view .cx-menu-brand{gap:9px!important}
  body.cx-method-view .cx-side-nav .cx-nav-link{gap:12px!important;padding-left:10px!important;padding-right:8px!important;font-size:12px!important}
 }
+
+/* Tela interna "Normativas" — mesmo padrão visual da tela O Método */
+body.cx-method-view #normativas-page{display:block!important;width:100%!important;max-width:1120px!important;min-height:485px!important;margin:0 auto!important;padding:0!important;background:transparent!important}
+body.cx-method-view #normativas-page[hidden]{display:none!important}
+body.cx-method-view .cx-normativas-page .cx-method-panel{min-height:485px!important}
+body.cx-method-view .cx-normativas-page .cx-method-panel h1{margin-bottom:14px!important}
+body.cx-method-view .cx-normativas-page .cx-method-intro{margin-bottom:17px!important}
+body.cx-method-view .cx-normativas-page .cx-method-intro strong{color:#087052!important;font-weight:800!important}
+body.cx-method-view .cx-normativas-page .cx-normativas-access{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;min-height:45px!important;margin:0 0 20px!important;padding:0 19px!important;border:0!important;border-radius:11px!important;background:#07664b!important;color:#fff!important;font-family:'DM Sans',Arial,sans-serif!important;font-size:12px!important;font-weight:800!important;cursor:pointer!important;box-shadow:0 7px 18px rgba(7,95,70,.12)!important}
+body.cx-method-view .cx-normativas-page .cx-normativas-access:hover{background:#05563f!important}
+body.cx-method-view .cx-normativas-page .cx-normativas-access svg{width:16px!important;height:16px!important;stroke:currentColor!important}
+body.cx-method-view .cx-normativas-page .cx-method-panel h2{margin:0 0 7px!important}
+body.cx-method-view .cx-normativas-page .cx-method-panel ul{margin-bottom:10px!important}
+body.cx-method-view .cx-normativas-page .cx-method-panel li{margin-bottom:8px!important}
+body.cx-method-view #main-nav .cx-nav-link[data-cx-view="normativas"]{background:#e4f3eb!important;color:#07664b!important;font-weight:700!important}
+@media(max-width:767px){
+ body.cx-method-view .cx-normativas-page .cx-method-panel{padding:28px 22px 32px!important}
+ body.cx-method-view .cx-normativas-page .cx-normativas-access{min-height:46px!important;margin-bottom:20px!important}
+}
