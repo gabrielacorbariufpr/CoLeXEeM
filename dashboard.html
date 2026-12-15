@@ -530,7 +530,7 @@ body.dashboard-page #conteudo-principal > #dashboard > div{
  body.cx-menu-open{overflow:hidden!important}
 }
 </style></head>
- <body data-template-id="__page-root" class="w-full min-h-screen dashboard-page" style="background: rgb(248, 250, 249);">
+ <body data-template-id="__page-root" class="w-full min-h-screen dashboard-page" style="background: rgb(248, 250, 249);" class="colexeem-dashboard-page">
   <!-- Barra de acessibilidade -->
   <div id="accessibility-bar" class="accessibility-bar fixed top-0 left-0 w-full z-[60]">
     <div class="max-w-6xl mx-auto px-6 h-8 flex items-center justify-between gap-3" aria-label="Recursos de acessibilidade">
@@ -584,21 +584,33 @@ body.dashboard-page #conteudo-principal > #dashboard > div{
 </header>
 <div class="cx-layout">
  <aside class="cx-sidebar" id="cx-sidebar" aria-label="Menu principal">
-  <a class="cx-menu-brand" href="./index.html#inicio" aria-label="CoLeXEeM — página inicial">
-   <img src="colexeem-logo.png" alt="" aria-hidden="true"><strong>CoLeXEeM</strong>
+  <a class="cx-menu-brand" href="./index.html#colexeem-home" aria-label="CoLeXEeM — página inicial">
+    <img src="colexeem-logo.png" alt="CoLeXEeM">
+    <strong>CoLeXEeM</strong>
   </a>
-
- <nav class="cx-side-nav" id="main-nav" aria-label="Navegação principal">
-  <a class="cx-nav-link" href="./index.html#inicio"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>CoLeXEeM</span></a>
-  <a class="cx-nav-link" href="./index.html#inicio"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M8.2 6H13a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3H9a3 3 0 0 0-3 3v.8"/></svg></span><span>O Método</span></a>
-  <a class="cx-nav-link" href="./index.html#normativas-card"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span>Normativas</span></a>
-  <a class="cx-nav-link" href="./index.html#questionario-card"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 11l2 2 4-4M9 17h6"/></svg></span><span>Formulário de Avaliação da LX</span></a>
-  <a class="cx-nav-link" href="./index.html#diretrizes-card"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 2 2 3-3M12 7h8M4 13l2 2 3-3M12 14h8M4 20h5M12 21h8"/></svg></span><span>Diretrizes</span></a>
-  <a class="cx-nav-link" href="./sugestoes-tdic.html"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8 14c-1.3-1-2-2.4-2-4a6 6 0 1 1 12 0c0 1.6-.7 3-2 4-.8.7-1 1.2-1 2h-6c0-.8-.2-1.3-1-2Z"/></svg></span><span>Sugestões de TDIC</span></a>
-  <a class="cx-nav-link" aria-current="page" href="./dashboard.html"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span>Dashboard</span></a>
-  <a class="cx-nav-link" href="./index.html#sobre"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg></span><span>Sobre</span></a>
- </nav>
-</aside>
+  <div class="cx-sidebar-tools">
+    <button id="cx-accessibility-toggle" type="button" aria-label="Mostrar controles de acessibilidade" aria-expanded="false" title="Acessibilidade">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5h16M12 8.5v5m0 0-4 6m4-6 4 6M8 11l-2 5m10-5 2 5"/></svg>
+    </button>
+    <div class="cx-sidebar-access-panel" id="cx-accessibility-controls" hidden></div>
+  </div>
+  <nav class="cx-side-nav" id="main-nav" aria-label="Navegação principal">
+    <a class="cx-nav-link "  href="./index.html#colexeem-home">
+      <span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>CoLeXEeM</span>
+    </a>
+    <a class="cx-nav-link" href="./index.html?open=normativas" >
+      <span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span>Normativas</span>
+    </a>
+    <a class="cx-nav-link" href="./index.html?open=formulario" >
+      <span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 11l2 2 4-4M9 17h6"/></svg></span><span>Formulário de Avaliação da LX</span>
+    </a>
+    <a class="cx-nav-link" href="./index.html?open=diretrizes" >
+      <span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 2 2 3-3M12 7h8M4 13l2 2 3-3M12 14h8M4 20h5M12 21h8"/></svg></span><span>Diretrizes</span>
+    </a>
+    <a class="cx-nav-link is-active" aria-current="page" href="./dashboard.html">
+      <span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span>Dashboard</span>
+    </a>
+  </nav></aside>
  <div class="cx-main-column">
   <main id="conteudo-principal" tabindex="-1">
 <section id="dashboard" class="py-20 bg-slate-50 border-t border-slate-200">
@@ -1210,4 +1222,42 @@ body.dashboard-page #conteudo-principal > #dashboard > div{
  window.addEventListener('resize',placeSidebar,{passive:true});
  setOpen(false);
 })();
-</script></body></html>
+</script>
+<script id="colexeem-reference-redesign-behavior">
+(function(){
+  const sidebar=document.getElementById('cx-sidebar');
+  const accessToggle=document.getElementById('cx-accessibility-toggle');
+  const accessPanel=document.getElementById('cx-accessibility-controls');
+  const controls=['toggle-contrast','increase-font','decrease-font'];
+  if(sidebar&&accessPanel){
+    controls.forEach(id=>{const el=document.getElementById(id);if(el)accessPanel.appendChild(el);});
+    accessToggle?.addEventListener('click',()=>{
+      const opening=accessPanel.hidden;
+      accessPanel.hidden=!opening;
+      accessToggle.setAttribute('aria-expanded',String(opening));
+    });
+  }
+  const openModule=(target,trigger)=>{
+    const card=document.getElementById(target);
+    if(!card)return;
+    if(trigger){card.focus=()=>trigger.focus();}
+    card.click();
+  };
+  document.addEventListener('click',event=>{
+    const trigger=event.target.closest('[data-module-trigger],a[data-open-module]');
+    if(!trigger)return;
+    const target=trigger.getAttribute('data-module-trigger')||trigger.getAttribute('data-open-module');
+    if(!target)return;
+    event.preventDefault();
+    openModule(target,trigger);
+    sidebar?.classList.remove('cx-mobile-open');
+    document.body.classList.remove('cx-menu-open');
+    document.getElementById('menu-btn')?.setAttribute('aria-expanded','false');
+  });
+  const params=new URLSearchParams(location.search);
+  const open=params.get('open');
+  const map={normativas:'normativas-card',formulario:'questionario-card',diretrizes:'diretrizes-card'};
+  if(open&&map[open])window.addEventListener('load',()=>openModule(map[open],document.querySelector('[data-open-module="'+map[open]+'"]')));
+})();
+</script>
+</body></html>
