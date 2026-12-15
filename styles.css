@@ -1661,3 +1661,39 @@ body.cx-tdic-view #conteudo-principal{display:block!important;width:100%!importa
 body.cx-tdic-view #conteudo-principal>#tdic-page{display:block!important}
 body.cx-tdic-view #tdic-page[hidden]{display:none!important}
 body.cx-tdic-view #tdic-page .cx-method-panel{display:block!important;visibility:visible!important;opacity:1!important}
+
+
+/* Correção TDIC: mesma estrutura de altura das páginas irmãs, sem 100vh extra no conteúdo. */
+html, body { min-height:100%; }
+body.cx-page-tdic.cx-tdic-view {
+  min-height:100vh !important;
+  min-height:100dvh !important;
+  display:flex !important;
+  flex-direction:column !important;
+}
+body.cx-page-tdic.cx-tdic-view > .cx-layout {
+  flex:1 0 auto !important;
+  min-height:0 !important;
+}
+body.cx-page-tdic.cx-tdic-view .cx-main-column {
+  min-height:0 !important;
+}
+body.cx-page-tdic.cx-tdic-view #conteudo-principal {
+  min-height:0 !important;
+  height:auto !important;
+  padding-top:25px !important;
+  padding-bottom:25px !important;
+  box-sizing:border-box !important;
+}
+body.cx-page-tdic.cx-tdic-view #rodape {
+  flex:0 0 auto !important;
+  margin-top:auto !important;
+}
+@media(max-width:767px) {
+  body.cx-page-tdic.cx-tdic-view > .cx-layout { min-height:0 !important; }
+  body.cx-page-tdic.cx-tdic-view #conteudo-principal {
+    min-height:0 !important;
+    padding-top:18px !important;
+    padding-bottom:24px !important;
+  }
+}
