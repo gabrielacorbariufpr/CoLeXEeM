@@ -491,7 +491,13 @@ html, body { max-width: 100%; overflow-x: hidden; }
  body.cx-menu-open #cx-mobile-menu-backdrop{display:block!important}
  body.cx-menu-open{overflow:hidden!important}
 }
-</style></head>
+</style><style id="viewport-footer-layout">
+html{min-height:100%;scrollbar-gutter:stable}
+body{display:flex!important;flex-direction:column!important;min-height:100vh!important;min-height:100dvh!important}
+#conteudo-principal{flex:1 0 auto!important;min-height:0!important}
+footer#rodape{flex:0 0 auto!important;margin-top:auto!important}
+</style>
+</head>
  <body data-template-id="__page-root" class="w-full min-h-screen tdic-page" style="background: rgb(248, 250, 249);">
   <!-- Barra de acessibilidade -->
   <div id="accessibility-bar" class="accessibility-bar fixed top-0 left-0 w-full z-[60]">
