@@ -689,7 +689,7 @@ body .cx-layout aside.cx-sidebar nav#main-nav>a.cx-nav-link>span:last-child{
   <nav class="cx-side-nav" id="main-nav" aria-label="Navegação principal">
   <a class="cx-nav-link" aria-current="page" href="./index.html#inicio"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>CoLeXEeM</span></a>
   <a class="cx-nav-link" href="#metodo-page" data-cx-view="method"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M8.2 6H13a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3H9a3 3 0 0 0-3 3v.8"/></svg></span><span>O Método</span></a>
-  <a class="cx-nav-link" href="./index.html#normativas-card"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span>Normativas</span></a>
+  <a class="cx-nav-link" href="#normativas-page" data-cx-view="normativas"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span>Normativas</span></a>
   <a class="cx-nav-link" href="./index.html#questionario-card"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 11l2 2 4-4M9 17h6"/></svg></span><span>Formulário de Avaliação da LX</span></a>
   <a class="cx-nav-link" href="./index.html#diretrizes-card"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 2 2 3-3M12 7h8M4 13l2 2 3-3M12 14h8M4 20h5M12 21h8"/></svg></span><span>Diretrizes</span></a>
   <a class="cx-nav-link" href="./sugestoes-tdic.html"><span class="cx-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8 14c-1.3-1-2-2.4-2-4a6 6 0 1 1 12 0c0 1.6-.7 3-2 4-.8.7-1 1.2-1 2h-6c0-.8-.2-1.3-1-2Z"/></svg></span><span>Sugestões de TDIC</span></a>
@@ -699,6 +699,24 @@ body .cx-layout aside.cx-sidebar nav#main-nav>a.cx-nav-link>span:last-child{
 </aside>
   <div class="cx-main-column">
   <main id="conteudo-principal" tabindex="-1">
+<section id="normativas-page" class="cx-method-page cx-normativas-page" aria-labelledby="normativas-page-title" hidden>
+  <div class="cx-method-panel">
+    <span class="cx-method-accent" aria-hidden="true"></span>
+    <h1 id="normativas-page-title">Normativas</h1>
+    <p class="cx-method-intro">As normativas são consultadas <strong>antes da avaliação</strong>. Elas orientam o avaliador a verificar se há condições para aplicar a avaliação da experiência dos aprendizes (<em>Learner eXperience</em> - LX) no contexto colaborativo mediado por Tecnologias Digitais de Comunicação e Informação (TDIC).</p>
+    <button type="button" class="cx-normativas-access" id="cx-open-normativas">Acessar normativas <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+    <h2>O que verificar antes de avaliar</h2>
+    <ul>
+      <li><strong>Contexto da atividade:</strong> identificar qual atividade educacional será avaliada, seus objetivos e em que momento a avaliação ocorrerá, podendo ser durante a realização ou após a conclusão.</li>
+      <li><strong>Caráter colaborativo:</strong> verificar como os aprendizes participam e interagem na atividade e como o trabalho em grupo está organizado, para que a avaliação corresponda à experiência vivida.</li>
+      <li><strong>Uso de TDIC:</strong> reconhecer quais tecnologias mediam a atividade e como são utilizadas na comunicação e na colaboração dos aprendizes.</li>
+      <li><strong>Aplicação da avaliação:</strong> definir quem participará da avaliação e assegurar que os aprendizes possam relatar sua experiência na atividade por meio do formulário de avaliação da LX.</li>
+      <li><strong>Leitura dos resultados:</strong> situar as respostas no contexto da atividade para que a consulta aos resultados individuais e da turma apoie a interpretação e as melhorias posteriores.</li>
+    </ul>
+    <p class="cx-method-closing">Esses pontos ajudam o avaliador a preparar o processo avaliativo de modo coerente com a atividade. As normativas antecedem a coleta de <em>feedback</em>; as diretrizes de melhoria são consideradas após a avaliação.</p>
+  </div>
+</section>
+
 <section id="metodo-page" class="cx-method-page" aria-labelledby="metodo-page-title" hidden>
   <div class="cx-method-panel">
     <span class="cx-method-accent" aria-hidden="true"></span>
@@ -3685,5 +3703,34 @@ const elementData = {
   }
  }));
  if(location.hash==='#metodo-page')showMethod();else panel.hidden=true;
+})();
+</script><script id="colexeem-normativas-view-controller">
+(function(){
+ const panel=document.getElementById('normativas-page');
+ const links=[...document.querySelectorAll('#main-nav .cx-nav-link')];
+ if(!panel)return;
+ const activate=()=>{
+  document.body.classList.add('cx-method-view');
+  panel.hidden=false;
+  links.forEach(a=>{
+   const active=a.dataset.cxView==='normativas';
+   a.classList.toggle('is-active',active);
+   if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  window.scrollTo({top:0,behavior:'auto'});
+ };
+ const hide=()=>{panel.hidden=true;};
+ links.forEach(a=>a.addEventListener('click',event=>{
+  if(a.dataset.cxView==='normativas'){
+   event.preventDefault();
+   history.replaceState(null,'','#normativas-page');
+   activate();
+  }else hide();
+ }));
+ document.getElementById('cx-open-normativas')?.addEventListener('click',()=>{
+  const card=document.getElementById('normativas-card');
+  if(card)card.click();
+ });
+ if(location.hash==='#normativas-page')activate();else hide();
 })();
 </script></body></html>
