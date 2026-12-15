@@ -737,6 +737,46 @@ html body.dashboard-page.colexeem-dashboard-page #dashboard-auth{align-self:auto
  }
 }
 </style>
+
+<style id="cx-dashboard-full-width-final">
+/* O painel acompanha toda a largura disponível ao lado do menu lateral. */
+html body.dashboard-page.colexeem-dashboard-page .cx-layout > .cx-main-column{
+ width:calc(100% - 234px)!important;
+ max-width:calc(100% - 234px)!important;
+}
+html body.dashboard-page.colexeem-dashboard-page #conteudo-principal{
+ width:100%!important;max-width:none!important;
+ margin:0!important;padding:24px 22px 30px!important;
+ box-sizing:border-box!important;
+}
+html body.dashboard-page.colexeem-dashboard-page #conteudo-principal > #dashboard{
+ display:block!important;width:100%!important;max-width:none!important;
+ min-width:0!important;margin:0!important;
+ padding:42px clamp(24px,3.2vw,48px) 46px!important;
+ box-sizing:border-box!important;
+}
+html body.dashboard-page.colexeem-dashboard-page .cx-dashboard-shell,
+html body.dashboard-page.colexeem-dashboard-page #dashboard-intro-layout{
+ width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;
+}
+html body.dashboard-page.colexeem-dashboard-page .cx-dashboard-heading,
+html body.dashboard-page.colexeem-dashboard-page .cx-dashboard-lead,
+html body.dashboard-page.colexeem-dashboard-page .cx-dashboard-purpose{
+ width:100%!important;max-width:none!important;
+}
+@media(max-width:767px){
+ html body.dashboard-page.colexeem-dashboard-page .cx-layout > .cx-main-column{
+  width:100%!important;max-width:100%!important;margin:0!important;
+ }
+ html body.dashboard-page.colexeem-dashboard-page #conteudo-principal{
+  padding:88px 12px 24px!important;
+ }
+ html body.dashboard-page.colexeem-dashboard-page #conteudo-principal > #dashboard{
+  width:100%!important;max-width:none!important;margin:0!important;
+  padding:27px 18px 30px!important;
+ }
+}
+</style>
 </head>
  <body data-template-id="__page-root" style="background: rgb(248, 250, 249);" class="w-full min-h-screen dashboard-page colexeem-dashboard-page">
   <!-- Barra de acessibilidade -->
