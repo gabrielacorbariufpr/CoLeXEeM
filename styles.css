@@ -1598,3 +1598,25 @@ body.cx-page-diretrizes #composicao{
   min-height:46px!important;margin-bottom:20px!important;
  }
 }
+
+/* Sugestões de TDIC — tela alinhada ao padrão de O Método e Normativas */
+body.cx-page-tdic.cx-method-view #conteudo-principal>*:not(#tdic-page){display:none!important}
+body.cx-page-tdic.cx-method-view #tdic-page{display:block!important;width:100%!important;max-width:1120px!important;min-height:485px!important;margin:0 auto!important;padding:0!important;background:transparent!important}
+body.cx-page-tdic.cx-method-view #tdic-page[hidden]{display:none!important}
+body.cx-page-tdic.cx-method-view .cx-tdic-page .cx-method-panel{min-height:485px!important}
+body.cx-page-tdic.cx-method-view .cx-tdic-page .cx-method-panel h1{margin-bottom:14px!important}
+body.cx-page-tdic.cx-method-view .cx-tdic-page .cx-method-intro{margin-bottom:17px!important}
+body.cx-page-tdic.cx-method-view .cx-tdic-page .cx-method-panel ul{margin-bottom:18px!important}
+body.cx-page-tdic.cx-method-view .cx-tdic-page .cx-method-panel li{margin-bottom:9px!important}
+body.cx-page-tdic.cx-method-view .cx-tdic-page .cx-method-panel h2{margin:20px 0 8px!important}
+body.cx-page-tdic.cx-method-view #main-nav .cx-nav-link[href$="sugestoes-tdic.html"]{background:#e4f3eb!important;color:#07664b!important;font-weight:700!important}
+@media(max-width:767px){
+ body.cx-page-tdic.cx-method-view #tdic-page,
+ body.cx-page-tdic.cx-method-view .cx-tdic-page .cx-method-panel{min-height:0!important}
+ body.cx-page-tdic.cx-method-view .cx-tdic-page .cx-method-panel{padding:28px 22px 32px!important}
+ body.cx-page-tdic.cx-method-view .cx-tdic-page .cx-method-panel h1{font-size:34px!important}
+ body.cx-page-tdic.cx-method-view .cx-tdic-page .cx-method-panel h2{font-size:19px!important}
+ body.cx-page-tdic.cx-method-view .cx-tdic-page .cx-method-intro,
+ body.cx-page-tdic.cx-method-view .cx-tdic-page .cx-method-closing{font-size:13px!important}
+ body.cx-page-tdic.cx-method-view .cx-tdic-page .cx-method-panel li{font-size:12.5px!important}
+}
