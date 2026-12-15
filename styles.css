@@ -1378,3 +1378,6 @@ body.cx-method-view #main-nav .cx-nav-link[data-cx-view="normativas"]{background
  body.cx-method-view .cx-normativas-page .cx-method-panel{padding:28px 22px 32px!important}
  body.cx-method-view .cx-normativas-page .cx-normativas-access{min-height:46px!important;margin-bottom:20px!important}
 }
+
+/* Permite que a tela Normativas seja exibida ao lado da tela O Método no roteamento interno */
+body.cx-method-view #conteudo-principal>#normativas-page{display:block!important}
