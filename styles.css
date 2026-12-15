@@ -1325,3 +1325,30 @@ body.colexeem-dashboard-page #conteudo-principal{display:block!important;width:1
 .cx-accessibility-source{display:none!important}
 
 body.colexeem-home-page #inicio h1 .cx-hero-line-dark,body.colexeem-home-page #inicio h1 .cx-hero-line-green{display:block!important}body.colexeem-home-page #inicio h1 .cx-hero-line-dark{color:#0d3528!important}body.colexeem-home-page #inicio h1 .cx-hero-line-green{color:#087354!important;font-style:normal!important}
+
+/* Tela interna "O Método" — fiel à referência fornecida */
+body.cx-method-view #conteudo-principal{display:block!important;width:100%!important;max-width:none!important;min-height:100vh!important;margin:0!important;padding:25px clamp(22px,3.8vw,48px)!important;box-sizing:border-box!important;background:#f7f9f8!important}
+body.cx-method-view #conteudo-principal>*:not(#metodo-page){display:none!important}
+body.cx-method-view #metodo-page{display:block!important;width:100%!important;max-width:1120px!important;min-height:485px!important;margin:0 auto!important;padding:0!important;background:transparent!important}
+body.cx-method-view #metodo-page[hidden]{display:none!important}
+body.cx-method-view .cx-method-panel{position:relative!important;display:block!important;width:100%!important;min-height:485px!important;padding:44px 46px 48px!important;border:1px solid #dce4df!important;border-radius:19px!important;background:#fff!important;box-shadow:0 2px 8px rgba(24,45,33,.025)!important;box-sizing:border-box!important}
+body.cx-method-view .cx-method-accent{display:block!important;width:34px!important;height:4px!important;margin:0 0 13px!important;border-radius:5px!important;background:#087354!important}
+body.cx-method-view .cx-method-panel h1{margin:0 0 18px!important;padding:0!important;border:0!important;outline:0!important;color:#0d3528!important;font-family:'Fraunces',Georgia,serif!important;font-size:42px!important;font-weight:800!important;line-height:1.15!important;letter-spacing:-.035em!important}
+body.cx-method-view .cx-method-panel .cx-method-intro,
+body.cx-method-view .cx-method-panel .cx-method-closing{margin:0!important;color:#46504b!important;font-family:'DM Sans',Arial,sans-serif!important;font-size:13px!important;font-weight:400!important;line-height:1.65!important}
+body.cx-method-view .cx-method-panel h2{margin:23px 0 8px!important;padding:0!important;color:#0d3528!important;font-family:'Fraunces',Georgia,serif!important;font-size:21px!important;font-weight:800!important;line-height:1.3!important}
+body.cx-method-view .cx-method-panel ul{display:block!important;margin:0 0 10px!important;padding:0 0 0 38px!important;list-style:disc!important}
+body.cx-method-view .cx-method-panel li{display:list-item!important;margin:0 0 9px!important;padding:0!important;color:#46504b!important;font-family:'DM Sans',Arial,sans-serif!important;font-size:12.5px!important;line-height:1.65!important}
+body.cx-method-view .cx-method-panel li::marker{color:#343b36!important}
+body.cx-method-view .cx-method-panel li strong{color:#087052!important;font-weight:800!important}
+body.cx-method-view .cx-method-panel .cx-method-closing{margin-top:8px!important}
+body.cx-method-view #main-nav .cx-nav-link[data-cx-view="method"]{background:#e4f3eb!important;color:#07664b!important;font-weight:700!important}
+@media(max-width:767px){
+ body.cx-method-view #conteudo-principal{padding:18px 14px 32px!important}
+ body.cx-method-view #metodo-page,body.cx-method-view .cx-method-panel{min-height:0!important}
+ body.cx-method-view .cx-method-panel{padding:28px 22px 32px!important;border-radius:16px!important}
+ body.cx-method-view .cx-method-panel h1{font-size:34px!important}
+ body.cx-method-view .cx-method-panel h2{font-size:19px!important;margin-top:22px!important}
+ body.cx-method-view .cx-method-panel .cx-method-intro,body.cx-method-view .cx-method-panel .cx-method-closing{font-size:13px!important}
+ body.cx-method-view .cx-method-panel li{font-size:12.5px!important}
+}
