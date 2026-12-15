@@ -682,6 +682,61 @@ body.colexeem-dashboard-page #dashboard-status{margin:14px 0!important}
  body.colexeem-dashboard-page .cx-dashboard-submit{transition:none!important}
 }
 </style>
+
+<style id="cx-dashboard-layout-correction">
+/* Corrige regras antigas de tela cheia que deslocavam o conteúdo do Dashboard. */
+html body.dashboard-page.colexeem-dashboard-page #conteudo-principal{
+ display:block!important;position:relative!important;
+ width:100%!important;max-width:none!important;min-height:0!important;
+ margin:0!important;padding:26px clamp(14px,2vw,30px) 32px!important;
+ box-sizing:border-box!important;
+}
+html body.dashboard-page.colexeem-dashboard-page #conteudo-principal > #dashboard{
+ display:block!important;position:relative!important;
+ width:100%!important;max-width:1180px!important;min-width:0!important;
+ min-height:0!important;height:auto!important;
+ margin:0 auto!important;padding:42px 48px 46px!important;
+ box-sizing:border-box!important;
+ align-items:initial!important;justify-content:initial!important;
+ background:#fff!important;border:1px solid #dce4df!important;
+ border-radius:22px!important;
+}
+html body.dashboard-page.colexeem-dashboard-page #conteudo-principal > #dashboard > .cx-dashboard-shell{
+ display:block!important;width:100%!important;max-width:none!important;
+ min-height:0!important;height:auto!important;margin:0!important;padding:0!important;
+}
+html body.dashboard-page.colexeem-dashboard-page #dashboard-intro-layout{
+ display:block!important;width:100%!important;max-width:none!important;
+}
+html body.dashboard-page.colexeem-dashboard-page #dashboard-auth{align-self:auto!important}
+@media(min-width:768px){
+ html body.dashboard-page.colexeem-dashboard-page .cx-layout{display:block!important;position:relative!important}
+ html body.dashboard-page.colexeem-dashboard-page .cx-layout > #cx-sidebar{
+  position:fixed!important;left:0!important;top:28px!important;bottom:0!important;
+  width:234px!important;min-width:234px!important;max-width:234px!important;
+  height:calc(100vh - 28px)!important;transform:none!important;
+ }
+ html body.dashboard-page.colexeem-dashboard-page .cx-layout > .cx-main-column{
+  display:block!important;position:relative!important;float:none!important;
+  width:calc(100% - 234px)!important;max-width:calc(100% - 234px)!important;
+  min-width:0!important;margin:0 0 0 234px!important;padding:0!important;
+  box-sizing:border-box!important;transform:none!important;
+ }
+ html body.dashboard-page.colexeem-dashboard-page #site-header{display:none!important}
+}
+@media(max-width:767px){
+ html body.dashboard-page.colexeem-dashboard-page #conteudo-principal{
+  padding:88px 14px 26px!important;
+ }
+ html body.dashboard-page.colexeem-dashboard-page #conteudo-principal > #dashboard{
+  min-height:0!important;height:auto!important;padding:27px 20px 30px!important;
+  border-radius:16px!important;
+ }
+ html body.dashboard-page.colexeem-dashboard-page .cx-layout > .cx-main-column{
+  width:100%!important;max-width:100%!important;margin:0!important;
+ }
+}
+</style>
 </head>
  <body data-template-id="__page-root" style="background: rgb(248, 250, 249);" class="w-full min-h-screen dashboard-page colexeem-dashboard-page">
   <!-- Barra de acessibilidade -->
