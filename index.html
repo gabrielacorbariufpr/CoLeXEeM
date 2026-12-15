@@ -1795,39 +1795,93 @@ body.high-contrast .accessibility-bar span{color:#ffff00!important}
 
         <script id="cx-accessibility-unified-script">
 (function(){
+ if(window.__cxAccessibilityReady)return;
+ window.__cxAccessibilityReady=true;
+ const root=document.documentElement;
+ const body=document.body;
  const contrastBtn=document.getElementById('toggle-contrast');
  const decreaseBtn=document.getElementById('decrease-font');
  const resetBtn=document.getElementById('reset-font');
  const increaseBtn=document.getElementById('increase-font');
  if(!contrastBtn||!decreaseBtn||!resetBtn||!increaseBtn)return;
- let fontScale=1;
- try{fontScale=Number(localStorage.getItem('colexeem-font-scale'))||1}catch(e){}
- let contrastEnabled=false;
- try{contrastEnabled=localStorage.getItem('colexeem-high-contrast')==='true'}catch(e){}
- function save(key,value){try{localStorage.setItem(key,String(value))}catch(e){}}
+
+ const read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v===null?fallback:v}catch(e){return fallback}};
+ const write=(key,value)=>{try{localStorage.setItem(key,String(value))}catch(e){}};
+ let fontScale=Math.max(.8,Math.min(1.3,Number(read('colexeem-font-scale','1'))||1));
+ let contrastEnabled=read('colexeem-high-contrast','false')==='true';
+
+ let style=document.getElementById('cx-accessibility-functional-style');
+ if(!style){
+  style=document.createElement('style');
+  style.id='cx-accessibility-functional-style';
+  style.textContent=`
+   #conteudo-principal{zoom:var(--cx-accessibility-font-scale,1)!important}
+   #conteudo-principal{scroll-margin-top:58px}
+   body.high-contrast{background:#000!important;color:#fff!important}
+   body.high-contrast #conteudo-principal,
+   body.high-contrast #conteudo-principal *:not(img):not(svg):not(path):not(.accessibility-key){
+    background-color:#000!important;color:#fff!important;border-color:#fff!important;
+    box-shadow:none!important;text-shadow:none!important
+   }
+   body.high-contrast a,body.high-contrast button,
+   body.high-contrast [role="button"]{color:#ff0!important}
+   body.high-contrast input,body.high-contrast textarea,body.high-contrast select{
+    background:#000!important;color:#fff!important;border:1px solid #fff!important
+   }
+   #accessibility-bar{zoom:1!important}
+  `;
+  document.head.appendChild(style);
+ }
  function applyFontScale(){
   fontScale=Math.max(.8,Math.min(1.3,fontScale));
-  document.documentElement.style.fontSize=(fontScale*100)+'%';
-  save('colexeem-font-scale',fontScale);
+  root.style.setProperty('--cx-accessibility-font-scale',String(fontScale));
+  root.style.fontSize=(fontScale*100)+'%';
+  decreaseBtn.setAttribute('aria-disabled',String(fontScale<=.8));
+  increaseBtn.setAttribute('aria-disabled',String(fontScale>=1.3));
+  write('colexeem-font-scale',fontScale);
  }
- function setContrast(enabled){
-  document.body.classList.toggle('high-contrast',enabled);
-  contrastBtn.setAttribute('aria-pressed',String(enabled));
-  contrastBtn.setAttribute('aria-label',enabled?'Desativar alto contraste':'Ativar alto contraste');
-  save('colexeem-high-contrast',enabled);
+ function applyContrast(enabled){
+  contrastEnabled=!!enabled;
+  body.classList.toggle('high-contrast',contrastEnabled);
+  contrastBtn.setAttribute('aria-pressed',String(contrastEnabled));
+  contrastBtn.setAttribute('aria-label',contrastEnabled?'Desativar alto contraste':'Ativar alto contraste');
+  contrastBtn.title=contrastEnabled?'Desativar alto contraste':'Ativar alto contraste';
+  write('colexeem-high-contrast',contrastEnabled);
  }
- applyFontScale();setContrast(contrastEnabled);
- decreaseBtn.addEventListener('click',()=>{fontScale=+(fontScale-.1).toFixed(2);applyFontScale()});
- resetBtn.addEventListener('click',()=>{fontScale=1;applyFontScale()});
- increaseBtn.addEventListener('click',()=>{fontScale=+(fontScale+.1).toFixed(2);applyFontScale()});
- contrastBtn.addEventListener('click',()=>setContrast(!document.body.classList.contains('high-contrast')));
- document.addEventListener('keydown',event=>{
-  if(!event.altKey)return;
-  if(event.key==='6'){event.preventDefault();contrastBtn.click()}
-  else if(event.key==='7'){event.preventDefault();decreaseBtn.click()}
-  else if(event.key==='8'){event.preventDefault();increaseBtn.click()}
-  else if(event.key==='9'){event.preventDefault();resetBtn.click()}
+ decreaseBtn.addEventListener('click',function(){fontScale=+(fontScale-.1).toFixed(2);applyFontScale()});
+ resetBtn.addEventListener('click',function(){fontScale=1;applyFontScale()});
+ increaseBtn.addEventListener('click',function(){fontScale=+(fontScale+.1).toFixed(2);applyFontScale()});
+ contrastBtn.addEventListener('click',function(){applyContrast(!contrastEnabled)});
+ function goTo(target){
+  if(!target)return;
+  target.scrollIntoView({behavior:'smooth',block:'start'});
+  if(target.matches('input,textarea,select,button,a,[tabindex]'))target.focus({preventScroll:true});
+  else{
+   const old=target.getAttribute('tabindex');
+   target.setAttribute('tabindex','-1');
+   target.focus({preventScroll:true});
+   if(old===null)target.addEventListener('blur',()=>target.removeAttribute('tabindex'),{once:true});
+  }
+ }
+ const shortcuts={
+  '1':()=>goTo(document.getElementById('conteudo-principal')),
+  '2':()=>goTo(document.getElementById('main-nav')),
+  '3':()=>{
+   if(document.getElementById('dash-search-student'))goTo(document.getElementById('dash-search-student'));
+   else location.href='dashboard.html#dash-search-student';
+  },
+  '6':()=>applyContrast(!contrastEnabled),
+  '7':()=>{fontScale=+(fontScale-.1).toFixed(2);applyFontScale()},
+  '8':()=>{fontScale=+(fontScale+.1).toFixed(2);applyFontScale()},
+  '9':()=>{fontScale=1;applyFontScale()}
+ };
+ document.addEventListener('keydown',function(event){
+  if(!event.altKey||event.ctrlKey||event.metaKey)return;
+  const action=shortcuts[event.key];
+  if(action){event.preventDefault();action()}
  });
+ applyFontScale();
+ applyContrast(contrastEnabled);
 })();
 </script>
 
@@ -3754,7 +3808,7 @@ const elementData = {
  window.addEventListener('resize',placeSidebar,{passive:true});
  setOpen(false);
 })();
-</script><script id="colexeem-sidebar-accessibility">(function(){const p=document.getElementById('cx-accessibility-controls'),t=document.getElementById('cx-accessibility-toggle');if(p)['toggle-contrast','increase-font','decrease-font'].forEach(id=>{const e=document.getElementById(id);if(e)p.appendChild(e)});t?.addEventListener('click',()=>{const o=p.hidden;p.hidden=!o;t.setAttribute('aria-expanded',String(o))});document.addEventListener('click',e=>{if(p&&!p.hidden&&!p.contains(e.target)&&!t.contains(e.target)){p.hidden=true;t.setAttribute('aria-expanded','false')}})})();</script><script id="colexeem-method-view-controller">
+</script><script id="colexeem-method-view-controller">
 (function(){
  const main=document.getElementById('conteudo-principal');
  const panel=document.getElementById('metodo-page');
