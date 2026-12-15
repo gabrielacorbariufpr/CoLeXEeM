@@ -3756,7 +3756,8 @@ const elementData = {
   const comp=document.getElementById('composicao');
   if(comp&&target){
    const wrap=target.parentElement;
-   [...comp.children].forEach(el=>{el.style.display='none'});
+   const container=comp.querySelector(':scope > .max-w-6xl');
+   if(container){[...container.children].forEach(el=>{el.style.display='none'});container.style.display='block';}
    comp.style.display='block';wrap.style.display='grid';
    [...wrap.children].forEach(el=>{if(el!==target)el.style.display='none'});
    target.style.display='block';
