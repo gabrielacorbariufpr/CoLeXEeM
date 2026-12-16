@@ -2091,3 +2091,17 @@ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>ul>li{
     margin-left: 0 !important;
   }
 }
+
+
+/* Remove o caractere/indicador residual exibido na borda esquerda do cabeçalho mobile. */
+@media (max-width: 767px) {
+  #site-header::before,
+  #site-header::after,
+  #cx-sidebar::before,
+  #cx-sidebar::after,
+  #cx-mobile-menu-backdrop::before,
+  #cx-mobile-menu-backdrop::after {
+    content: none !important;
+    display: none !important;
+  }
+}
