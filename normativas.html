@@ -2403,16 +2403,15 @@ const elementData = {
           if (submitButton) submitButton.disabled = true;
 
           const state = getNormativasState();
-          const codigoAplicacao = getApplicationCode();
           const remoteJson = buildNormativasJson(state, codigoAplicacao);
           const snapshot = JSON.stringify({codigo_aplicacao: codigoAplicacao, normativas: remoteJson.normativas});
 
           try {
             if (!sameRemoteSnapshot(NORMATIVAS_REMOTE_KEY, snapshot)) {
               showCloudStatus('Enviando registro das normativas...', 'pending');
-              if (await applicationCodeExists(codigoAplicacao)) {
-                throw new Error(`O código "${codigoAplicacao}" já está cadastrado. Escolha outro código para esta aplicação.`);
-              }
+              // A unicidade do código deve ser garantida pela restrição UNIQUE no banco.
+              // Não consultar a tabela privada antes do INSERT: isso exige SELECT público
+              // e pode bloquear o envio mesmo quando a política de INSERT está autorizada.
               const codigo = codigoAplicacao;
               await supabaseInsert('normativas_colexeem', {
                 codigo_aplicacao: codigo,
@@ -2426,7 +2425,7 @@ const elementData = {
             }
           } catch (error) {
             console.error('Falha ao enviar normativas ao Supabase:', error);
-            showCloudStatus(error?.message || 'Não foi possível enviar as normativas ao banco. O preenchimento continua salvo neste navegador.', 'error');
+            showCloudStatus(`Falha ao salvar as normativas no banco: ${error?.message || 'erro desconhecido'}. As respostas permanecem disponíveis nesta tela e no navegador.`, 'error');
           } finally {
             if (submitButton) submitButton.disabled = false;
           }
