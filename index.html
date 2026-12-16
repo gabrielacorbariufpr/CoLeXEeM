@@ -3711,9 +3711,9 @@ const elementData = {
   document.getElementById('dash-search-class-btn')?.addEventListener('click',async()=>{
     const input=document.getElementById('dash-class-code');
     const button=document.getElementById('dash-search-class-btn');
-    const code=String(input?.value||'').trim().toUpperCase().replace(/\\s+/g,'');
+    const code=String(input?.value||'').trim().toUpperCase().replace(/\s+/g,'');
     if(!code){setStatus('Informe o Código da turma/aplicação gerado nas Normativas.','error');input?.focus();return;}
-    if(!/^CLX-\\d{8}-[A-Z0-9]{6}$/.test(code)){setStatus('Código inválido. Copie o código completo exibido ao finalizar o registro das Normativas (formato CLX-AAAAMMDD-XXXXXX).','error');input?.focus();return;}
+    if(!/^CLX-\d{8}-[A-Z0-9]{6}$/.test(code)){setStatus('Código inválido. Copie o código completo exibido ao finalizar o registro das Normativas (formato CLX-AAAAMMDD-XXXXXX).','error');input?.focus();return;}
     button.disabled=true;
     const originalLabel=button.textContent;
     button.textContent='Validando...';
@@ -3736,7 +3736,7 @@ const elementData = {
         .or('codigo_aplicacao.eq.'+code+',respostas->participante->>codigo_aplicacao.eq.'+code)
         .order('data_registro',{ascending:false});
       if(rowsError) throw new Error('O código foi validado, mas não foi possível consultar as avaliações: '+rowsError.message);
-      const matchingRows=(rows||[]).filter(r=>String(r.codigo_aplicacao||r.respostas?.participante?.codigo_aplicacao||'').trim().toUpperCase().replace(/\\s+/g,'')===code);
+      const matchingRows=(rows||[]).filter(r=>String(r.codigo_aplicacao||r.respostas?.participante?.codigo_aplicacao||'').trim().toUpperCase().replace(/\s+/g,'')===code);
       if(!matchingRows.length){
         results.innerHTML='';
         setStatus('Código válido! Ainda não há formulários de avaliação da LX respondidos para esta turma/aplicação.','info');
