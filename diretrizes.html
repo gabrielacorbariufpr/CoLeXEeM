@@ -1648,11 +1648,14 @@ body.high-contrast .accessibility-bar span{color:#ffff00!important}
 </div>
 
 <!-- Modal das Diretrizes -->
-<div id="diretrizes-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 md:p-6" role="dialog" aria-modal="true" aria-labelledby="diretrizes-modal-title">
+<div id="diretrizes-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-0 sm:p-2 md:p-3" role="dialog" aria-modal="true" aria-labelledby="diretrizes-modal-title">
   <div id="diretrizes-modal-backdrop" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
-  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-6xl h-[90vh] overflow-hidden flex flex-col">
-    <div class="flex items-center justify-between gap-4 px-5 py-4 md:px-6 border-b border-gray-200">
-      <div><span class="text-xs font-bold uppercase tracking-wider text-amber-700">Componente 03</span><h2 id="diretrizes-modal-title" class="heading-font text-xl md:text-2xl font-bold text-emerald-950 mt-1">Diretrizes do CoLeXEeM</h2><p class="text-sm text-gray-600 mt-1">Consulte as diretrizes de forma flexível, considerando os resultados da avaliação e o contexto da atividade colaborativa.</p></div>
+  <div class="relative bg-white rounded-none sm:rounded-2xl shadow-2xl w-full max-w-none h-[100dvh] sm:h-[96vh] overflow-hidden overflow-x-hidden flex flex-col min-w-0">
+    <div class="flex items-start justify-between gap-3 sm:gap-4 p-4 sm:p-5 md:p-6 border-b border-gray-200 bg-white">
+      <div class="min-w-0">
+        <h2 id="diretrizes-modal-title" class="heading-font text-xl md:text-2xl font-bold text-emerald-950">Diretrizes do CoLeXEeM</h2>
+        <p class="text-sm text-gray-600 mt-1">Consulte as diretrizes de forma flexível, considerando os resultados da avaliação e o contexto da atividade colaborativa.</p>
+      </div>
       <div class="flex items-center gap-2 shrink-0">
         <a id="diretrizes-pdf" href="./diretrizes.pdf?v=20261216" download="diretrizes.pdf" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-amber-200 text-amber-800 font-semibold hover:bg-amber-50 transition" aria-label="Baixar o PDF atualizado das diretrizes do CoLeXEeM">
           <i data-lucide="file-down" style="width:18px;height:18px;"></i> PDF
@@ -1660,9 +1663,9 @@ body.high-contrast .accessibility-bar span{color:#ffff00!important}
         <button id="diretrizes-modal-close" type="button" aria-label="Fechar diretrizes" class="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition"><i data-lucide="x" style="width:22px;height:22px;"></i></button>
       </div>
     </div>
-    <div id="diretrizes-scroll" class="flex-1 overflow-y-auto p-5 md:p-7 bg-amber-50/30">
-      <div class="overflow-x-auto rounded-xl border border-amber-200 bg-white">
-        <table class="w-full text-left border-collapse min-w-[850px]">
+    <div id="diretrizes-scroll" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-3 sm:p-5 md:p-7 bg-gray-50/60">
+      <div class="w-full overflow-x-auto rounded-xl border border-gray-200 bg-white">
+        <table class="w-full text-left border-collapse min-w-[680px] sm:min-w-[760px]">
           <thead class="bg-amber-50"><tr><th class="p-4 border-b border-amber-200 w-20">ID</th><th class="p-4 border-b border-amber-200 w-[32%]">Diretriz</th><th class="p-4 border-b border-amber-200">Ações recomendadas</th></tr></thead>
           <tbody class="text-sm text-gray-700">
             <tr><td class="p-4 border-b font-bold text-amber-800">D1</td><td class="p-4 border-b font-semibold text-emerald-950">Analisar os resultados da avaliação</td><td class="p-4 border-b">Analisar os resultados do questionário.</td></tr>
