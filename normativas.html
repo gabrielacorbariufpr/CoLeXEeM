@@ -1572,6 +1572,12 @@ body.high-contrast .accessibility-bar span{color:#ffff00!important}
       <form id="normativas-form" novalidate class="p-5 md:p-7 space-y-7">
         <div id="normativas-missing" class="hidden rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"></div>
 
+        <section class="bg-sky-50 border border-sky-200 rounded-2xl p-5 space-y-2">
+          <label for="codigo-aplicacao-professor" class="block text-sm font-bold text-sky-950">Código da turma/aplicação</label>
+          <input id="codigo-aplicacao-professor" name="codigo_aplicacao" type="text" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_-]+" autocomplete="off" autocapitalize="characters" class="w-full md:max-w-md rounded-xl border border-sky-300 bg-white px-3 py-2.5 font-semibold uppercase tracking-wide text-sky-950 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="Ex.: IHC2027" aria-describedby="codigo-aplicacao-ajuda">
+          <p id="codigo-aplicacao-ajuda" class="text-xs text-sky-800">Defina um código único para identificar esta turma. Use de 3 a 30 caracteres: letras, números, hífen ou sublinhado. Exemplo: IHC2027.</p>
+        </section>
+
         <section class="space-y-4">
           <h3 class="font-bold text-lg text-emerald-950 bg-emerald-100/70 border border-emerald-200 rounded-xl px-4 py-3">Categoria A – Contexto da atividade colaborativa</h3>
           <article class="normativa-item bg-white border border-gray-200 rounded-2xl p-5" data-normativa="n1">
@@ -2142,19 +2148,16 @@ const elementData = {
           }
         }
 
-        function getOrCreateApplicationCode() {
-          let code = localStorage.getItem(APPLICATION_CODE_KEY);
-          if (!code) {
-            const date = new Date().toISOString().slice(0,10).replace(/-/g,'');
-            let suffix = Math.random().toString(36).slice(2,8).toUpperCase();
-            try {
-              const bytes = new Uint8Array(3); crypto.getRandomValues(bytes);
-              suffix = Array.from(bytes).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
-            } catch (_) {}
-            code = `CLX-${date}-${suffix}`;
-            localStorage.setItem(APPLICATION_CODE_KEY, code);
-          }
-          return code;
+        function getApplicationCode() {
+          return String(normativasForm?.elements?.codigo_aplicacao?.value || '').trim().toUpperCase();
+        }
+
+        async function applicationCodeExists(code) {
+          const url = `${SUPABASE_URL}/rest/v1/normativas_colexeem?select=codigo_aplicacao&codigo_aplicacao=eq.${encodeURIComponent(code)}&limit=1`;
+          const response = await fetch(url, {headers:{'apikey':SUPABASE_PUBLISHABLE_KEY,'Accept':'application/json'},cache:'no-store'});
+          if (!response.ok) throw new Error(`Não foi possível verificar se o código já existe (Supabase ${response.status}).`);
+          const rows = await response.json();
+          return Array.isArray(rows) && rows.some(row=>String(row.codigo_aplicacao||'').trim().toUpperCase()===code);
         }
 
 
@@ -2350,7 +2353,7 @@ const elementData = {
         function renderNormativasSummary() {
           const state = getNormativasState();
           const cats = [...new Set(normativasMeta.map(n=>n.cat))];
-          const applicationCode = getOrCreateApplicationCode();
+          const applicationCode = getApplicationCode();
           normativasResumo.innerHTML = `<div class="bg-sky-50 border border-sky-200 rounded-2xl p-5"><span class="text-xs font-bold uppercase tracking-wider text-sky-700">Código desta aplicação</span><div class="flex flex-wrap items-center gap-3 mt-2"><strong class="text-xl text-sky-950">${escHtml(applicationCode)}</strong><button type="button" onclick="navigator.clipboard?.writeText('${applicationCode}')" class="text-sm font-semibold text-sky-700 border border-sky-200 bg-white rounded-lg px-3 py-1.5">Copiar código</button></div><p class="text-sm text-sky-900 mt-2">Compartilhe este código com os aprendizes para que as avaliações sejam vinculadas a esta turma/aplicação.</p></div>` + cats.map(cat => {
             const cards = normativasMeta.filter(n=>n.cat===cat).map(n => {
               const fields=n.fields.map(([label,name])=>{
@@ -2371,19 +2374,32 @@ const elementData = {
           e.preventDefault();
           persistNormativasState();
           if (!validateNormativas()) return;
+          const applicationCodeField = normativasForm.elements.codigo_aplicacao;
+          const codigoAplicacao = getApplicationCode();
+          if (!/^[A-Z0-9_-]{3,30}$/.test(codigoAplicacao)) {
+            applicationCodeField.setCustomValidity('Informe um código de 3 a 30 caracteres, usando letras, números, hífen ou sublinhado.');
+            applicationCodeField.reportValidity();
+            applicationCodeField.setCustomValidity('');
+            applicationCodeField.focus();
+            return;
+          }
+          applicationCodeField.value = codigoAplicacao;
 
           const submitButton = normativasForm.querySelector('button[type="submit"]');
           if (submitButton?.disabled) return;
           if (submitButton) submitButton.disabled = true;
 
           const state = getNormativasState();
-          const codigoAplicacao = getOrCreateApplicationCode();
+          const codigoAplicacao = getApplicationCode();
           const remoteJson = buildNormativasJson(state, codigoAplicacao);
           const snapshot = JSON.stringify({codigo_aplicacao: codigoAplicacao, normativas: remoteJson.normativas});
 
           try {
             if (!sameRemoteSnapshot(NORMATIVAS_REMOTE_KEY, snapshot)) {
               showCloudStatus('Enviando registro das normativas...', 'pending');
+              if (await applicationCodeExists(codigoAplicacao)) {
+                throw new Error(`O código "${codigoAplicacao}" já está cadastrado. Escolha outro código para esta aplicação.`);
+              }
               const codigo = codigoAplicacao;
               await supabaseInsert('normativas_colexeem', {
                 codigo_aplicacao: codigo,
@@ -2437,7 +2453,7 @@ const elementData = {
         });
         document.getElementById('normativas-json')?.addEventListener('click',()=>{
           const state=getNormativasState();
-          const codigoAplicacao = getOrCreateApplicationCode();
+          const codigoAplicacao = getApplicationCode();
           const exportJson = buildNormativasJson(state, codigoAplicacao);
           exportJson.data_exportacao = new Date().toISOString();
           downloadBlobFile(JSON.stringify(exportJson,null,2),'application/json;charset=utf-8;','normativas_colexeem.json');
