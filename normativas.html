@@ -2390,6 +2390,7 @@ const elementData = {
           e.preventDefault();
           persistNormativasState();
           if (!validateNormativas()) return;
+
           const applicationCodeField = normativasForm.elements.codigo_aplicacao;
           const codigoAplicacao = getApplicationCode();
           if (!/^[A-Z0-9_-]{3,30}$/.test(codigoAplicacao)) {
@@ -2409,39 +2410,56 @@ const elementData = {
           const state = getNormativasState();
           const remoteJson = buildNormativasJson(state, codigoAplicacao);
           const snapshot = JSON.stringify({codigo_aplicacao: codigoAplicacao, normativas: remoteJson.normativas});
+          let savedSuccessfully = false;
 
           try {
-            if (!sameRemoteSnapshot(NORMATIVAS_REMOTE_KEY, snapshot)) {
-              showCloudStatus('Verificando código e enviando registro das normativas...', 'pending');
-              if (await applicationCodeExists(codigoAplicacao)) {
-                const message = `O código "${codigoAplicacao}" já está cadastrado. Informe um código diferente para esta aplicação.`;
-                applicationCodeField.setCustomValidity(message);
-                applicationCodeField.reportValidity();
-                applicationCodeField.focus();
-                showCloudStatus(message, 'error');
-                return;
-              }
-              const codigo = codigoAplicacao;
-              await supabaseInsert('normativas_colexeem', {
-                codigo_aplicacao: codigo,
-                respostas: remoteJson,
-                versao_instrumento: 'CoLeXEeM - Normativas v2'
-              });
-              rememberRemoteSnapshot(NORMATIVAS_REMOTE_KEY, snapshot, codigo);
-              showCloudStatus('Normativas salvas no banco de dados com sucesso.', 'success');
-            } else {
-              showCloudStatus('Este registro das normativas já foi enviado ao banco.', 'success');
+            showCloudStatus('Verificando código de aplicação...', 'pending');
+
+            // A verificação é sempre feita, inclusive quando existe um snapshot local.
+            // Um código já utilizado nunca pode concluir uma nova submissão.
+            if (await applicationCodeExists(codigoAplicacao)) {
+              const message = `O código "${codigoAplicacao}" já está cadastrado. Informe um código diferente para esta aplicação. As Normativas não foram enviadas.`;
+              applicationCodeField.setCustomValidity(message);
+              applicationCodeField.reportValidity();
+              applicationCodeField.focus();
+              showCloudStatus(message, 'error');
+              return;
             }
+
+            if (sameRemoteSnapshot(NORMATIVAS_REMOTE_KEY, snapshot)) {
+              const message = 'Este conteúdo já consta como enviado neste navegador. Para registrar uma nova aplicação, informe um código novo.';
+              showCloudStatus(message, 'error');
+              return;
+            }
+
+            showCloudStatus('Código disponível. Enviando registro das Normativas...', 'pending');
+            await supabaseInsert('normativas_colexeem', {
+              codigo_aplicacao: codigoAplicacao,
+              respostas: remoteJson,
+              versao_instrumento: 'CoLeXEeM - Normativas v2'
+            });
+            rememberRemoteSnapshot(NORMATIVAS_REMOTE_KEY, snapshot, codigoAplicacao);
+            savedSuccessfully = true;
+            showCloudStatus('Normativas salvas no banco de dados com sucesso.', 'success');
           } catch (error) {
             console.error('Falha ao enviar normativas ao Supabase:', error);
-            showCloudStatus(`Falha ao salvar as normativas no banco: ${error?.message || 'erro desconhecido'}. As respostas permanecem disponíveis nesta tela e no navegador.`, 'error');
+            const detail = error?.message || 'erro desconhecido';
+            const message = detail.includes('normativas_colexeem_codigo_aplicacao_uidx') || detail.includes('duplicate key')
+              ? `O código "${codigoAplicacao}" já está cadastrado. Informe um código diferente. As Normativas não foram enviadas.`
+              : `Falha ao salvar as Normativas no banco: ${detail}. O formulário foi mantido aberto e as respostas continuam salvas neste navegador.`;
+            if (message.includes('já está cadastrado')) {
+              applicationCodeField.setCustomValidity(message);
+              applicationCodeField.reportValidity();
+              applicationCodeField.focus();
+            }
+            showCloudStatus(message, 'error');
           } finally {
             if (submitButton) submitButton.disabled = false;
           }
 
-          renderNormativasSummary();
+          // Só exibe a finalização quando o INSERT foi confirmado pelo Supabase.
+          if (savedSuccessfully) renderNormativasSummary();
         });
-
         document.getElementById('normativas-voltar')?.addEventListener('click',()=>{
           normativasResultados.classList.add('hidden');
           normativasForm.classList.remove('hidden');
