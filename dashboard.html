@@ -1419,7 +1419,48 @@ body.high-contrast .accessibility-bar span{color:#ffff00!important}
     document.getElementById('dash-class-pdf')?.addEventListener('click',downloadClassDashboardPdf);
   }
   document.getElementById('dash-search-student-btn')?.addEventListener('click',async()=>{const q=document.getElementById('dash-student-name').value.trim().toLocaleLowerCase('pt-BR');if(!q){setStatus('Digite o nome do aluno.','error');return;}try{const rows=await fetchRows();renderStudentRows(rows.filter(r=>String(r.respostas?.participante?.nome||'').toLocaleLowerCase('pt-BR').includes(q)));}catch(e){console.error(e);setStatus('Não foi possível consultar as avaliações. Verifique o acesso do professor e as políticas do Supabase.','error');}});
-  document.getElementById('dash-search-class-btn')?.addEventListener('click',async()=>{const code=document.getElementById('dash-class-code').value.trim().toUpperCase();if(!code){setStatus('Digite o código da turma/aplicação.','error');return;}try{const rows=await fetchRows();renderClass(rows.filter(r=>String(r.codigo_aplicacao||'').toUpperCase()===code),code);}catch(e){console.error(e);setStatus('Não foi possível consultar a turma. Verifique o acesso do professor e as políticas do Supabase.','error');}});
+  document.getElementById('dash-search-class-btn')?.addEventListener('click',async()=>{
+    const input=document.getElementById('dash-class-code');
+    const button=document.getElementById('dash-search-class-btn');
+    const code=String(input?.value||'').trim().toUpperCase().replace(/\s+/g,'');
+    if(!code){setStatus('Informe o Código da turma/aplicação gerado nas Normativas.','error');input?.focus();return;}
+    button.disabled=true;
+    const label=button.textContent;
+    button.textContent='Consultando...';
+    try{
+      setStatus('Consultando os códigos de aplicação cadastrados nas Normativas...','info');
+      const {data:applications,error:applicationsError}=await client.rpc('listar_aplicacoes_colexeem');
+      if(applicationsError){
+        throw new Error('O Supabase não conseguiu executar listar_aplicacoes_colexeem. A função SQL precisa estar instalada no projeto. Detalhe: '+applicationsError.message);
+      }
+      const registeredCodes=[...new Set((Array.isArray(applications)?applications:[])
+        .map(item=>String(item.codigo_aplicacao||'').trim().toUpperCase())
+        .filter(Boolean))];
+      if(!registeredCodes.includes(code)){
+        results.innerHTML='';
+        setStatus('Este código não foi encontrado entre as aplicações cadastradas nas Normativas. Confira o código e se as Normativas foram salvas no banco.','error');
+        return;
+      }
+      setStatus('Código encontrado nas Normativas. Consultando as avaliações dos aprendizes...','info');
+      const rows=await fetchRows();
+      const matchingRows=(rows||[]).filter(row=>
+        String(row.codigo_aplicacao||row.respostas?.participante?.codigo_aplicacao||'')
+          .trim().toUpperCase().replace(/\s+/g,'')===code
+      );
+      if(!matchingRows.length){
+        results.innerHTML='';
+        setStatus('O código está cadastrado nas Normativas, mas ainda não há avaliações da LX vinculadas a ele no banco de dados.','info');
+        return;
+      }
+      renderClass(matchingRows,code);
+    }catch(e){
+      console.error('Erro ao consultar turma no Supabase:',e);
+      setStatus(e?.message||'Falha ao consultar o banco de dados. Verifique a conexão e as permissões do professor.','error');
+    }finally{
+      button.disabled=false;
+      button.textContent=label;
+    }
+  });
 })();
 </script>
 
