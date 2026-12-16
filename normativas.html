@@ -2415,24 +2415,10 @@ const elementData = {
           try {
             showCloudStatus('Verificando código de aplicação...', 'pending');
 
-            // A verificação é sempre feita, inclusive quando existe um snapshot local.
-            // Um código já utilizado nunca pode concluir uma nova submissão.
-            if (await applicationCodeExists(codigoAplicacao)) {
-              const message = `O código "${codigoAplicacao}" já está cadastrado. Informe um código diferente para esta aplicação. As Normativas não foram enviadas.`;
-              applicationCodeField.setCustomValidity(message);
-              applicationCodeField.reportValidity();
-              applicationCodeField.focus();
-              showCloudStatus(message, 'error');
-              return;
-            }
-
-            if (sameRemoteSnapshot(NORMATIVAS_REMOTE_KEY, snapshot)) {
-              const message = 'Este conteúdo já consta como enviado neste navegador. Para registrar uma nova aplicação, informe um código novo.';
-              showCloudStatus(message, 'error');
-              return;
-            }
-
-            showCloudStatus('Código disponível. Enviando registro das Normativas...', 'pending');
+            // A unicidade é garantida pelo índice UNIQUE no PostgreSQL.
+            // Não fazemos SELECT prévio: isso exigiria permissão de leitura pública
+            // na tabela privada e poderia bloquear códigos novos por causa do RLS.
+            showCloudStatus('Enviando registro das Normativas...', 'pending');
             await supabaseInsert('normativas_colexeem', {
               codigo_aplicacao: codigoAplicacao,
               respostas: remoteJson,
