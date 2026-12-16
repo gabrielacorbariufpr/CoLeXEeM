@@ -2387,7 +2387,7 @@ const elementData = {
             }
           } catch (error) {
             console.error('Falha ao enviar normativas ao Supabase:', error);
-            showCloudStatus('Não foi possível enviar as normativas ao banco. O preenchimento continua salvo neste navegador.', 'error');
+            showCloudStatus(`Falha ao salvar as normativas no banco: ${error?.message || 'erro desconhecido'}. As respostas continuam disponíveis para consulta e edição.`, 'error');
           } finally {
             if (submitButton) submitButton.disabled = false;
           }
@@ -3044,7 +3044,7 @@ const elementData = {
             }
           } catch (error) {
             console.error('Falha ao enviar avaliação ao Supabase:', error);
-            showCloudStatus('Não foi possível enviar a avaliação ao banco. As respostas continuam salvas neste navegador.', 'error');
+            showCloudStatus(`Falha ao salvar a avaliação no banco: ${error?.message || 'erro desconhecido'}. As respostas continuam disponíveis para consulta e edição.`, 'error');
           } finally {
             if (submitButton) submitButton.disabled = false;
           }
