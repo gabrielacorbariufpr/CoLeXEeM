@@ -1892,3 +1892,104 @@ body.cx-page-tdic.cx-tdic-view #tdic-page .cx-method-panel>ul>li{
  #accessibility-bar>div.accessibility-tools .contrast-control{font-size:0!important}
  #accessibility-bar>div.accessibility-tools .contrast-control span{font-size:12px!important}
 }
+
+
+/* Modal de Diretrizes: tabela em cartões no celular, sem rolagem horizontal. */
+@media (max-width: 640px) {
+  #diretrizes-modal,
+  #diretrizes-modal > div,
+  #diretrizes-modal #diretrizes-scroll,
+  #diretrizes-modal #diretrizes-scroll > div {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #diretrizes-modal #diretrizes-scroll {
+    padding: 12px !important;
+    overflow-x: hidden !important;
+  }
+  #diretrizes-modal #diretrizes-scroll > div {
+    overflow: visible !important;
+    border-radius: 14px !important;
+  }
+  #diretrizes-modal table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+  #diretrizes-modal thead {
+    display: none !important;
+  }
+  #diretrizes-modal tbody {
+    display: block !important;
+    width: 100% !important;
+  }
+  #diretrizes-modal tbody tr {
+    display: block !important;
+    width: 100% !important;
+    padding: 10px 14px 0 !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    box-sizing: border-box !important;
+    background: #fff !important;
+  }
+  #diretrizes-modal tbody tr:last-child {
+    border-bottom: 0 !important;
+    padding-bottom: 10px !important;
+  }
+  #diretrizes-modal tbody td {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 7px 0 !important;
+    border: 0 !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    white-space: normal !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+  #diretrizes-modal tbody td[data-label="ID"] {
+    display: inline-flex !important;
+    width: auto !important;
+    padding: 4px 10px !important;
+    margin: 2px 0 5px !important;
+    border-radius: 999px !important;
+    background: #fff7ed !important;
+    color: #92400e !important;
+    font-size: 12px !important;
+  }
+  #diretrizes-modal tbody td[data-label="Diretriz"] {
+    padding-top: 3px !important;
+    color: #103b2e !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+  }
+  #diretrizes-modal tbody td[data-label="Ações recomendadas"] {
+    padding-top: 3px !important;
+    padding-bottom: 14px !important;
+    color: #4b5563 !important;
+  }
+  #diretrizes-modal tbody td[data-label="Ações recomendadas"]::before {
+    content: "Ações recomendadas";
+    display: block;
+    margin-bottom: 4px;
+    color: #8a5a12;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  #diretrizes-modal .relative.bg-white {
+    border-radius: 0 !important;
+  }
+}
+@media (min-width: 641px) {
+  #diretrizes-modal #diretrizes-scroll > div {
+    overflow-x: auto !important;
+  }
+}
