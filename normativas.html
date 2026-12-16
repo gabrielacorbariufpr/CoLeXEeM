@@ -2413,7 +2413,7 @@ const elementData = {
             }
           } catch (error) {
             console.error('Falha ao enviar normativas ao Supabase:', error);
-            showCloudStatus('Não foi possível enviar as normativas ao banco. O preenchimento continua salvo neste navegador.', 'error');
+            showCloudStatus(error?.message || 'Não foi possível enviar as normativas ao banco. O preenchimento continua salvo neste navegador.', 'error');
           } finally {
             if (submitButton) submitButton.disabled = false;
           }
