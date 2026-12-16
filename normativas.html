@@ -2225,6 +2225,29 @@ const elementData = {
           return state;
         }
 
+        // Estrutura única do JSON: chaves técnicas estáveis e valores tipados.
+        function buildStructuredNormativas(state) {
+          return normativasMeta.map(n => ({
+            categoria: n.cat,
+            id: n.id,
+            chave: n.key,
+            titulo: n.title,
+            respostas: Object.fromEntries(
+              n.fields.map(([label, fieldName]) => [fieldName, state[fieldName] ?? (normativasForm.querySelectorAll(`[name="${fieldName}"][type="checkbox"]`).length ? [] : '')])
+            )
+          }));
+        }
+
+        function buildNormativasJson(state, codigoAplicacao) {
+          return {
+            instrumento: 'CoLeXEeM - Registro das Normativas',
+            versao: 2,
+            data_registro: new Date().toISOString(),
+            codigo_aplicacao: codigoAplicacao,
+            normativas: buildStructuredNormativas(state)
+          };
+        }
+
         function restoreNormativasState() {
           let saved;
           try { saved = JSON.parse(localStorage.getItem(NORMATIVAS_STORAGE_KEY) || '{}'); } catch(e) { saved = {}; }
@@ -2314,20 +2337,8 @@ const elementData = {
           if (submitButton) submitButton.disabled = true;
 
           const state = getNormativasState();
-          const structured = normativasMeta.map(n=>({
-            categoria:n.cat,
-            normativa:n.id,
-            titulo:n.title,
-            respostas:Object.fromEntries(n.fields.map(([label,name])=>[label,state[name]??'']))
-          }));
-          const remoteJson = {
-            instrumento:'CoLeXEeM - Registro das Normativas',
-            versao:1,
-            data_registro:new Date().toISOString(),
-            normativas:structured
-          };
           const codigoAplicacao = getOrCreateApplicationCode();
-          remoteJson.codigo_aplicacao = codigoAplicacao;
+          const remoteJson = buildNormativasJson(state, codigoAplicacao);
           const snapshot = JSON.stringify({codigo_aplicacao: codigoAplicacao, normativas: remoteJson.normativas});
 
           try {
@@ -2337,7 +2348,7 @@ const elementData = {
               await supabaseInsert('normativas_colexeem', {
                 codigo_aplicacao: codigo,
                 respostas: remoteJson,
-                versao_instrumento: 'CoLeXEeM - Normativas v1'
+                versao_instrumento: 'CoLeXEeM - Normativas v2'
               });
               rememberRemoteSnapshot(NORMATIVAS_REMOTE_KEY, snapshot, codigo);
               showCloudStatus('Normativas salvas no banco de dados com sucesso.', 'success');
@@ -2386,8 +2397,10 @@ const elementData = {
         });
         document.getElementById('normativas-json')?.addEventListener('click',()=>{
           const state=getNormativasState();
-          const structured=normativasMeta.map(n=>({categoria:n.cat,normativa:n.id,titulo:n.title,respostas:Object.fromEntries(n.fields.map(([label,name])=>[label,state[name]??'']))}));
-          downloadBlobFile(JSON.stringify({instrumento:'CoLeXEeM - Registro das Normativas',versao:1,data_exportacao:new Date().toISOString(),normativas:structured},null,2),'application/json;charset=utf-8;','normativas_colexeem.json');
+          const codigoAplicacao = getOrCreateApplicationCode();
+          const exportJson = buildNormativasJson(state, codigoAplicacao);
+          exportJson.data_exportacao = new Date().toISOString();
+          downloadBlobFile(JSON.stringify(exportJson,null,2),'application/json;charset=utf-8;','normativas_colexeem.json');
         });
         document.getElementById('normativas-pdf')?.addEventListener('click',()=>{
           if (!window.jspdf || !window.jspdf.jsPDF) { alert('Não foi possível carregar o gerador de PDF. Verifique sua conexão com a internet.'); return; }
