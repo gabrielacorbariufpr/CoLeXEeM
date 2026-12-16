@@ -3708,7 +3708,49 @@ const elementData = {
     document.getElementById('dash-class-pdf')?.addEventListener('click',downloadClassDashboardPdf);
   }
   document.getElementById('dash-search-student-btn')?.addEventListener('click',async()=>{const q=document.getElementById('dash-student-name').value.trim().toLocaleLowerCase('pt-BR');if(!q){setStatus('Digite o nome do aluno.','error');return;}try{const rows=await fetchRows();renderStudentRows(rows.filter(r=>String(r.respostas?.participante?.nome||'').toLocaleLowerCase('pt-BR').includes(q)));}catch(e){console.error(e);setStatus('Não foi possível consultar as avaliações. Verifique o acesso do professor e as políticas do Supabase.','error');}});
-  document.getElementById('dash-search-class-btn')?.addEventListener('click',async()=>{const code=document.getElementById('dash-class-code').value.trim().toUpperCase();if(!code){setStatus('Digite o código da turma/aplicação informado nas Normativas.','error');return;}try{const rows=await fetchRows();const matchingRows=rows.filter(r=>String(r.codigo_aplicacao||r.respostas?.participante?.codigo_aplicacao||'').trim().toUpperCase()===code);renderClass(matchingRows,code);}catch(e){console.error(e);setStatus('Não foi possível consultar a turma. Verifique o acesso do professor e as políticas do Supabase.','error');}});
+  document.getElementById('dash-search-class-btn')?.addEventListener('click',async()=>{
+    const input=document.getElementById('dash-class-code');
+    const button=document.getElementById('dash-search-class-btn');
+    const code=String(input?.value||'').trim().toUpperCase().replace(/\\s+/g,'');
+    if(!code){setStatus('Informe o Código da turma/aplicação gerado nas Normativas.','error');input?.focus();return;}
+    if(!/^CLX-\\d{8}-[A-Z0-9]{6}$/.test(code)){setStatus('Código inválido. Copie o código completo exibido ao finalizar o registro das Normativas (formato CLX-AAAAMMDD-XXXXXX).','error');input?.focus();return;}
+    button.disabled=true;
+    const originalLabel=button.textContent;
+    button.textContent='Validando...';
+    try{
+      setStatus('Validando o código nas Normativas...','info');
+      const {data:normativas,error:normativasError}=await client
+        .from('normativas_colexeem')
+        .select('codigo_aplicacao')
+        .eq('codigo_aplicacao',code)
+        .limit(1);
+      if(normativasError) throw new Error('Não foi possível validar o código nas Normativas: '+normativasError.message);
+      if(!normativas?.length){
+        setStatus('Código não encontrado nas Normativas. Confira se o registro foi enviado ao banco de dados e se o código foi copiado integralmente.','error');
+        return;
+      }
+      setStatus('Código validado. Buscando avaliações vinculadas...','info');
+      const {data:rows,error:rowsError}=await client
+        .from('avaliacoes_colexeem')
+        .select('id,codigo_aplicacao,data_registro,respostas,feedbacks,resultados')
+        .or('codigo_aplicacao.eq.'+code+',respostas->participante->>codigo_aplicacao.eq.'+code)
+        .order('data_registro',{ascending:false});
+      if(rowsError) throw new Error('O código foi validado, mas não foi possível consultar as avaliações: '+rowsError.message);
+      const matchingRows=(rows||[]).filter(r=>String(r.codigo_aplicacao||r.respostas?.participante?.codigo_aplicacao||'').trim().toUpperCase().replace(/\\s+/g,'')===code);
+      if(!matchingRows.length){
+        results.innerHTML='';
+        setStatus('Código válido! Ainda não há formulários de avaliação da LX respondidos para esta turma/aplicação.','info');
+        return;
+      }
+      renderClass(matchingRows,code);
+    }catch(e){
+      console.error('Falha ao validar turma/aplicação:',e);
+      setStatus(e?.message||'Não foi possível validar o código. Verifique a conexão e as permissões do banco de dados.','error');
+    }finally{
+      button.disabled=false;
+      button.textContent=originalLabel;
+    }
+  });
 })();
 </script>
 
