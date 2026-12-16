@@ -4036,4 +4036,60 @@ const elementData = {
 })();
 </script>
   </div>
+<style id="normativas-access-universal-fix">
+#normativas-page #cx-open-normativas{
+ position:relative!important;z-index:2147482500!important;
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important;
+}
+#normativas-modal{z-index:2147483600!important}
+</style>
+<script id="normativas-access-universal-controller">
+(function(){
+ function openNormativas(){
+  const modal=document.getElementById('normativas-modal');
+  if(!modal)return;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  const close=document.getElementById('normativas-modal-close');
+  if(close) close.focus({preventScroll:true});
+ }
+ // Captura o acionamento no documento para não depender de scripts anteriores
+ // nem de listeners eventualmente interrompidos.
+ document.addEventListener('click',function(event){
+  const trigger=event.target && event.target.closest
+   ? event.target.closest('#cx-open-normativas') : null;
+  if(!trigger)return;
+  event.preventDefault();
+  event.stopPropagation();
+  openNormativas();
+ },true);
+ document.addEventListener('keydown',function(event){
+  const trigger=event.target && event.target.closest
+   ? event.target.closest('#cx-open-normativas') : null;
+  if(!trigger || (event.key!=='Enter' && event.key!==' '))return;
+  event.preventDefault();
+  openNormativas();
+ },true);
+ const close=document.getElementById('normativas-modal-close');
+ const backdrop=document.getElementById('normativas-modal-backdrop');
+ function closeNormativas(){
+  const modal=document.getElementById('normativas-modal');
+  if(!modal)return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  document.getElementById('cx-open-normativas')?.focus({preventScroll:true});
+ }
+ close?.addEventListener('click',closeNormativas);
+ backdrop?.addEventListener('click',closeNormativas);
+ document.addEventListener('keydown',event=>{
+  const modal=document.getElementById('normativas-modal');
+  if(event.key==='Escape' && modal && !modal.classList.contains('hidden'))closeNormativas();
+ });
+})();
+</script>
 </body></html>
