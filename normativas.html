@@ -1710,7 +1710,7 @@ body.high-contrast .accessibility-bar span{color:#ffff00!important}
           <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center"><i data-lucide="user-round" style="width:20px;height:20px;color:#0c4a6e"></i></div><div><h3 class="font-bold text-emerald-950">Caracterização do participante</h3><p class="text-sm text-gray-500">Campos reproduzidos da versão atual do questionário.</p></div></div>
           <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             <label class="text-sm font-semibold text-gray-700">Nome<input name="nome" type="text" required class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
-            <label class="text-sm font-semibold text-gray-700">Código da turma/aplicação<input name="codigo_aplicacao" type="text" required placeholder="Ex.: CLX-20260814-AB12CD" class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal uppercase focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
+            <label class="text-sm font-semibold text-gray-700">Código da turma/aplicação<select name="codigo_aplicacao" required disabled class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"><option value="">Carregando aplicações disponíveis...</option></select><span id="codigo-aplicacao-status" class="block mt-1 text-xs font-normal text-gray-500" role="status" aria-live="polite">Selecione uma aplicação cadastrada pelo professor nas Normativas.</span></label>
             <label class="text-sm font-semibold text-gray-700">Idade<input name="idade" type="number" min="0" class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
             <label class="text-sm font-semibold text-gray-700">Curso<input name="curso" type="text" class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
             <label class="text-sm font-semibold text-gray-700">Gênero<input name="genero" type="text" class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
@@ -2101,6 +2101,46 @@ const elementData = {
         const NORMATIVAS_REMOTE_KEY = 'colexeem_normativas_remote_v1';
         const QUESTIONARIO_REMOTE_KEY = 'colexeem_questionario_remote_v1';
         const APPLICATION_CODE_KEY = 'colexeem_application_code_v1';
+
+        async function loadAvailableApplications() {
+          const field = document.querySelector('#questionario-form [name="codigo_aplicacao"]');
+          const status = document.getElementById('codigo-aplicacao-status');
+          if (!field) return;
+          field.disabled = true;
+          field.innerHTML = '<option value="">Carregando aplicações disponíveis...</option>';
+          try {
+            const response = await fetch(`${SUPABASE_URL}/rest/v1/normativas_colexeem?select=codigo_aplicacao`, {
+              headers: { 'apikey': SUPABASE_PUBLISHABLE_KEY, 'Accept': 'application/json' },
+              cache: 'no-store'
+            });
+            if (!response.ok) {
+              const detail = await response.text().catch(()=> '');
+              throw new Error(`Supabase ${response.status}: ${detail || response.statusText}`);
+            }
+            const rows = await response.json();
+            const codes = [...new Set((Array.isArray(rows) ? rows : [])
+              .map(row => String(row.codigo_aplicacao || '').trim().toUpperCase())
+              .filter(Boolean))];
+            field.innerHTML = '<option value="">Selecione sua turma/aplicação...</option>';
+            codes.forEach(code => {
+              const option = document.createElement('option');
+              option.value = code;
+              option.textContent = code;
+              field.appendChild(option);
+            });
+            const savedCode = String(questionnaireState.participant?.codigo_aplicacao || '').trim().toUpperCase();
+            if (savedCode && codes.includes(savedCode)) field.value = savedCode;
+            field.disabled = codes.length === 0;
+            if (status) status.textContent = codes.length
+              ? `${codes.length} aplicação(ões) disponível(is). Selecione a sua turma.`
+              : 'Nenhuma aplicação cadastrada. Aguarde o professor registrar as Normativas.';
+          } catch (error) {
+            console.error('Falha ao carregar aplicações do Supabase:', error);
+            field.innerHTML = '<option value="">Não foi possível carregar as aplicações</option>';
+            field.disabled = true;
+            if (status) status.textContent = 'Não foi possível consultar as aplicações. Verifique a conexão ou as permissões de leitura do Supabase.';
+          }
+        }
 
         function getOrCreateApplicationCode() {
           let code = localStorage.getItem(APPLICATION_CODE_KEY);
@@ -2499,6 +2539,7 @@ const elementData = {
         }
 
         let questionnaireState = loadQuestionnaireState();
+        loadAvailableApplications();
 
         function setSaveStatus(text, pending=false) {
           if (!saveStatus) return;
@@ -2972,6 +3013,13 @@ const elementData = {
           event.preventDefault();
           collectParticipantState();
           persistQuestionnaireState();
+
+          const applicationField = questionarioForm.elements.codigo_aplicacao;
+          if (!applicationField?.value) {
+            showCloudStatus('Selecione uma aplicação cadastrada nas Normativas antes de finalizar a avaliação.', 'error');
+            applicationField?.focus();
+            return;
+          }
 
           const missing = getUnansweredQuestions();
 
