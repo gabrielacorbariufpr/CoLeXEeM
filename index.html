@@ -2581,8 +2581,10 @@ const elementData = {
         function renderQuestionnaire() {
           // Todos os elementos são exibidos em uma única página.
           questionarioSections.innerHTML = questionarioData.map((element,ei)=>{
+            const questionOffset = questionarioData.slice(0,ei).reduce((total,previous)=>total+previous.items.length,0);
             const questions = element.items.map((item,ii)=>{
               const q=`q_${ei}_${ii}`;
+              const questionNumber = questionOffset + ii + 1;
               const scale = renderLikertScale(q);
               return `
                 <div class="question-item py-5 ${ii?'border-t border-gray-100':''} grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(380px,0.95fr)] gap-4 md:gap-8 items-center"
@@ -2590,7 +2592,7 @@ const elementData = {
                      data-element-index="${ei}"
                      data-item-index="${ii}">
                   <p class="text-gray-800 leading-relaxed md:pr-4">
-                    <span class="font-bold text-emerald-800 mr-1">${ii+1}.</span>${item}
+                    <span class="font-bold text-emerald-800 mr-1">${questionNumber}.</span>${item}
                   </p>
                   <div class="w-full min-w-0 md:border-l md:border-gray-100 md:pl-6">
                     ${scale}
