@@ -3748,7 +3748,7 @@ const elementData = {
       const rows=await fetchRows();
       const matchingRows=(rows||[]).filter(r=>
         String(r.codigo_aplicacao||r.respostas?.participante?.codigo_aplicacao||'')
-          .trim().toUpperCase().replace(/\\s+/g,'')===code
+          .trim().toUpperCase().replace(/\s+/g,'')===code
       );
       if(!matchingRows.length){
         results.innerHTML='';
