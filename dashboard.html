@@ -1107,12 +1107,16 @@ body.high-contrast .accessibility-bar span{color:#ffff00!important}
   async function refreshAuth(){
     const {data}=await client.auth.getSession();
     const session=data.session;
-    authBox.classList.toggle('hidden',!!session);
+    // A regra visual .cx-dashboard-auth usa display:block!important;
+    // por isso a classe .hidden sozinha não oculta o cartão após o login.
+    authBox.style.setProperty('display',session?'none':'block','important');
     app.classList.toggle('hidden',!session);
     userBox.classList.toggle('hidden',!session);
     if(session){
       userBox.textContent=`Professor autenticado: ${session.user.email||''}`;
       await loadApplicationCodes();
+    }else{
+      authBox.style.removeProperty('display');
     }
   }
   document.getElementById('dashboard-login-form')?.addEventListener('submit',async e=>{e.preventDefault(); msg.classList.add('hidden'); const email=document.getElementById('dashboard-email').value.trim(), password=document.getElementById('dashboard-password').value; const {error}=await client.auth.signInWithPassword({email,password}); if(error){msg.className='text-sm mt-3 text-rose-700';msg.textContent='Não foi possível entrar: '+error.message;msg.classList.remove('hidden');return;} await refreshAuth();});
@@ -1459,7 +1463,52 @@ body.high-contrast .accessibility-bar span{color:#ffff00!important}
     results.innerHTML=`<div class="bg-white border border-gray-200 rounded-2xl p-5"><div class="flex flex-wrap items-center justify-between gap-4"><div><span class="text-xs font-bold uppercase tracking-wider text-sky-700">Turma / aplicação</span><h3 class="heading-font text-2xl font-bold text-emerald-950 mt-1">${esc(code)}</h3></div><div class="flex items-center gap-3"><div class="text-right"><strong class="text-2xl text-emerald-950">${rows.length}</strong><span class="block text-xs text-gray-500">respondentes</span></div><button type="button" id="dash-class-pdf" class="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-rose-800 font-semibold hover:bg-rose-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2" aria-label="Baixar dashboard da turma em PDF"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Baixar PDF</button></div></div></div>${metricCards(rows,m)}${summaryCharts(m,elems)}${prioritiesSection(pri)}${feedbackSection(m.feedbacks)}${allResponsesSection(rows)}`;
     document.getElementById('dash-class-pdf')?.addEventListener('click',downloadClassDashboardPdf);
   }
-  document.getElementById('dash-search-student-btn')?.addEventListener('click',async()=>{const q=document.getElementById('dash-student-name').value.trim().toLocaleLowerCase('pt-BR');if(!q){setStatus('Digite o nome do aluno.','error');return;}try{const rows=await fetchRows();renderStudentRows(rows.filter(r=>String(r.respostas?.participante?.nome||'').toLocaleLowerCase('pt-BR').includes(q)));}catch(e){console.error(e);setStatus('Não foi possível consultar as avaliações. Verifique o acesso do professor e as políticas do Supabase.','error');}});
+  const studentNameInput=document.getElementById('dash-student-name');
+  let studentSearchTimer=null;
+  let studentSearchRequest=0;
+  async function searchStudentInDatabase(){
+    const query=String(studentNameInput?.value||'').trim();
+    const requestId=++studentSearchRequest;
+    if(query.length<2){
+      results.innerHTML='';
+      if(query.length===0) status.classList.add('hidden');
+      else setStatus('Digite pelo menos 2 caracteres para pesquisar o aprendiz.');
+      return;
+    }
+    setStatus('Pesquisando aprendizes no banco de dados...');
+    try{
+      const {data,error}=await client.from('avaliacoes_colexeem')
+        .select('id,codigo_aplicacao,data_registro,respostas,feedbacks,resultados')
+        .ilike('respostas->participante->>nome',`%${query.replace(/[,%_]/g,'\\  document.getElementById('dash-search-student-btn')?.addEventListener('click',async()=>{const q=document.getElementById('dash-student-name').value.trim().toLocaleLowerCase('pt-BR');if(!q){setStatus('Digite o nome do aluno.','error');return;}try{const rows=await fetchRows();renderStudentRows(rows.filter(r=>String(r.respostas?.participante?.nome||'').toLocaleLowerCase('pt-BR').includes(q)));}catch(e){console.error(e);setStatus('Não foi possível consultar as avaliações. Verifique o acesso do professor e as políticas do Supabase.','error');}});')}%`)
+        .order('data_registro',{ascending:false})
+        .limit(50);
+      if(requestId!==studentSearchRequest) return;
+      if(error) throw error;
+      const rows=data||[];
+      renderStudentRows(rows);
+      if(rows.length) setStatus(`${rows.length} avaliação(ões) encontrada(s) para “${query}”.`,'success');
+      else setStatus(`Nenhum aprendiz encontrado para “${query}”.`,'info');
+    }catch(error){
+      if(requestId!==studentSearchRequest) return;
+      console.error('Erro na busca de aprendizes:',error);
+      setStatus('Não foi possível pesquisar os aprendizes no banco de dados: '+(error.message||'erro desconhecido'),'error');
+    }
+  }
+  studentNameInput?.addEventListener('input',()=>{
+    clearTimeout(studentSearchTimer);
+    studentSearchTimer=setTimeout(searchStudentInDatabase,350);
+  });
+  document.getElementById('dash-search-student-btn')?.addEventListener('click',()=>{
+    clearTimeout(studentSearchTimer);
+    searchStudentInDatabase();
+  });
+  studentNameInput?.addEventListener('keydown',event=>{
+    if(event.key==='Enter'){
+      event.preventDefault();
+      clearTimeout(studentSearchTimer);
+      searchStudentInDatabase();
+    }
+  });
   document.getElementById('dash-search-normativas-btn')?.addEventListener('click',async()=>{
     const select=document.getElementById('dash-normativas-code');
     const code=String(select?.value||'').trim().toUpperCase();
