@@ -125,7 +125,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 }
 </style>
 <style id="ux-refinements">section[id],main[id],footer[id]{scroll-margin-top:7rem}.question-element-page{scroll-margin-top:9rem}.question-item[aria-invalid="true"]::before{content:"Esta sentença precisa ser respondida.";display:block;margin-bottom:.5rem;color:#9f1239;font-size:.78rem;font-weight:700}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}</style>
-  <link rel="stylesheet" href="styles.css?v=guidelines-mobile-cards-20261216">
+  <link rel="stylesheet" href="styles.css?v=modal-layer-fix-20261216">>
 <style id="method-menu-logo-style">
 .cx-nav-heading{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important}
 .cx-nav-heading .cx-method-logo{width:42px!important;height:42px!important;flex:0 0 42px!important;display:grid!important;place-items:center!important}
@@ -1648,7 +1648,7 @@ body.high-contrast .accessibility-bar span{color:#ffff00!important}
 </div>
 
 <!-- Modal das Diretrizes -->
-<div id="diretrizes-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-0 sm:p-2 md:p-3" role="dialog" aria-modal="true" aria-labelledby="diretrizes-modal-title">
+<div id="diretrizes-modal" class="fixed inset-0 z-[200] hidden items-center justify-center p-0 sm:p-2 md:p-3" style="z-index:200!important" role="dialog" aria-modal="true" aria-labelledby="diretrizes-modal-title">
   <div id="diretrizes-modal-backdrop" class="absolute inset-0 bg-black/55 backdrop-blur-sm"></div>
   <div class="relative bg-white rounded-none sm:rounded-2xl shadow-2xl w-full max-w-none h-[100dvh] sm:h-[96vh] overflow-hidden overflow-x-hidden flex flex-col min-w-0">
     <div class="flex items-start justify-between gap-3 sm:gap-4 p-4 sm:p-5 md:p-6 border-b border-gray-200 bg-white">
