@@ -2401,24 +2401,6 @@ const elementData = {
           }
           applicationCodeField.value = codigoAplicacao;
           applicationCodeField.setCustomValidity('');
-          try {
-            if (await applicationCodeExists(codigoAplicacao)) {
-              const message = `O código "${codigoAplicacao}" já está cadastrado. Informe um código diferente para esta aplicação.`;
-              applicationCodeField.setCustomValidity(message);
-              applicationCodeField.reportValidity();
-              applicationCodeField.focus();
-              showCloudStatus(message, 'error');
-              return;
-            }
-          } catch (error) {
-            const message = `Não foi possível validar a exclusividade do código no banco: ${error?.message || 'erro desconhecido'}. Nenhum registro foi enviado.`;
-            applicationCodeField.setCustomValidity('Não foi possível verificar este código no banco. Tente novamente.');
-            applicationCodeField.reportValidity();
-            applicationCodeField.focus();
-            showCloudStatus(message, 'error');
-            console.error('Falha ao validar código de aplicação:', error);
-            return;
-          }
 
           const submitButton = normativasForm.querySelector('button[type="submit"]');
           if (submitButton?.disabled) return;
@@ -2430,7 +2412,15 @@ const elementData = {
 
           try {
             if (!sameRemoteSnapshot(NORMATIVAS_REMOTE_KEY, snapshot)) {
-              showCloudStatus('Enviando registro das normativas...', 'pending');
+              showCloudStatus('Verificando código e enviando registro das normativas...', 'pending');
+              if (await applicationCodeExists(codigoAplicacao)) {
+                const message = `O código "${codigoAplicacao}" já está cadastrado. Informe um código diferente para esta aplicação.`;
+                applicationCodeField.setCustomValidity(message);
+                applicationCodeField.reportValidity();
+                applicationCodeField.focus();
+                showCloudStatus(message, 'error');
+                return;
+              }
               const codigo = codigoAplicacao;
               await supabaseInsert('normativas_colexeem', {
                 codigo_aplicacao: codigo,
