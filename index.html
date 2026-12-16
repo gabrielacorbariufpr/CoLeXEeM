@@ -1690,7 +1690,7 @@ body.high-contrast .accessibility-bar span{color:#ffff00!important}
     <div id="questionario-scroll" class="flex-1 overflow-y-auto overflow-x-hidden bg-gray-50/60 min-w-0">
       <form id="questionario-form" class="max-w-6xl mx-auto p-4 sm:p-5 md:p-8 space-y-6">
         <section class="bg-white border border-gray-200 rounded-2xl p-5 md:p-6">
-          <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center"><i data-lucide="users-round" aria-hidden="true" style="width:22px;height:22px;color:#0c4a6e"></i></div><div><h3 class="font-bold text-emerald-950">Caracterização do participante</h3></div></div>
+          <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center"><i data-lucide="users-round" aria-hidden="true" style="width:22px;height:22px;color:#0c4a6e"></i></div><div><h3 class="font-bold text-emerald-950">Caracterização do aprendiz</h3></div></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-x-4 gap-y-4 items-start">
             <label class="text-sm font-semibold text-gray-700 lg:col-span-3">Nome<input name="nome" type="text" required class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
             <label class="text-sm font-semibold text-gray-700 lg:col-span-3">Código da turma/aplicação<select name="codigo_aplicacao" required disabled class="mt-1 w-full rounded-xl border border-gray-300 px-3 py-2.5 font-normal focus:outline-none focus:ring-2 focus:ring-sky-500"><option value="">Carregando aplicações disponíveis...</option></select><span id="codigo-aplicacao-status" class="block mt-1 text-xs font-normal text-gray-500" role="status" aria-live="polite">Selecione uma aplicação cadastrada pelo professor nas Normativas.</span></label>
@@ -2585,14 +2585,16 @@ const elementData = {
               const q=`q_${ei}_${ii}`;
               const scale = renderLikertScale(q);
               return `
-                <div class="question-item py-5 ${ii?'border-t border-gray-100':''}" 
+                <div class="question-item py-5 ${ii?'border-t border-gray-100':''} grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(380px,0.95fr)] gap-4 md:gap-8 items-center"
                      data-question-name="${q}"
                      data-element-index="${ei}"
                      data-item-index="${ii}">
-                  <p class="text-gray-800 leading-relaxed mb-4">
+                  <p class="text-gray-800 leading-relaxed md:pr-4">
                     <span class="font-bold text-emerald-800 mr-1">${ii+1}.</span>${item}
                   </p>
-                  ${scale}
+                  <div class="w-full min-w-0 md:border-l md:border-gray-100 md:pl-6">
+                    ${scale}
+                  </div>
                 </div>`;
             }).join('');
 
