@@ -1479,15 +1479,15 @@ body.high-contrast .accessibility-bar span{color:#ffff00!important}
     try{
       const {data,error}=await client.from('avaliacoes_colexeem')
         .select('id,codigo_aplicacao,data_registro,respostas,feedbacks,resultados')
-        .ilike('respostas->participante->>nome',`%${query.replace(/[,%_]/g,'\\  document.getElementById('dash-search-student-btn')?.addEventListener('click',async()=>{const q=document.getElementById('dash-student-name').value.trim().toLocaleLowerCase('pt-BR');if(!q){setStatus('Digite o nome do aluno.','error');return;}try{const rows=await fetchRows();renderStudentRows(rows.filter(r=>String(r.respostas?.participante?.nome||'').toLocaleLowerCase('pt-BR').includes(q)));}catch(e){console.error(e);setStatus('Não foi possível consultar as avaliações. Verifique o acesso do professor e as políticas do Supabase.','error');}});')}%`)
+        .ilike('respostas->participante->>nome','%'+query+'%')
         .order('data_registro',{ascending:false})
         .limit(50);
       if(requestId!==studentSearchRequest) return;
       if(error) throw error;
       const rows=data||[];
       renderStudentRows(rows);
-      if(rows.length) setStatus(`${rows.length} avaliação(ões) encontrada(s) para “${query}”.`,'success');
-      else setStatus(`Nenhum aprendiz encontrado para “${query}”.`,'info');
+      if(rows.length) setStatus(rows.length+' avaliação(ões) encontrada(s) para “'+query+'”.','success');
+      else setStatus('Nenhum aprendiz encontrado para “'+query+'”.','info');
     }catch(error){
       if(requestId!==studentSearchRequest) return;
       console.error('Erro na busca de aprendizes:',error);
