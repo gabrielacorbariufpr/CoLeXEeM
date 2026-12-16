@@ -1079,26 +1079,28 @@ body.high-contrast .accessibility-bar span{color:#ffff00!important}
   const pct=(a,b)=>b?Math.round(a/b*100):0;
   function setStatus(text,type='info'){ status.classList.remove('hidden','bg-rose-50','border-rose-200','text-rose-900','bg-sky-50','border-sky-200','text-sky-900','bg-emerald-50','border-emerald-200','text-emerald-900'); const cls=type==='error'?['bg-rose-50','border-rose-200','text-rose-900']:type==='success'?['bg-emerald-50','border-emerald-200','text-emerald-900']:['bg-sky-50','border-sky-200','text-sky-900']; status.classList.add(...cls); status.textContent=text; }
   async function loadApplicationCodes(){
-    const select=document.getElementById('dash-class-code');
-    if(!select) return;
-    select.innerHTML='<option value="">Carregando turmas/aplicações...</option>';
+    const selects=[document.getElementById('dash-class-code'),document.getElementById('dash-normativas-code')].filter(Boolean);
+    if(!selects.length) return;
+    selects.forEach(select=>select.innerHTML='<option value="">Carregando turmas/aplicações...</option>');
     try{
       const {data,error}=await client.rpc('listar_aplicacoes_colexeem');
       if(error) throw error;
       const codes=[...new Set((Array.isArray(data)?data:[])
         .map(item=>String(item.codigo_aplicacao||'').trim().toUpperCase())
         .filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true,sensitivity:'base'}));
-      select.innerHTML='<option value="">Selecione sua turma/aplicação...</option>';
-      codes.forEach(code=>{
-        const option=document.createElement('option');
-        option.value=code;
-        option.textContent=code;
-        select.appendChild(option);
+      selects.forEach(select=>{
+        select.innerHTML='<option value="">Selecione sua turma/aplicação...</option>';
+        codes.forEach(code=>{
+          const option=document.createElement('option');
+          option.value=code;
+          option.textContent=code;
+          select.appendChild(option);
+        });
+        if(!codes.length) select.innerHTML='<option value="">Nenhuma turma/aplicação cadastrada</option>';
       });
-      if(!codes.length) select.innerHTML='<option value="">Nenhuma turma/aplicação cadastrada</option>';
     }catch(error){
       console.error('Falha ao carregar códigos das Normativas:',error);
-      select.innerHTML='<option value="">Não foi possível carregar os códigos</option>';
+      selects.forEach(select=>select.innerHTML='<option value="">Não foi possível carregar os códigos</option>');
       setStatus('Não foi possível carregar a lista de turmas/aplicações do Supabase: '+(error.message||'erro desconhecido'),'error');
     }
   }
