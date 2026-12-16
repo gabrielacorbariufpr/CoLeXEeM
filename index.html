@@ -3718,28 +3718,41 @@ const elementData = {
     const originalLabel=button.textContent;
     button.textContent='Validando...';
     try{
-      setStatus('Validando o código nas Normativas...','info');
-      const {data:normativas,error:normativasError}=await client
-        .from('normativas_colexeem')
-        .select('codigo_aplicacao')
-        .eq('codigo_aplicacao',code)
-        .limit(1);
-      if(normativasError) throw new Error('Não foi possível validar o código nas Normativas: '+normativasError.message);
-      if(!normativas?.length){
-        setStatus('Código não encontrado nas Normativas. Confira se o registro foi enviado ao banco de dados e se o código foi copiado integralmente.','error');
+      setStatus('Consultando os códigos cadastrados nas Normativas...','info');
+      // Reutiliza a RPC já usada pelo formulário para listar aplicações.
+      // Evita depender de SELECT direto em normativas_colexeem, que pode estar bloqueado por RLS.
+      const validationResponse=await fetch(`${SUPABASE_URL}/rest/v1/rpc/listar_aplicacoes_colexeem`,{
+        method:'POST',
+        headers:{
+          'apikey':SUPABASE_PUBLISHABLE_KEY,
+          'Authorization':`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          'Content-Type':'application/json',
+          'Accept':'application/json'
+        },
+        body:'{}',
+        cache:'no-store'
+      });
+      if(!validationResponse.ok){
+        const detail=await validationResponse.text().catch(()=> '');
+        throw new Error(`Falha ao consultar o cadastro das Normativas no Supabase (${validationResponse.status}): ${detail||validationResponse.statusText}`);
+      }
+      const registeredApplications=await validationResponse.json();
+      const registeredCodes=[...new Set((Array.isArray(registeredApplications)?registeredApplications:[])
+        .map(item=>String(item.codigo_aplicacao||'').trim().toUpperCase())
+        .filter(Boolean))];
+      if(!registeredCodes.includes(code)){
+        setStatus('Código não encontrado no cadastro das Normativas. Confirme se as Normativas foram finalizadas e salvas no banco de dados e copie o código exibido naquele registro.','error');
         return;
       }
-      setStatus('Código validado. Buscando avaliações vinculadas...','info');
-      const {data:rows,error:rowsError}=await client
-        .from('avaliacoes_colexeem')
-        .select('id,codigo_aplicacao,data_registro,respostas,feedbacks,resultados')
-        .or('codigo_aplicacao.eq.'+code+',respostas->participante->>codigo_aplicacao.eq.'+code)
-        .order('data_registro',{ascending:false});
-      if(rowsError) throw new Error('O código foi validado, mas não foi possível consultar as avaliações: '+rowsError.message);
-      const matchingRows=(rows||[]).filter(r=>String(r.codigo_aplicacao||r.respostas?.participante?.codigo_aplicacao||'').trim().toUpperCase().replace(/\s+/g,'')===code);
+      setStatus('Código localizado nas Normativas. Consultando as avaliações no banco de dados...','info');
+      const rows=await fetchRows();
+      const matchingRows=(rows||[]).filter(r=>
+        String(r.codigo_aplicacao||r.respostas?.participante?.codigo_aplicacao||'')
+          .trim().toUpperCase().replace(/\\s+/g,'')===code
+      );
       if(!matchingRows.length){
         results.innerHTML='';
-        setStatus('Código válido! Ainda não há formulários de avaliação da LX respondidos para esta turma/aplicação.','info');
+        setStatus('Código validado nas Normativas, mas nenhuma avaliação da LX vinculada a esse código foi encontrada. Verifique se os aprendizes finalizaram e enviaram seus formulários.','info');
         return;
       }
       renderClass(matchingRows,code);
